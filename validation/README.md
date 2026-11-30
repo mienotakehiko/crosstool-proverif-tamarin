@@ -70,6 +70,7 @@ The seven input mutants that the generator accepts all come from the operator `l
 | `V1-families/summarize_e1.py` | Summarize times, proof steps and memory per family member |
 | `V2-random/gen_small_cims.py` | Write the 200 random inputs from the seed and verify them against the manifest |
 | `linear_followup/make_variants.py`, `linear_followup/summarize_linear.py` | Derive the two variants of every linear encoding and compare the records of the follow-up with the records of V1 and V2 |
+| `linear_followup/check_instrumentation.py` | Check the syntactic premises of the linearity axiom on the 212 instrumented files |
 | `V2-boundary/run_boundary.py` | Compile the probes and, on request, run both provers on them |
 | `V3-diagnosis/build_labels.py`, `predict.py`, `score_diagnosis.py` | Build the labels, collect the predictions and score them |
 | `V3-diagnosis/make_resource_runs.py`, `e7_items.py` | Prepare runs under chosen resource limits and derive items from the reruns of V7 |

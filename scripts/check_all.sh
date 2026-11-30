@@ -14,4 +14,5 @@ python3 -B scripts/check_model_hashes.py
 python3 -B scripts/check_kudos_models.py
 python3 -B corpus/recompute_morio.py
 python3 -B exporter/index_regression.py
+python3 -B validation/linear_followup/check_instrumentation.py | tail -1
 echo "All checks of scripts/check_all.sh passed."

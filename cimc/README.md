@@ -23,10 +23,19 @@ The generator `cimc` compiles one Common Iterative Model into eight models and c
 | [`v0.1.1/`](v0.1.1/) | Adds the guard tests of the correspondence and decision tree 1.1 |
 | [`v0.1.2/`](v0.1.2/) | Refuses reserved identifiers, unbound terms and input patterns of one constant. All models of the validation series come from this version |
 | [`v0.1.3/`](v0.1.3/) | Refuses a string literal in the shape of a numeral, such as `'n1'`. Only `validation.py`, `__init__.py` and `__main__.py` differ from version 0.1.2 |
+| [`v0.1.4/`](v0.1.4/) | Prints the name "Hypothesis 1" in place of "Theorem 1". No run of the paper uses this version. It regenerates the 1,728 model files of the validation series identically apart from the line that names the version |
 
 The back ends print the numeral `k` as the ProVerif constant `n<k>` and as the Tamarin constant `'n<k>'`. A string literal `'n1'` therefore denotes the numeral 1 in the Tamarin output and a different constant in the ProVerif output. Version 0.1.2 accepts such an input, and the probe `b13_numeral_literal_pair` of [series V2](../validation/V2-boundary/) shows the resulting disagreement of the two tools. Version 0.1.3 reports the literal under `Hygiene` and writes no model.
 
-The reports and comments of the generator call the correspondence hypothesis of the paper "Theorem 1", its name in an early draft. The statement in the paper is the authoritative one.
+The reports and comments of the versions 0.1.0 to 0.1.3 call the correspondence hypothesis of the paper "Theorem 1", its name in an early draft. The paper proves this claim for two schedulers only, and the statement in the paper is the authoritative one. The archived reports of these versions keep the name, because the recorded hashes cover their bytes. Version 0.1.4 prints "Hypothesis 1". It differs from version 0.1.3 in this name, in its version string, in one comment of `core.py` and in `tests/regress_al.py`, which maps the old name of the stored reports to the new one. The following command confirms that version 0.1.4 writes the model files of the validation series.
+
+```bash
+python3 -B validation/common/regen_check.py --cimc cimc/v0.1.4 \
+    validation/V1-families/sets validation/V2-random/sets validation/V2-boundary/sets/controls \
+    validation/V4-mutation/sets/LMOTS__control validation/V4-mutation/sets/LMS_S2__control
+```
+
+The command runs from the top of the repository and reports 216 sets and 1,728 model files that are identical up to the version line.
 
 ## Run the generator and its tests
 
@@ -41,7 +50,7 @@ The reports and comments of the generator call the correspondence hypothesis of 
 )
 ```
 
-The four test files report 9, 13 and 5 passing unit tests and 37 passing assertions. Versions 0.1.1 and 0.1.2 run the same commands without the files that they lack. Version 0.1.0 has `tests/test_al.py` with 33 assertions.
+The four test files report 9, 13 and 5 passing unit tests and 37 passing assertions. Version 0.1.4 runs the same commands with the same results. Versions 0.1.1 and 0.1.2 run the same commands without the files that they lack. Version 0.1.0 has `tests/test_al.py` with 33 assertions.
 
 The script `tests/regress_al.py` of the versions 0.1.0 and 0.1.2 recomputes the Achievement Levels from the stored sandbox records under `tests/data/` and compares them with the stored reports. The program `python3 -m cimc.al_assign` computes the levels and the diagnosis of a model set from its verdict records, and the validation scripts call it for the levels of series V1.
 

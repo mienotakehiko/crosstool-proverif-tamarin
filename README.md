@@ -38,6 +38,7 @@ python3 -B scripts/check_model_hashes.py
 python3 -B scripts/check_kudos_models.py
 python3 -B corpus/recompute_morio.py
 python3 -B exporter/index_regression.py
+python3 -B validation/linear_followup/check_instrumentation.py
 ```
 
 | Command | Result on an unchanged copy |
@@ -49,6 +50,7 @@ python3 -B exporter/index_regression.py
 | `check_kudos_models.py` | 24 regenerated KUDOS model inputs are byte-identical to the archived inputs |
 | `recompute_morio.py` | The 41 rows of the corpus subset follow from the evaluation data |
 | `index_regression.py` | The index of the 540 exporter stages follows from the stage files |
+| `check_instrumentation.py` | The 212 instrumented files of the linear follow-up satisfy the syntactic premises of the linearity axiom |
 
 ## Regenerate the models
 
@@ -64,7 +66,7 @@ python3 -B scheduler/lemma1/run_checks.py
 bash scheduler/lemma2/run_checks.sh
 ```
 
-The regeneration reports 216 sets and 1,728 identical model files. The two scheduler checks report 21 passing tests and four suites without an unexpected result. The README of each directory lists further commands.
+The regeneration reports 216 sets and 1,728 identical model files. The same command with `--cimc cimc/v0.1.4` reports the same numbers, because version 0.1.4 changes the name of the correspondence hypothesis in the reports and no model file. The two scheduler checks report 21 passing tests and four suites without an unexpected result. The README of each directory lists further commands.
 
 ## Rerun the provers
 

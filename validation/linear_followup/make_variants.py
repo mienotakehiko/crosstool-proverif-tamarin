@@ -23,11 +23,13 @@ The instrumented file changes the thread in three places and nothing else.
 The axiom holds on every trace of the instrumented process. The channel st is
 a private name of its thread and never leaves the thread. Every output on st
 carries a stamp that the process creates immediately before this one output,
-and the output is not replicated. The process semantics hands an output to at
-most one input, so at most one execution of the input receives a given stamp,
-and this execution creates exactly one name stamp_use. The stamps travel on
-the private channel only and guard nothing, so the instrumented process has
-the events of the archived process in the same order, apart from StampUse.
+and no replication stands between the creation of a stamp and its output. The
+process semantics hands an output to at most one input, so at most one
+execution of the input receives a given stamp, and this execution creates
+exactly one name stamp_use. The stamps travel on the private channel only and
+guard nothing, so the instrumented process has the events of the archived
+process in the same order, apart from StampUse. The paper states this argument
+as a lemma, and check_instrumentation.py checks its syntactic premises.
 
 The script refuses a file whose text deviates from the shape that the
 generator writes, and it writes OUTDIR/variants.sha256 with the hash of every

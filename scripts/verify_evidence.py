@@ -230,7 +230,7 @@ def check_mutation_inputs():
 
 
 def check_generator():
-    for version in ("0.1.0", "0.1.1", "0.1.2", "0.1.3"):
+    for version in ("0.1.0", "0.1.1", "0.1.2", "0.1.3", "0.1.4"):
         text = (ROOT / f"cimc/v{version}/cimc/__init__.py").read_text()
         require(f'__version__ = "{version}"' in text, f"Version string of cimc {version}")
     tree = file_digest(ROOT / "cimc/v0.1.1/cimc/diagnose.py")
@@ -246,8 +246,17 @@ def check_generator():
     for relative in ("al_assign.py", "diagnose.py", "evidence.py", "core.py", "checks.py", "backends.py"):
         require(file_digest(ROOT / f"cimc/v0.1.2/cimc/{relative}")
                 == file_digest(ROOT / f"cimc/v0.1.3/cimc/{relative}"), f"cimc 0.1.3 changes {relative}")
+    for relative in ("backends.py", "diagnose.py", "validation.py"):
+        require(file_digest(ROOT / f"cimc/v0.1.3/cimc/{relative}")
+                == file_digest(ROOT / f"cimc/v0.1.4/cimc/{relative}"), f"cimc 0.1.4 changes {relative}")
+    for relative in ("__main__.py", "al_assign.py", "checks.py", "evidence.py"):
+        old = (ROOT / f"cimc/v0.1.3/cimc/{relative}").read_text()
+        new = (ROOT / f"cimc/v0.1.4/cimc/{relative}").read_text()
+        renamed = old.replace("Theorem 1", "Hypothesis 1").replace("without the theorem", "without the hypothesis")
+        require(renamed == new, f"cimc 0.1.4 changes more than the name of the hypothesis in {relative}")
     require(file_digest(ROOT / "diagnosis/v1.1/diagnose.py") == tree, "Separate copy of decision tree 1.1")
-    print("Generator: four versions present, 0.1.2 matches the plan, 0.1.3 changes the input check only")
+    print("Generator: five versions present, 0.1.2 matches the plan, 0.1.3 changes the input check only, "
+          "0.1.4 changes the name of the hypothesis only")
 
 
 def check_validation_records():

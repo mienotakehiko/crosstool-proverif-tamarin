@@ -49,7 +49,26 @@ declarations           gain      event StampUse(bitstring, bitstring).
 
 The axiom states that one stamp reaches at most one execution of the state input. ProVerif assumes an axiom and does not prove it, so its validity needs an argument on the process. The channel `st` is a private name of its thread and never leaves the thread. Every output on `st` carries a stamp that the process creates immediately before this one output, and no replication stands between the creation of a stamp and its output. The semantics of the applied pi calculus hands one output to at most one input. At most one execution of the input therefore receives a given stamp, and this execution creates exactly one name `stamp_use`. The stamps travel on the private channel only and guard no step, so the instrumented process emits the events of the archived process in the same order, apart from the new event `StampUse`.
 
-No prover has checked this argument. The instrumentation corresponds to the events that GSVerif (Cheval, Cortier and Turuani, CSF 2018) adds for communications on a private channel that the attacker never learns, where one event joins a stamp of the output and a stamp of the input. The follow-up does not run GSVerif.
+## Premises of the axiom and their check
+
+The paper states this argument as a lemma and proves it by hand on the operational semantics of ProVerif processes (Section 6.2 and Appendix B). The lemma says that every trace of the instrumented process contains at most one event `StampUse` for each stamp, and that the instrumented process and the generated process have the same traces apart from the events `StampUse`. The proof has four syntactic premises.
+
+| Premise | Statement |
+| --- | --- |
+| P1 | One restriction binds the name `st`, and every other occurrence of `st` is the channel of an input or of an output |
+| P2 | Every output on `st` has the form `new stamp_out: bitstring; out(st, (stamp_out, V))`, and `stamp_out` occurs nowhere else |
+| P3 | The only input on `st` has the form `in(st, (stamp_in: bitstring, x: bitstring)) [precise]; new stamp_use: bitstring; event StampUse(stamp_in, stamp_use);`, and `stamp_in` and `stamp_use` occur nowhere else |
+| P4 | The event `StampUse` occurs nowhere else in the process |
+
+The script [`check_instrumentation.py`](check_instrumentation.py) checks P1 to P4 on all 212 instrumented files, which contain 1,098 outputs on a state channel. It checks three further points. Each file declares exactly one axiom, the expected one, and no lemma, no restriction and no secrecy assumption (P5). The removal of the instrumentation returns the generated file byte for byte (P6). The generated file equals the archived file of series V1 or V2 (P7).
+
+```bash
+python3 -B validation/linear_followup/check_instrumentation.py
+```
+
+The last line of the output reads `P1 to P7 hold on all 212 instrumented files.` On eight deliberately broken copies of one file, which leak the channel, forward a stamp, replicate an output, reuse a stamp, add an axiom, add a secrecy assumption, change a guard or add a second event, the script reports the violated premise.
+
+The script checks the shape of the files and proves no semantic statement. The lemma is a hand proof about the published semantics. No proof assistant has checked it, and it does not cover the implementation of ProVerif. No run tests whether ProVerif proves the statement of the axiom as a query. The instrumentation corresponds to the events that GSVerif (Cheval, Cortier and Turuani, CSF 2018) adds for communications on a private channel that the attacker never learns, where one event joins a stamp of the output and a stamp of the input. The follow-up does not run GSVerif.
 
 ## Expectations stated before the runs
 
@@ -68,6 +87,7 @@ The first and the third expectation hold. The second holds for 1,063 properties 
 | [`make_variants.py`](make_variants.py) | Derives the two variants of each of the 212 archived files `*_PV_lin.pv` |
 | [`run_linear.sh`](run_linear.sh) | Derives the files, lets ProVerif parse four samples, runs ProVerif on 636 files and writes the summary |
 | [`summarize_linear.py`](summarize_linear.py) | Compares the records with the archived records of ProVerif and Tamarin |
+| [`check_instrumentation.py`](check_instrumentation.py) | Checks the syntactic premises of the axiom on the 212 instrumented files |
 | [`run_with_host_placeholder.py`](run_with_host_placeholder.py) | Starts the archived runner with a placeholder for the host name |
 | [`variants.sha256`](variants.sha256), [`variants.tsv`](variants.tsv) | Hashes of the 636 files, and the numbers of queries and state outputs per set |
 | `sets/<set>/` | The three files of the set and, under `results/`, `pv_results.jsonl` and `environment.json` of the runner. The follow-up starts no Tamarin run, so the sets hold no Tamarin records |
@@ -97,4 +117,4 @@ bash validation/linear_followup/run_linear.sh WORKDIR
 
 ## Provenance
 
-The runs took place on 28 November 2026 between 01:48 and 02:28 UTC under Windows Subsystem for Linux 2, with ProVerif 2.05 and the runner `validation/common/run_set_monotonic.py`, on commit `69cd2b32f09c53014cd4b4f3d5eac776ceed62f2` of this repository without a modified tracked file. They used a kit outside the repository (`linear_followup_kit.zip`, SHA-256 `d362bcdf0a746633baadfa071c727e51df17e389cb39c9be2cd6e0d6a4f8a84e`). The scripts of this directory differ from the kit in three points. The kit took the repository as an argument and had to lie outside it, it kept the records of a set under `results/<set>/` and not under `sets/<set>/results/`, and its summary script had no option `--no-write` and wrote no table of result lines. The table `records/raw-verdict-lines.tsv` therefore stems from a later pass of `summarize_linear.py` over the raw outputs of the runs, and its paths follow the layout of this directory. The files `summary.txt`, `cells.tsv` and `run-info.txt` and the records under `sets/` keep the bytes of the runs.
+The runs took place on 28 November 2026 between 01:48 and 02:28 UTC under Windows Subsystem for Linux 2, with ProVerif 2.05 and the runner `validation/common/run_set_monotonic.py`, on commit `69cd2b32f09c53014cd4b4f3d5eac776ceed62f2` of this repository without a modified tracked file. They used a kit outside the repository (`linear_followup_kit.zip`, SHA-256 `d362bcdf0a746633baadfa071c727e51df17e389cb39c9be2cd6e0d6a4f8a84e`). The script `check_instrumentation.py` was written after the runs and reads the files alone. The other scripts of this directory differ from the kit in four points. The comment at the head of `make_variants.py` states the argument for the axiom more precisely than the kit, and the code of this script is unchanged. The kit took the repository as an argument and had to lie outside it, it kept the records of a set under `results/<set>/` and not under `sets/<set>/results/`, and its summary script had no option `--no-write` and wrote no table of result lines. The table `records/raw-verdict-lines.tsv` therefore stems from a later pass of `summarize_linear.py` over the raw outputs of the runs, and its paths follow the layout of this directory. The files `summary.txt`, `cells.tsv` and `run-info.txt` and the records under `sets/` keep the bytes of the runs.

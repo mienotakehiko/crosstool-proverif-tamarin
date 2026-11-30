@@ -35,7 +35,7 @@ The first command confirms that all 540 stage invocations ended with exit status
 
 The builds used a fixed local runtime and shared dependencies. The records establish the identity of each build and the results of its stages. A bit-for-bit reconstruction of the binaries would also need the exact runtime of each build, which the repository lacks.
 
-The validation series V6 repeats two probes on the upstream head of Tamarin. Its records are in [`validation/V6-exporter/`](../validation/V6-exporter/). The pinned commit lies on the same branch, and the directory `lib/export` is identical at the pinned commit and at that head (`03215cd03e7c`). The author reported both defects to the upstream project as [issue 996](https://github.com/tamarin-prover/tamarin-prover/issues/996). On 27 November 2026, a maintainer acknowledged the report and asked a further developer to examine it. As of 29 November 2026, the maintainers have neither confirmed the defects nor reviewed the patches.
+The validation series V6 repeats two probes on the upstream head of Tamarin. Its records are in [`validation/V6-exporter/`](../validation/V6-exporter/). The pinned commit lies on the same branch, and the directory `lib/export` is identical at the pinned commit and at that head (`03215cd03e7c`). The author reported both defects to the upstream project as [issue 996](https://github.com/tamarin-prover/tamarin-prover/issues/996). On 27 November 2026, a maintainer acknowledged the report and asked a further developer to examine it. As of 30 November 2026, the maintainers have neither confirmed the defects nor reviewed the patches.
 
 ## Benchmark of the artifact and the correction of the first patch
 
