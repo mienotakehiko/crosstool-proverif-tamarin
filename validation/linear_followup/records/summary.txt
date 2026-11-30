@@ -1,0 +1,38 @@
+Linear-encoding follow-up of the series V1 and V2
+properties: 1067 in 212 model sets
+archived outcomes of the linear encoding: TIMEOUT 4, cannot 218, false 644, true 201
+
+Outcomes per variant
+  lin     control (archived file)  TIMEOUT 4, cannot 218, false 644, true 201   (ProVerif time 872.9 s)
+          V1: TIMEOUT 4, cannot 18, false 11, true 10
+          V2: cannot 200, false 633, true 191
+  linind  option [induction]       TIMEOUT 8, cannot 215, false 643, true 201   (ProVerif time 1213.5 s)
+          V1: TIMEOUT 8, cannot 15, false 10, true 10
+          V2: cannot 200, false 633, true 191
+  linax   stamps and axiom         false 645, true 422   (ProVerif time 381.8 s)
+          V1: false 12, true 31
+          V2: false 633, true 391
+
+Transitions from the archived outcome of the linear encoding
+  lin: TIMEOUT -> TIMEOUT 4, cannot -> cannot 218, false -> false 644, true -> true 201
+  linind: TIMEOUT -> TIMEOUT 4, cannot -> TIMEOUT 3, cannot -> cannot 215, false -> TIMEOUT 1, false -> false 643, true -> true 201
+  linax: TIMEOUT -> false 1, TIMEOUT -> true 3, cannot -> true 218, false -> false 644, true -> true 201
+
+check 1, control repeats the archived verdicts: OK (0 deviations)
+lin: outcome for 845 of 1067 properties, 845 of 845 equal to the Tamarin outcome on T, 0 of the 218 archived answers "cannot be proved" now decided (0 true, 0 false)
+  check 2, no contradiction to Tamarin on T: OK (0 contradictions)
+  check 3, no contradiction to the archived linear outcome: OK (0 contradictions)
+  without outcome: TIMEOUT 4, cannot 218
+linind: outcome for 844 of 1067 properties, 844 of 844 equal to the Tamarin outcome on T, 0 of the 218 archived answers "cannot be proved" now decided (0 true, 0 false)
+  check 2, no contradiction to Tamarin on T: OK (0 contradictions)
+  check 3, no contradiction to the archived linear outcome: OK (0 contradictions)
+  without outcome: TIMEOUT 8, cannot 215
+    V1 lms_h2w2 LS1: archived cannot, linind TIMEOUT
+    V1 lms_h2w2 LS3_forge: archived cannot, linind TIMEOUT
+    V1 lms_h2w2 LS4_pure: archived cannot, linind TIMEOUT
+    V1 lms_h2w2 exec: archived false, linind TIMEOUT
+linax: outcome for 1067 of 1067 properties, 1067 of 1067 equal to the Tamarin outcome on T, 218 of the 218 archived answers "cannot be proved" now decided (218 true, 0 false)
+  check 2, no contradiction to Tamarin on T: OK (0 contradictions)
+  check 3, no contradiction to the archived linear outcome: OK (0 contradictions)
+
+RESULT: all checks hold

@@ -1,0 +1,47 @@
+== lmots_w1m1_pub: 40 of 40 verdicts conclusive, 0 excluded pair(s), 0 unexpected outcome(s), 0 predicted outcome(s) without a verdict
+   property        U            Urb          lin          rep          base         rb1          cl1          omega        
+   LS1_unforge     H            H            H            H            H            H            H            H            
+   LS1_unforge_norevealW            W            W            W            W            W            W            W            
+   exec_accept     W            W            W            W            W            W            W            W            
+   forge           H            H            H            H            H            H            H            H            
+   forge_noreveal  W            W            W            W            W            W            W            W            
+== lms_h1w1_pub: 51 of 52 verdicts conclusive, 0 excluded pair(s), 0 unexpected outcome(s), 0 predicted outcome(s) without a verdict
+   property        U            Urb          lin          rep          base         rb1          cl1          omega        
+   LS1             H            H            H            H            H            H            H            H            
+   LS1_noreveal    W            W            W            W            W            W            W            W            
+   LS3_forge       H            H            H            H            H            H            H            H            
+   LS3_forge_norevealW            W            W            W            W            W            W            W            
+   LS4             -            -            -            -            H            H            H            W            
+   LS4_pure        H            W            N(cannot)    W            H            W            W            W            
+   exec            W            W            W            W            W            W            W            W            
+== lmots_w3m1_pub: 38 of 40 verdicts conclusive, 0 excluded pair(s), 0 unexpected outcome(s), 0 predicted outcome(s) without a verdict
+   property        U            Urb          lin          rep          base         rb1          cl1          omega        
+   LS1_unforge     H            H            N(cannot)    W            H            W            W            W            
+   LS1_unforge_norevealW            W            W            W            W            W            W            W            
+   exec_accept     W            W            W            W            W            W            W            W            
+   forge           H            H            N(cannot)    W            H            W            W            W            
+   forge_noreveal  W            W            W            W            W            W            W            W            
+== lmots_w4m1_pub: 38 of 40 verdicts conclusive, 0 excluded pair(s), 0 unexpected outcome(s), 0 predicted outcome(s) without a verdict
+   property        U            Urb          lin          rep          base         rb1          cl1          omega        
+   LS1_unforge     H            H            N(cannot)    W            H            W            W            W            
+   LS1_unforge_norevealW            W            W            W            W            W            W            W            
+   exec_accept     W            W            W            W            W            W            W            W            
+   forge           H            H            N(cannot)    W            H            W            W            W            
+   forge_noreveal  W            W            W            W            W            W            W            W            
+== lms_h2w1_pub: 51 of 52 verdicts conclusive, 0 excluded pair(s), 0 unexpected outcome(s), 0 predicted outcome(s) without a verdict
+   property        U            Urb          lin          rep          base         rb1          cl1          omega        
+   LS1             H            H            H            H            H            H            H            H            
+   LS1_noreveal    W            W            W            W            W            W            W            W            
+   LS3_forge       H            H            H            H            H            H            H            H            
+   LS3_forge_norevealW            W            W            W            W            W            W            W            
+   LS4             -            -            -            -            H            H            H            W            
+   LS4_pure        H            W            N(cannot)    W            H            W            W            W            
+   exec            W            W            W            W            W            W            W            W            
+== lmots_w2m2_pub: 38 of 40 verdicts conclusive, 0 excluded pair(s), 0 unexpected outcome(s), 0 predicted outcome(s) without a verdict
+   property        U            Urb          lin          rep          base         rb1          cl1          omega        
+   LS1_unforge     H            H            N(cannot)    W            H            W            W            W            
+   LS1_unforge_norevealW            W            W            W            W            W            W            W            
+   exec_accept     W            W            W            W            W            W            W            W            
+   forge           H            H            N(cannot)    W            H            W            W            W            
+   forge_noreveal  W            W            W            W            W            W            W            W            
+== total: {"sets": 6, "properties": 34, "records": 264, "conclusive": 256, "both_tools_agree_on_T": 32, "both_tools_differ_on_T": 0, "excluded_pairs": 0, "unexpected": 0, "predicted_without_verdict": 0}

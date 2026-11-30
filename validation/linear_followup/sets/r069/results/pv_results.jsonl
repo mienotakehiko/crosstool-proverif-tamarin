@@ -1,0 +1,6 @@
+{"model": "R069_PV_lin", "query": "reachA", "verdict": "false", "rc": 0, "seconds": 0.01, "sha256": "6a859bdabd3fc36a7efc7e7f5d3f5067bbeef6293012cb4c369621d71da5620c", "timeout_s": 60}
+{"model": "R069_PV_lin", "query": "uniqA", "verdict": "cannot", "rc": 0, "seconds": 0.01, "sha256": "6a859bdabd3fc36a7efc7e7f5d3f5067bbeef6293012cb4c369621d71da5620c", "timeout_s": 60}
+{"model": "R069_PV_linax", "query": "reachA", "verdict": "false", "rc": 0, "seconds": 0.01, "sha256": "6bc18f3d69902d24db654217ca3bea07a2ca36fae7d81c0a1f4d46d96132e8fb", "timeout_s": 60}
+{"model": "R069_PV_linax", "query": "uniqA", "verdict": "true", "rc": 0, "seconds": 0.01, "sha256": "6bc18f3d69902d24db654217ca3bea07a2ca36fae7d81c0a1f4d46d96132e8fb", "timeout_s": 60}
+{"model": "R069_PV_linind", "query": "reachA", "verdict": "false", "rc": 0, "seconds": 0.01, "sha256": "adbb81a4c29598dd3a20b13ef5e1b650681e40a172ff6d29ebd2588f09d1c720", "timeout_s": 60}
+{"model": "R069_PV_linind", "query": "uniqA", "verdict": "cannot", "rc": 0, "seconds": 0.01, "sha256": "adbb81a4c29598dd3a20b13ef5e1b650681e40a172ff6d29ebd2588f09d1c720", "timeout_s": 60}

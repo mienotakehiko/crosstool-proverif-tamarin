@@ -1,0 +1,12 @@
+{"model": "LMS_H1W1_PV_lin", "query": "exec", "verdict": "false", "rc": 0, "seconds": 0.03, "sha256": "db281496a6f36e67331e5342fb4e234da6ea6bcf4cad3638fa3d1d9927d64dc2", "timeout_s": 600}
+{"model": "LMS_H1W1_PV_lin", "query": "LS4_pure", "verdict": "cannot", "rc": 0, "seconds": 0.03, "sha256": "db281496a6f36e67331e5342fb4e234da6ea6bcf4cad3638fa3d1d9927d64dc2", "timeout_s": 600}
+{"model": "LMS_H1W1_PV_lin", "query": "LS1", "verdict": "true", "rc": 0, "seconds": 0.03, "sha256": "db281496a6f36e67331e5342fb4e234da6ea6bcf4cad3638fa3d1d9927d64dc2", "timeout_s": 600}
+{"model": "LMS_H1W1_PV_lin", "query": "LS3_forge", "verdict": "true", "rc": 0, "seconds": 0.03, "sha256": "db281496a6f36e67331e5342fb4e234da6ea6bcf4cad3638fa3d1d9927d64dc2", "timeout_s": 600}
+{"model": "LMS_H1W1_PV_linax", "query": "exec", "verdict": "false", "rc": 0, "seconds": 0.03, "sha256": "a8ae934a26b1abeee8ccf7e8adf3c9a4cbd56ddd6a4477bae9bf2ac7fdceccce", "timeout_s": 600}
+{"model": "LMS_H1W1_PV_linax", "query": "LS4_pure", "verdict": "true", "rc": 0, "seconds": 0.03, "sha256": "a8ae934a26b1abeee8ccf7e8adf3c9a4cbd56ddd6a4477bae9bf2ac7fdceccce", "timeout_s": 600}
+{"model": "LMS_H1W1_PV_linax", "query": "LS1", "verdict": "true", "rc": 0, "seconds": 0.03, "sha256": "a8ae934a26b1abeee8ccf7e8adf3c9a4cbd56ddd6a4477bae9bf2ac7fdceccce", "timeout_s": 600}
+{"model": "LMS_H1W1_PV_linax", "query": "LS3_forge", "verdict": "true", "rc": 0, "seconds": 0.03, "sha256": "a8ae934a26b1abeee8ccf7e8adf3c9a4cbd56ddd6a4477bae9bf2ac7fdceccce", "timeout_s": 600}
+{"model": "LMS_H1W1_PV_linind", "query": "exec", "verdict": "false", "rc": 0, "seconds": 0.03, "sha256": "93d3fad58ab828ac49d51ccb0e4648f5d082682876237be165c49ffe519d3ea5", "timeout_s": 600}
+{"model": "LMS_H1W1_PV_linind", "query": "LS4_pure", "verdict": "cannot", "rc": 0, "seconds": 0.03, "sha256": "93d3fad58ab828ac49d51ccb0e4648f5d082682876237be165c49ffe519d3ea5", "timeout_s": 600}
+{"model": "LMS_H1W1_PV_linind", "query": "LS1", "verdict": "true", "rc": 0, "seconds": 0.03, "sha256": "93d3fad58ab828ac49d51ccb0e4648f5d082682876237be165c49ffe519d3ea5", "timeout_s": 600}
+{"model": "LMS_H1W1_PV_linind", "query": "LS3_forge", "verdict": "true", "rc": 0, "seconds": 0.03, "sha256": "93d3fad58ab828ac49d51ccb0e4648f5d082682876237be165c49ffe519d3ea5", "timeout_s": 600}

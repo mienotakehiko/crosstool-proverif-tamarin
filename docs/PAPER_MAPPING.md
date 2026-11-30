@@ -43,6 +43,8 @@ This map relates every experimental series of the paper to its records in this r
 | Reveal alternative of the signers | [`scheduler/lemma2/predict_reveal.py`](../scheduler/lemma2/predict_reveal.py) | command in [`scheduler/README.md`](../scheduler/README.md) |
 | Reveal alternative in the one-time password family, prover runs | [`validation/V1-families/reveal_followup/`](../validation/V1-families/reveal_followup/) | `python3 -B validation/V1-families/reveal_followup/summarize_reveal.py --no-write` |
 | Reveal alternative of two signers with a public derivation function, prover runs | [`validation/V1-families/public_derivation_followup/`](../validation/V1-families/public_derivation_followup/) | `python3 -B validation/V1-families/public_derivation_followup/summarize_public.py --no-write` |
+| Reveal alternative of six further signers with a public derivation function, prover runs | [`validation/V1-families/public_derivation_extension/`](../validation/V1-families/public_derivation_extension/) | `python3 -B validation/V1-families/public_derivation_extension/summarize_public_extension.py . validation/V1-families/public_derivation_extension --no-write` |
+| Linear ProVerif encoding with the option `[induction]` and with stamps and one axiom, ProVerif runs on the 212 model sets of V1 and V2 | [`validation/linear_followup/`](../validation/linear_followup/) | `python3 -B validation/linear_followup/summarize_linear.py . validation/linear_followup --no-write` |
 
 ## Counting rules
 
@@ -58,7 +60,7 @@ Series K compares 49 lemmas in the original stage and 12 lemmas in a separate di
 
 The counts of the validation series follow from [`validation/common/xcheck.py`](../validation/common/xcheck.py), which counts the excluded verdict pairs and the agreement on the standard system. The Achievement Levels come from the program `al_assign` of generator 0.1.2 with decision tree 1.1. The counts of V1 and V2 refer to the renamed inputs that the [validation notes](../validation/README.md) describe.
 
-The reveal follow-up and the public-derivation follow-up of series V1 hold 64 and 92 records of their own, which enter none of the counts of the validation series.
+The reveal follow-up, the public-derivation follow-up and its extension hold 64, 92 and 264 records of their own, and the linear follow-up holds 3,201. These records enter none of the counts of the validation series.
 
 ## Records that this repository lacks
 
@@ -71,8 +73,10 @@ The reveal follow-up and the public-derivation follow-up of series V1 hold 64 an
 | Pair-shaped probes of V2 | Complete tool outputs | [`raw-verdict-lines.tsv`](../validation/V2-boundary/sets/pair/raw-verdict-lines.tsv) with the verdict line and the hash of each output |
 | Reveal follow-up of V1 | Complete tool outputs | [`raw-verdict-lines.tsv`](../validation/V1-families/reveal_followup/records/raw-verdict-lines.tsv) with the verdict line and the hash of each output |
 | Public-derivation follow-up of V1 | Complete tool outputs | [`raw-verdict-lines.tsv`](../validation/V1-families/public_derivation_followup/records/raw-verdict-lines.tsv) with the verdict line and the hash of each output |
+| Extension of the public-derivation follow-up of V1 | Complete tool outputs | [`raw-verdict-lines.tsv`](../validation/V1-families/public_derivation_extension/records/raw-verdict-lines.tsv) with the verdict line and the hash of each output |
+| Linear follow-up of V1 and V2 | Complete ProVerif outputs of 633 of the 636 files | [`raw-verdict-lines.tsv`](../validation/linear_followup/records/raw-verdict-lines.tsv) with the result line and the hash of each output, and the three complete outputs of LMS(1,2) under [`samples/`](../validation/linear_followup/samples/) |
 | Benchmark comparison of V6 | Exported ProVerif files and tool outputs of the 1,132 jobs, and the container images | One row per job with the outcome, the error message, the time and the memory, and the hashes of the binaries of both images |
-| Follow-up of V6 on the build B3 | The binary of B3, the container images and the exports of the ordinary runs of the five pairs | The build log, the hashes of the patched source and of the binary, the exports of the parser pass and the complete stage files of the regression |
+| Follow-up of V6 on the build B3 | The binary of B3, the container images, the exports of the ordinary runs of the five pairs and the record files of the single export under B0 | The build log, the hashes of the patched source and of the binary, the exports of the parser pass and the complete stage files of the regression |
 | Series V3 | Items for five of the eight causes | 41 items for three causes |
 
 The reports of the generator and its grade tables call Hypothesis 1 of the paper "Theorem 1", its name in an early draft, and [`cimc/README.md`](../cimc/README.md) explains this name. The file names of two search heuristics differ from their job identifiers. The archived outputs of P3 and P5 use `rank-lower-s` and `rank-upper-s` for the heuristics `s` and `S`, because some file systems ignore case. The records keep the original spelling.

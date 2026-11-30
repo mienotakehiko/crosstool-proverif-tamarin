@@ -1,0 +1,12 @@
+{"model": "LMS_H2W2_PV_lin", "query": "exec", "verdict": "false", "rc": 0, "seconds": 263.7, "sha256": "639a5ab4ed832509c60a243a9ad5468b5d98f8cc27b7df53c6d084d5f7d80392", "timeout_s": 600}
+{"model": "LMS_H2W2_PV_lin", "query": "LS4_pure", "verdict": "cannot", "rc": 0, "seconds": 263.7, "sha256": "639a5ab4ed832509c60a243a9ad5468b5d98f8cc27b7df53c6d084d5f7d80392", "timeout_s": 600}
+{"model": "LMS_H2W2_PV_lin", "query": "LS1", "verdict": "cannot", "rc": 0, "seconds": 263.7, "sha256": "639a5ab4ed832509c60a243a9ad5468b5d98f8cc27b7df53c6d084d5f7d80392", "timeout_s": 600}
+{"model": "LMS_H2W2_PV_lin", "query": "LS3_forge", "verdict": "cannot", "rc": 0, "seconds": 263.7, "sha256": "639a5ab4ed832509c60a243a9ad5468b5d98f8cc27b7df53c6d084d5f7d80392", "timeout_s": 600}
+{"model": "LMS_H2W2_PV_linax", "query": "exec", "verdict": "false", "rc": 0, "seconds": 41.73, "sha256": "a68658ba14e77a8416545c3a4879b3d15c933593364c7ff9d18bd9769d75b35a", "timeout_s": 600}
+{"model": "LMS_H2W2_PV_linax", "query": "LS4_pure", "verdict": "true", "rc": 0, "seconds": 41.73, "sha256": "a68658ba14e77a8416545c3a4879b3d15c933593364c7ff9d18bd9769d75b35a", "timeout_s": 600}
+{"model": "LMS_H2W2_PV_linax", "query": "LS1", "verdict": "true", "rc": 0, "seconds": 41.73, "sha256": "a68658ba14e77a8416545c3a4879b3d15c933593364c7ff9d18bd9769d75b35a", "timeout_s": 600}
+{"model": "LMS_H2W2_PV_linax", "query": "LS3_forge", "verdict": "true", "rc": 0, "seconds": 41.73, "sha256": "a68658ba14e77a8416545c3a4879b3d15c933593364c7ff9d18bd9769d75b35a", "timeout_s": 600}
+{"model": "LMS_H2W2_PV_linind", "query": "exec", "verdict": "TIMEOUT", "rc": -2, "seconds": 600.03, "sha256": "cbe345981ad83a918ab253a9181390de4a0e3a3ce8eeb0e06205d39a8b99ad89", "timeout_s": 600}
+{"model": "LMS_H2W2_PV_linind", "query": "LS4_pure", "verdict": "TIMEOUT", "rc": -2, "seconds": 600.03, "sha256": "cbe345981ad83a918ab253a9181390de4a0e3a3ce8eeb0e06205d39a8b99ad89", "timeout_s": 600}
+{"model": "LMS_H2W2_PV_linind", "query": "LS1", "verdict": "TIMEOUT", "rc": -2, "seconds": 600.03, "sha256": "cbe345981ad83a918ab253a9181390de4a0e3a3ce8eeb0e06205d39a8b99ad89", "timeout_s": 600}
+{"model": "LMS_H2W2_PV_linind", "query": "LS3_forge", "verdict": "TIMEOUT", "rc": -2, "seconds": 600.03, "sha256": "cbe345981ad83a918ab253a9181390de4a0e3a3ce8eeb0e06205d39a8b99ad89", "timeout_s": 600}

@@ -14,7 +14,7 @@ Model files, inputs and verdict records keep the bytes of the runs. The table of
 | --- | --- |
 | Host names and local paths replaced by placeholders | Logs, environment records and command files of the runs |
 | Notes or headings translated into English | Two tables and one log excerpt |
-| Messages translated into English, commands unchanged | Four run scripts of series X2 |
+| Messages translated into English, commands unchanged | Four run scripts of series X2 and one run script of the follow-up of series V6 |
 | Docstrings and comments revised, statements unchanged | Scripts of the validation series and of Lemma 2 |
 | Default paths or input lists adapted to the layout of this repository | Five scripts, which the table marks |
 

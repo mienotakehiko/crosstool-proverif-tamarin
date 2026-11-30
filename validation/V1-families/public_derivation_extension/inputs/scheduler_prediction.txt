@@ -1,0 +1,12 @@
+LMOTS_W1M1: 18 words; authentication with reveal alternative: holds; without it: holds
+LMOTS_W1M1_PUB: 32 words; authentication with reveal alternative: holds; without it: fails; e.g. RevealSeed(I#1) Accept(I#1,0)
+LMS_H1W1: 46 words; authentication with reveal alternative: holds; without it: holds
+LMS_H1W1_PUB: 86 words; authentication with reveal alternative: holds; without it: fails; e.g. RevealSeed(I#1) Accept(I#1,0,0)
+LMOTS_W3M1: 66 words; authentication with reveal alternative: holds; without it: holds
+LMOTS_W3M1_PUB: 314 words; authentication with reveal alternative: holds; without it: fails; e.g. RevealSeed(I#1) Accept(I#1,0)
+LMOTS_W4M1: 130 words; authentication with reveal alternative: holds; without it: holds
+LMOTS_W4M1_PUB: 1138 words; authentication with reveal alternative: holds; without it: fails; e.g. RevealSeed(I#1) Accept(I#1,0)
+LMS_H2W1: 54 words; authentication with reveal alternative: holds; without it: holds
+LMS_H2W1_PUB: 170 words; authentication with reveal alternative: holds; without it: fails; e.g. RevealSeed(I#1) Accept(I#1,0,0)
+LMOTS_W2M2: 130 words; authentication with reveal alternative: holds; without it: holds
+LMOTS_W2M2_PUB: 1138 words; authentication with reveal alternative: holds; without it: fails; e.g. RevealSeed(I#1) Accept(I#1,0,0)

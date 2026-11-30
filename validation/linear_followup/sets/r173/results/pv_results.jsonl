@@ -1,0 +1,12 @@
+{"model": "R173_PV_lin", "query": "reachA", "verdict": "false", "rc": 0, "seconds": 0.02, "sha256": "0c08eca8f30c6add25bc5b91c1b29c181272c10a1b9287232bbc8dbd73557219", "timeout_s": 60}
+{"model": "R173_PV_lin", "query": "uniqA", "verdict": "cannot", "rc": 0, "seconds": 0.02, "sha256": "0c08eca8f30c6add25bc5b91c1b29c181272c10a1b9287232bbc8dbd73557219", "timeout_s": 60}
+{"model": "R173_PV_lin", "query": "reachB", "verdict": "false", "rc": 0, "seconds": 0.02, "sha256": "0c08eca8f30c6add25bc5b91c1b29c181272c10a1b9287232bbc8dbd73557219", "timeout_s": 60}
+{"model": "R173_PV_lin", "query": "reachT", "verdict": "false", "rc": 0, "seconds": 0.02, "sha256": "0c08eca8f30c6add25bc5b91c1b29c181272c10a1b9287232bbc8dbd73557219", "timeout_s": 60}
+{"model": "R173_PV_linax", "query": "reachA", "verdict": "false", "rc": 0, "seconds": 0.03, "sha256": "ffc9f8d810da5e8318fc6dba782e22c33491f7ced2cdcb96dd53beceac8b0694", "timeout_s": 60}
+{"model": "R173_PV_linax", "query": "uniqA", "verdict": "true", "rc": 0, "seconds": 0.03, "sha256": "ffc9f8d810da5e8318fc6dba782e22c33491f7ced2cdcb96dd53beceac8b0694", "timeout_s": 60}
+{"model": "R173_PV_linax", "query": "reachB", "verdict": "false", "rc": 0, "seconds": 0.03, "sha256": "ffc9f8d810da5e8318fc6dba782e22c33491f7ced2cdcb96dd53beceac8b0694", "timeout_s": 60}
+{"model": "R173_PV_linax", "query": "reachT", "verdict": "false", "rc": 0, "seconds": 0.03, "sha256": "ffc9f8d810da5e8318fc6dba782e22c33491f7ced2cdcb96dd53beceac8b0694", "timeout_s": 60}
+{"model": "R173_PV_linind", "query": "reachA", "verdict": "false", "rc": 0, "seconds": 0.02, "sha256": "8795239b0e28e7ca3e193dad2da0329b03bdfaf92ad4f62c243ac3041a862484", "timeout_s": 60}
+{"model": "R173_PV_linind", "query": "uniqA", "verdict": "cannot", "rc": 0, "seconds": 0.02, "sha256": "8795239b0e28e7ca3e193dad2da0329b03bdfaf92ad4f62c243ac3041a862484", "timeout_s": 60}
+{"model": "R173_PV_linind", "query": "reachB", "verdict": "false", "rc": 0, "seconds": 0.02, "sha256": "8795239b0e28e7ca3e193dad2da0329b03bdfaf92ad4f62c243ac3041a862484", "timeout_s": 60}
+{"model": "R173_PV_linind", "query": "reachT", "verdict": "false", "rc": 0, "seconds": 0.02, "sha256": "8795239b0e28e7ca3e193dad2da0329b03bdfaf92ad4f62c243ac3041a862484", "timeout_s": 60}

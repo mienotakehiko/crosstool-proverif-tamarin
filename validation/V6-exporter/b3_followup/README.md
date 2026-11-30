@@ -42,6 +42,24 @@ let rInitSucc =
 
 In this mode ProVerif parses the file and evaluates no query, so its summary reads `No query in the input file.` although the export contains a query.
 
+## The export of B0
+
+A third run exports the same lemma with the unmodified exporter B0 in its container image of the benchmark comparison. The script [`scripts/single/probe.sh`](scripts/single/probe.sh) performs it in the mode `b0` and passes the file to ProVerif with a limit of 300 s. The export ends with exit code 0, ProVerif ends with exit code 0, and the check of the probe finds no syntax diagnostic. B0 writes both inputs of the rule with fresh variables.
+
+```
+let rInitSucc =
+        in(publicChannel, helperVar0: bitstring);
+        in(publicChannel, helperVar1: bitstring);
+        event eTheory();
+        event eIsSucc(myzero(), S(myzero()));
+        event eIsZero(myzero());
+        insert tSucc(myzero(), S(myzero())).
+```
+
+Neither variable occurs again in the process, so the process of B0 accepts any two messages where the rule requires `myzero` and `S(myzero)`. This is the first defect of the upstream report at an input fact. The probe lists the same five input lines as under B2 and B3, and lines 108, 110 and 173 are equal under the three builds.
+
+The file [`single/b0/console-excerpt.txt`](single/b0/console-excerpt.txt) is an excerpt of the terminal output of this run, which dates from 27 or 28 November 2026. It leaves out the shell prompts and the two lines that name the output directory, and the terminal shows the tab characters of the list of input lines as spaces. The repository holds neither the export nor the other record files of this run.
+
 ## The five pairs of the YubiKey theory under B3
 
 The third run passes the five pairs of the theory through the evaluation scripts of the artifact with the limits of the benchmark comparison, 300 s and 8,192 MB. The B3 binary replaces the exporter of the B2 image by a read-only mount, and every other file of the image stays the same. A separate pass calls ProVerif with `-parse-only` on each export.
@@ -77,9 +95,9 @@ A textual scan of the 121 theories agrees with this result. It finds an input of
 
 - The five pairs have no definitive outcome under any build. The runs show that the syntax error is gone and say nothing about the lemmas.
 - The statement on the other 561 pairs follows from the rows of B2 and from the patch. It rests on no run of B3 for these pairs.
-- The records hold no export of the unmodified exporter B0 for this theory. By a reading of the source, B0 writes such an input as a helper variable without a check and accepts every message there.
+- For the unmodified exporter B0, the repository holds an excerpt of the terminal output and not the export itself. The excerpt shows the process of the rule `InitSucc` and the five input lines. A statement on any other part of that export rests on a reading of the source.
 - The rows of the runs record that the exporter omits the restriction `smaller_implies_unequal` of the theory under B0, B2 and B3, and the stored exports of B2 and B3 state the omission.
-- The patch comes without a proof of semantic preservation and without a review by the maintainers of the exporter.
+- The patch comes without a proof of semantic preservation and without a review by the maintainers of the exporter. On 27 November 2026, a maintainer acknowledged the upstream report and asked a further developer to examine it. A comment of the same day adds this patch to the report.
 
 ## Files
 
@@ -87,6 +105,7 @@ A textual scan of the 121 theories agrees with this result. It finds an input of
 | --- | --- |
 | [`single/b2/`](single/b2/), [`single/b3/`](single/b3/) | Commands, exit codes, logs, hashes and the export of the lemma `Login_reachable` under each build |
 | [`single/b2-b3.diff`](single/b2-b3.diff) | Difference of the two exports |
+| [`single/b0/console-excerpt.txt`](single/b0/console-excerpt.txt) | Excerpt of the terminal output of the export under B0 |
 | [`build/`](build/) | Build log of B3, the patch, the difference of the source file and the hashes of the patched file and of the binary |
 | [`five_pairs/`](five_pairs/) | Conditions, summary table and, for each index, the records of the parser pass and of the ordinary run |
 | [`regression/`](regression/) | Stage files, summaries and inputs of the regression under B3, in the layout of [`runs/X1/step8/`](../../../runs/X1/step8/) |

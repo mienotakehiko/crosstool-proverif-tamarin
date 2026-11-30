@@ -1,0 +1,6 @@
+start_utc: 2026-11-28T01:48:30Z
+repository_commit: 69cd2b32f09c53014cd4b4f3d5eac776ceed62f2
+tracked_files_modified: 0
+variants_sha256: a2de2f1f9d9bc8911345abf52513bf5aef143f588351bc3f69133c154066750e
+proverif: Proverif 2.05. Cryptographic protocol verifier, by Bruno Blanchet, Vincent Cheval, and Marc Sylvestre
+end_utc: 2026-11-28T02:28:24Z

@@ -1,0 +1,15 @@
+{"model": "R140_PV_lin", "query": "reachA", "verdict": "false", "rc": 0, "seconds": 0.02, "sha256": "c659bf2b4986cc22fa42a21d182cedc9c7c49bbc9d5411bd6dcbb4e825efb87d", "timeout_s": 60}
+{"model": "R140_PV_lin", "query": "uniqA", "verdict": "cannot", "rc": 0, "seconds": 0.02, "sha256": "c659bf2b4986cc22fa42a21d182cedc9c7c49bbc9d5411bd6dcbb4e825efb87d", "timeout_s": 60}
+{"model": "R140_PV_lin", "query": "auth", "verdict": "true", "rc": 0, "seconds": 0.02, "sha256": "c659bf2b4986cc22fa42a21d182cedc9c7c49bbc9d5411bd6dcbb4e825efb87d", "timeout_s": 60}
+{"model": "R140_PV_lin", "query": "accept", "verdict": "true", "rc": 0, "seconds": 0.02, "sha256": "c659bf2b4986cc22fa42a21d182cedc9c7c49bbc9d5411bd6dcbb4e825efb87d", "timeout_s": 60}
+{"model": "R140_PV_lin", "query": "forge", "verdict": "true", "rc": 0, "seconds": 0.02, "sha256": "c659bf2b4986cc22fa42a21d182cedc9c7c49bbc9d5411bd6dcbb4e825efb87d", "timeout_s": 60}
+{"model": "R140_PV_linax", "query": "reachA", "verdict": "false", "rc": 0, "seconds": 0.03, "sha256": "543e0c10b7dbaccbaf174d1c5307e09f58675fcf21740029b36a6b9fef398fdf", "timeout_s": 60}
+{"model": "R140_PV_linax", "query": "uniqA", "verdict": "true", "rc": 0, "seconds": 0.03, "sha256": "543e0c10b7dbaccbaf174d1c5307e09f58675fcf21740029b36a6b9fef398fdf", "timeout_s": 60}
+{"model": "R140_PV_linax", "query": "auth", "verdict": "true", "rc": 0, "seconds": 0.03, "sha256": "543e0c10b7dbaccbaf174d1c5307e09f58675fcf21740029b36a6b9fef398fdf", "timeout_s": 60}
+{"model": "R140_PV_linax", "query": "accept", "verdict": "true", "rc": 0, "seconds": 0.03, "sha256": "543e0c10b7dbaccbaf174d1c5307e09f58675fcf21740029b36a6b9fef398fdf", "timeout_s": 60}
+{"model": "R140_PV_linax", "query": "forge", "verdict": "true", "rc": 0, "seconds": 0.03, "sha256": "543e0c10b7dbaccbaf174d1c5307e09f58675fcf21740029b36a6b9fef398fdf", "timeout_s": 60}
+{"model": "R140_PV_linind", "query": "reachA", "verdict": "false", "rc": 0, "seconds": 0.02, "sha256": "996ed79eacfb983e48e7285963e696fd985cddf1043dbf085cc3eb1bb3d1ffd5", "timeout_s": 60}
+{"model": "R140_PV_linind", "query": "uniqA", "verdict": "cannot", "rc": 0, "seconds": 0.02, "sha256": "996ed79eacfb983e48e7285963e696fd985cddf1043dbf085cc3eb1bb3d1ffd5", "timeout_s": 60}
+{"model": "R140_PV_linind", "query": "auth", "verdict": "true", "rc": 0, "seconds": 0.02, "sha256": "996ed79eacfb983e48e7285963e696fd985cddf1043dbf085cc3eb1bb3d1ffd5", "timeout_s": 60}
+{"model": "R140_PV_linind", "query": "accept", "verdict": "true", "rc": 0, "seconds": 0.02, "sha256": "996ed79eacfb983e48e7285963e696fd985cddf1043dbf085cc3eb1bb3d1ffd5", "timeout_s": 60}
+{"model": "R140_PV_linind", "query": "forge", "verdict": "true", "rc": 0, "seconds": 0.02, "sha256": "996ed79eacfb983e48e7285963e696fd985cddf1043dbf085cc3eb1bb3d1ffd5", "timeout_s": 60}

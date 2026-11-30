@@ -9,8 +9,10 @@ This directory holds the plan, the scripts, the inputs and the records of the va
 | [`V1-families/`](V1-families/) | V1 | 12 members of the LM-OTS, LMS and one-time password families with their predictions |
 | [`V1-families/reveal_followup/`](V1-families/reveal_followup/) | follow-up of V1 | Two members of the one-time password family with and without the reveal alternative ([notes](V1-families/reveal_followup/README.md)) |
 | [`V1-families/public_derivation_followup/`](V1-families/public_derivation_followup/) | follow-up of V1 | LM-OTS(2,1) and LMS(1,2) with a public derivation function, with and without the reveal alternative ([notes](V1-families/public_derivation_followup/README.md)) |
+| [`V1-families/public_derivation_extension/`](V1-families/public_derivation_extension/) | follow-up of V1 | Six further LM-OTS and LMS members with a public derivation function, with and without the reveal alternative ([notes](V1-families/public_derivation_extension/README.md)) |
 | [`V2-random/`](V2-random/) | V2 | 200 random CIMs from the seed 20261116 |
 | [`V2-boundary/`](V2-boundary/) | V2 | 12 boundary probes and 4 pair-shaped probes ([notes](V2-boundary/README.md)) |
+| [`linear_followup/`](linear_followup/) | follow-up of V1 and V2 | Three variants of the linear ProVerif encoding of all 212 model sets, which are the generated file, the option `[induction]` and stamps with one axiom ([notes](linear_followup/README.md)) |
 | [`V3-diagnosis/`](V3-diagnosis/) | V3 | 41 sealed labels and the predictions of decision tree 1.1 |
 | [`V4-mutation/`](V4-mutation/) | V4 | 30 mutants and 2 controls of the two signers, and 94 input mutants |
 | [`V6-exporter/`](V6-exporter/) | V6 | Two exporter probes on the upstream head of Tamarin, and the benchmark of the translation artifact under the exporter builds B0 and B2 ([notes](V6-exporter/benchmark/README.md)), and the follow-up on the build B3 ([notes](V6-exporter/b3_followup/README.md)) |
@@ -43,6 +45,8 @@ The first command recomputes 527 counts of the series V1 to V4 and V7, including
 | V1 | 372 records on 50 properties, 322 with a verdict | No excluded pair. Both tools agree on all 43 properties that both decide on T. The verdicts confirm 346 of 372 predicted cells and contradict none |
 | V1, reveal follow-up | 64 records on 8 properties, all with a verdict | No excluded pair. Both tools agree on all 8 properties on T. The authentication property of the one-time password family holds with the reveal alternative and has a trace without it. The [follow-up notes](V1-families/reveal_followup/README.md) report the runs |
 | V1, public-derivation follow-up | 92 records on 12 properties, 87 with a verdict | No excluded pair. Both tools agree on all 11 properties that both decide on T. With a public derivation function, the unforgeability of the two signers holds with the reveal alternative and has a trace without it. The [follow-up notes](V1-families/public_derivation_followup/README.md) report the runs |
+| V1, extension of the public-derivation follow-up | 264 records on 34 properties, 256 with a verdict | No excluded pair. Both tools agree on all 32 properties that both decide on T. With a public derivation function, the unforgeability of six further signers holds with the reveal alternative and has a trace without it. The [extension notes](V1-families/public_derivation_extension/README.md) report the runs |
+| V1 and V2, linear follow-up | 3,201 ProVerif records on 1,067 properties in three variants of the linear encoding | The generated file repeats the 845 verdicts and the 218 answers "cannot be proved" of the series. The option `[induction]` decides none of the 218 open properties. With stamps on the state channel and one axiom, ProVerif decides all 1,067 properties with the outcomes of Tamarin on T. ProVerif assumes the axiom, and a manual argument supports it. The [follow-up notes](linear_followup/README.md) report the runs |
 | V2, random | 8,192 records on 1,024 properties, 7,986 with a verdict | No excluded pair. Both tools agree on all 1,024 properties on T |
 | V2, boundary | 12 probes | Generator 0.1.2 refuses all ten probes outside its fragment. The [boundary notes](V2-boundary/README.md) report the prover runs |
 | V3 | 41 items | Decision tree 1.1 assigns the labeled cause to all 41 items, which cover three of the eight causes |
@@ -65,6 +69,7 @@ The seven input mutants that the generator accepts all come from the operator `l
 | `V1-families/make_family.py` | Write the 12 family inputs and their predictions |
 | `V1-families/summarize_e1.py` | Summarize times, proof steps and memory per family member |
 | `V2-random/gen_small_cims.py` | Write the 200 random inputs from the seed and verify them against the manifest |
+| `linear_followup/make_variants.py`, `linear_followup/summarize_linear.py` | Derive the two variants of every linear encoding and compare the records of the follow-up with the records of V1 and V2 |
 | `V2-boundary/run_boundary.py` | Compile the probes and, on request, run both provers on them |
 | `V3-diagnosis/build_labels.py`, `predict.py`, `score_diagnosis.py` | Build the labels, collect the predictions and score them |
 | `V3-diagnosis/make_resource_runs.py`, `e7_items.py` | Prepare runs under chosen resource limits and derive items from the reruns of V7 |

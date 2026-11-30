@@ -65,6 +65,20 @@ The script [`run_public.sh`](../validation/V1-families/public_derivation_followu
 bash validation/V1-families/public_derivation_followup/run_public.sh "$work/public"
 ```
 
+The script [`run_public_extension.sh`](../validation/V1-families/public_derivation_extension/run_public_extension.sh) repeats the follow-up on six further signers. The [notes](../validation/V1-families/public_derivation_extension/README.md) describe the members, the limits and the records. The two recorded calls took five hours together, most of it for Tamarin on LMS(2,1).
+
+```bash
+bash validation/V1-families/public_derivation_extension/run_public_extension.sh "$work/public-extension"
+```
+
+## Linear follow-up of the series V1 and V2
+
+The script [`run_linear.sh`](../validation/linear_followup/run_linear.sh) derives two variants of the linear ProVerif encoding of all 212 model sets and runs ProVerif on the 636 files. The [notes](../validation/linear_followup/README.md) describe the variants, the axiom and the records. The script needs ProVerif alone, and the recorded runs took 40 minutes.
+
+```bash
+bash validation/linear_followup/run_linear.sh "$work/linear"
+```
+
 ## Boundary probes (series V2)
 
 The option `--provers` of [`run_boundary.py`](../validation/V2-boundary/run_boundary.py) runs both tools on every probe whose model files exist. The command for the four pair-shaped probes follows. It takes a few seconds per probe.

@@ -72,7 +72,7 @@ The runs of the paper used ProVerif 2.05, Tamarin 1.12.0 and Maude 3.5.1. The [r
 
 ## Integrity of the files
 
-The inventory [`registry/repository-files.tsv`](registry/repository-files.tsv) lists the size and the SHA-256 hash of every file. Model files, inputs and verdict records keep the bytes of the runs. The published bytes of 613 other files differ from the bytes of the runs. In 586 logs and environment records, placeholders replace host names and local paths. Seven files carry notes, headings or messages in English translation, and 20 scripts carry revised comments or default paths for the layout of this repository. The table [`registry/normalized-files.tsv`](registry/normalized-files.tsv) states the original and the published hash of each such file, and the [registry notes](registry/README.md) explain how the checks use both.
+The inventory [`registry/repository-files.tsv`](registry/repository-files.tsv) lists the size and the SHA-256 hash of every file. Model files, inputs and verdict records keep the bytes of the runs. The published bytes of 650 other files differ from the bytes of the runs. In 622 logs and environment records, placeholders replace host names and local paths. Eight files carry notes, headings or messages in English translation, and 20 scripts carry revised comments or default paths for the layout of this repository. The table [`registry/normalized-files.tsv`](registry/normalized-files.tsv) states the original and the published hash of each such file, and the [registry notes](registry/README.md) explain how the checks use both.
 
 Tool outputs and third-party sources keep their wording, including the first-person plural in ProVerif messages and in license texts.
 

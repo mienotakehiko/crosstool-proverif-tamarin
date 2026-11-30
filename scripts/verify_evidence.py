@@ -263,6 +263,8 @@ def check_validation_records():
     for folder in sets:
         models = {path.stem: file_digest(path) for path in [*folder.glob("*.pv"), *folder.glob("*.spthy")]}
         for name in ("pv_results.jsonl", "tam_results.jsonl"):
+            if not (folder / "results" / name).exists():
+                continue  # a follow-up that starts ProVerif alone holds no Tamarin records
             for row in json_lines(str((folder / "results" / name).relative_to(ROOT))):
                 if "sha256" in row and row["model"] in models:
                     require(row["sha256"] == models[row["model"]],
