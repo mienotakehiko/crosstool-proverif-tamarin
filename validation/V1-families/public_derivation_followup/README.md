@@ -76,7 +76,7 @@ Of the 92 records, 87 carry a verdict. The other five are the answer `cannot be 
 
 The properties of V1 keep the outcome of V1 in all 55 cells in which both runs hold an outcome. Of the 32 Tamarin results of these properties, 28 keep their number of steps. The other four are the proofs of unforgeability and of its reachability form on the standard system. They grow from 23 to 39 steps for LM-OTS(2,1) and from 74 to 580 steps for LMS(1,2), because the attacker gains the function `prf`.
 
-With a public derivation function, the unforgeability of these two signers therefore needs its reveal alternative. The result concerns two small members. The [extension](../public_derivation_extension/README.md) of 28 November 2026 repeats the follow-up on six further members with the same result. LMS(2,2), LMS(3,1), the random models and the hand-written theories have no run with a public derivation function.
+With a public derivation function, the unforgeability of these two signers therefore needs its reveal alternative. The result concerns two small members. The [extension](../public_derivation_extension/README.md) of 28 November 2026 repeats the follow-up on six further members with the same result. LMS(2,2), LMS(3,1) and the hand-written theories have no run with a public derivation function. The 200 random models have one in the [follow-up of series V2](../../V2-random/public_derivation_followup/README.md) of 30 November 2026.
 
 ## Reading of the summary
 

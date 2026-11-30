@@ -79,6 +79,20 @@ The script [`run_linear.sh`](../validation/linear_followup/run_linear.sh) derive
 bash validation/linear_followup/run_linear.sh "$work/linear"
 ```
 
+The script [`run_probe.sh`](../validation/linear_followup/linearity_probe/run_probe.sh) poses the statement of the axiom as the only query of 636 further files. The [notes](../validation/linear_followup/linearity_probe/README.md) describe the three variants and the records. The script needs ProVerif alone, and the recorded run took 28 seconds.
+
+```bash
+bash validation/linear_followup/linearity_probe/run_probe.sh "$work/linearity-probe"
+```
+
+## Public-derivation follow-up of series V2
+
+The script [`run_public_random.sh`](../validation/V2-random/public_derivation_followup/run_public_random.sh) declares the derivation function public in the 200 random CIMs, regenerates the model sets with generator 0.1.3 and runs both provers under the limits of series V2. The [notes](../validation/V2-random/public_derivation_followup/README.md) describe the inputs, the predictions and the records. The recorded run took 62 minutes.
+
+```bash
+bash validation/V2-random/public_derivation_followup/run_public_random.sh "$work/public-random"
+```
+
 ## Boundary probes (series V2)
 
 The option `--provers` of [`run_boundary.py`](../validation/V2-boundary/run_boundary.py) runs both tools on every probe whose model files exist. The command for the four pair-shaped probes follows. It takes a few seconds per probe.

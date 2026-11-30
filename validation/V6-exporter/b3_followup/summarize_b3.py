@@ -5,8 +5,8 @@
 
 The script reads the records of this directory, the rows of the benchmark
 comparison and the stored regression evidence of B2 under runs/X1/step8.
-It locates the rejected line of the export of B2, compares the exports of B2
-and B3, recomputes the outcomes of the five pairs under B3 and recomputes the
+It locates the rejected line of the export of B2, compares the exports of B0,
+B2 and B3, recomputes the outcomes of the five pairs under B3 and recomputes the
 regression of series X1 under B3 from the stored stage outputs. It also counts
 why the other pairs of the benchmark need no run under B3.
 With --facts, it prints the counts as lines of key and value.
@@ -111,6 +111,32 @@ def single(out, facts):
     out.append(f"lines that differ between the two exports apart from the build time: {changed}")
     for i in changed:
         out.append(f"    {export3[i - 1].strip()}")
+    # export of the unmodified exporter B0 in the image of the benchmark comparison
+    binaries0 = hash_list(os.path.join(BENCHMARK, "provenance", "b0", "files.sha256"))
+    b0 = {name: digest for digest, name in (line.split() for line in text("single", "b0", "hashes.txt").splitlines())}
+    assert b0["/opt/eval/" + THEORY] == models[THEORY]
+    assert b0["/usr/local/bin/proverif"] == binaries0["/usr/local/bin/proverif"]
+    assert b0["/opt/rev013/exporter"] == binaries0["/opt/rev013/exporter"]
+    with open(os.path.join(BENCHMARK, "provenance", "b0", "image.id"), encoding="utf-8") as handle:
+        assert text("single", "b0", "image.txt").split()[0] == handle.read().strip()
+    assert text("single", "b0", "export.rc").strip() == "0" and text("single", "b0", "proverif.rc").strip() == "0"
+    export0 = text("single", "b0", "yubikey_b0.pv").split("\n")
+    assert len(export0) == len(export2)
+    changed0 = [i + 1 for i, (a, b) in enumerate(zip(export0, export2)) if a != b and not a.startswith("Compiled at:")]
+    fresh = [export0[i - 1].strip() for i in changed0]
+    assert changed0 == changed and fresh == ["in(publicChannel, helperVar0: bitstring);", "in(publicChannel, helperVar1: bitstring);"]
+    start = export0.index("let rInitSucc =")
+    process = "\n".join(export0[start:next(i for i in range(start, len(export0)) if export0[i].endswith(".")) + 1])
+    assert process.count("helperVar0") == 1 and process.count("helperVar1") == 1
+    log0 = text("single", "b0", "proverif.log")
+    results = re.findall(r"^RESULT .*$", log0, re.M)
+    assert "Syntax error" not in log0 and len(results) == 1 and results[0].endswith("cannot be proved.")
+    out.append(f"exporter of B0: {b0['/opt/rev013/exporter']}")
+    out.append("B0, same lemma: the export writes these two inputs with variables that occur nowhere else in the process of the rule")
+    for line0 in fresh:
+        out.append(f"    {line0}")
+    out.append("B0: ProVerif parses the export, ends with exit code 0 and prints one result line, which reads cannot be proved")
+    facts["single.b0_fresh_inputs"] = len(fresh)
     facts["single.error_line"], facts["single.error_character"] = line, character
     facts["single.changed_lines"] = len(changed)
     return export3

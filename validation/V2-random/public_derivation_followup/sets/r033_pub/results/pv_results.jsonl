@@ -1,0 +1,12 @@
+{"model": "R033_PUB_PV_U3", "query": "reachA", "verdict": "false", "rc": 0, "seconds": 0.02, "sha256": "d6995e6a0a7197e7774f048a6d3c8c3b39547abb1f21c6407768f1affa414836", "timeout_s": 60}
+{"model": "R033_PUB_PV_U3", "query": "uniqA", "verdict": "true", "rc": 0, "seconds": 0.02, "sha256": "d6995e6a0a7197e7774f048a6d3c8c3b39547abb1f21c6407768f1affa414836", "timeout_s": 60}
+{"model": "R033_PUB_PV_U3", "query": "reachB", "verdict": "false", "rc": 0, "seconds": 0.02, "sha256": "d6995e6a0a7197e7774f048a6d3c8c3b39547abb1f21c6407768f1affa414836", "timeout_s": 60}
+{"model": "R033_PUB_PV_Urb3", "query": "reachA", "verdict": "false", "rc": 0, "seconds": 0.03, "sha256": "d2d68caea08455bfc95c69b354835ab553fad905d8974f30f9398ac4a98ebc99", "timeout_s": 60}
+{"model": "R033_PUB_PV_Urb3", "query": "uniqA", "verdict": "false", "rc": 0, "seconds": 0.03, "sha256": "d2d68caea08455bfc95c69b354835ab553fad905d8974f30f9398ac4a98ebc99", "timeout_s": 60}
+{"model": "R033_PUB_PV_Urb3", "query": "reachB", "verdict": "false", "rc": 0, "seconds": 0.03, "sha256": "d2d68caea08455bfc95c69b354835ab553fad905d8974f30f9398ac4a98ebc99", "timeout_s": 60}
+{"model": "R033_PUB_PV_lin", "query": "reachA", "verdict": "false", "rc": 0, "seconds": 0.02, "sha256": "dfa936de0efbd22095ec9f171360f74cf41b66d8c611823399932fcc643812ca", "timeout_s": 60}
+{"model": "R033_PUB_PV_lin", "query": "uniqA", "verdict": "cannot", "rc": 0, "seconds": 0.02, "sha256": "dfa936de0efbd22095ec9f171360f74cf41b66d8c611823399932fcc643812ca", "timeout_s": 60}
+{"model": "R033_PUB_PV_lin", "query": "reachB", "verdict": "false", "rc": 0, "seconds": 0.02, "sha256": "dfa936de0efbd22095ec9f171360f74cf41b66d8c611823399932fcc643812ca", "timeout_s": 60}
+{"model": "R033_PUB_PV_rep", "query": "reachA", "verdict": "false", "rc": 0, "seconds": 0.02, "sha256": "61148e91278aac59473a7d05f8c0e563ab9a811fdac9c9e8ce995f15b1b5311a", "timeout_s": 60}
+{"model": "R033_PUB_PV_rep", "query": "uniqA", "verdict": "false", "rc": 0, "seconds": 0.02, "sha256": "61148e91278aac59473a7d05f8c0e563ab9a811fdac9c9e8ce995f15b1b5311a", "timeout_s": 60}
+{"model": "R033_PUB_PV_rep", "query": "reachB", "verdict": "false", "rc": 0, "seconds": 0.02, "sha256": "61148e91278aac59473a7d05f8c0e563ab9a811fdac9c9e8ce995f15b1b5311a", "timeout_s": 60}

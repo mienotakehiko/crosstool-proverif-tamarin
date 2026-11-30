@@ -1,0 +1,162 @@
+maude tool: 'maude'
+ checking version: 3.5.1. OK.
+ checking installation: OK.
+[Theory R000_PUB_T_base] Theory loaded
+[Theory R000_PUB_T_base] Theory translated
+[Theory R000_PUB_T_base] Derivation checks started
+[Theory R000_PUB_T_base] Derivation checks ended
+[Theory R000_PUB_T_base] Theory closed
+[Saturating Sources] Step 1 (Max 5)
+[Saturating Sources] Done
+theory R000_PUB_T_base
+
+begin
+
+// Function signature and definition of the equational theory E
+
+functions: fst/1, h/2, pair/2, prf/2, snd/1
+equations: fst(<x.1, x.2>) = x.1, snd(<x.1, x.2>) = x.2
+
+/* looping facts with injective instances: St/2 */
+
+rule (modulo E) Init_Actor:
+   [ Fr( ~I ), Fr( ~sd ) ]
+  --[ Start_Actor( ~I ) ]->
+   [
+   !Thr_Actor( ~I, ~sd ), St( ~I, 'n0' ), !Pk( ~I, h(~I, prf(~sd, 'a')) ),
+   Out( <~I, h(~I, prf(~sd, 'a'))> )
+   ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) StepA_q0:
+   [ St( I, 'n0' ), !Thr_Actor( I, sd ), In( <'sa', 'n0'> ) ]
+  --[ EvA( I, 'n0' ) ]->
+   [ St( I, 'n1' ), Out( <I, 'n0', prf(sd, 'b')> ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Leak_RevealSeed:
+   [ !Thr_Actor( I, sd ) ] --[ RevealSeed( I ) ]-> [ Out( sd ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Verify:
+   [ !Pk( I, h(I, recv_value) ), In( <I, recv_value> ) ]
+  --[ Acc( I ) ]->
+   [ ]
+
+  /* has exactly the trivial AC variant */
+
+lemma reachA:
+  exists-trace
+  "∃ I q #e0. (EvA( I, q ) @ #e0) ∧ (¬(∃ #n0. RevealSeed( I ) @ #n0))"
+/*
+guarded formula characterizing all satisfying traces:
+"∃ I q #e0. (EvA( I, q ) @ #e0) ∧ ∀ #n0. (RevealSeed( I ) @ #n0) ⇒ ⊥"
+*/
+by sorry
+
+lemma uniqA [use_induction]:
+  all-traces
+  "∀ I q #i #j. ((EvA( I, q ) @ #i) ∧ (EvA( I, q ) @ #j)) ⇒ (#i = #j)"
+/*
+guarded formula characterizing all counter-examples:
+"∃ I q #i #j. (EvA( I, q ) @ #i) ∧ (EvA( I, q ) @ #j) ∧ ¬(#i = #j)"
+*/
+by sorry
+
+lemma auth:
+  all-traces
+  "∀ I #k.
+    (Acc( I ) @ #k) ⇒
+    ((∃ q #c0_0. EvA( I, q ) @ #c0_0) ∨ (∃ #c1_0. RevealSeed( I ) @ #c1_0))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ I #k.
+  (Acc( I ) @ #k)
+ ∧
+  (∀ q #c0_0. (EvA( I, q ) @ #c0_0) ⇒ ⊥) ∧
+  (∀ #c1_0. (RevealSeed( I ) @ #c1_0) ⇒ ⊥)"
+*/
+simplify
+solve( !Pk( I, h(I, recv_value) ) ▶₀ #k )
+  case Init_Actor
+  solve( !KU( prf(~sd, 'a') ) @ #vk.2 )
+    case c_prf
+    solve( !KU( ~sd ) @ #vk.3 )
+      case Leak_RevealSeed
+      by contradiction /* from formulas */
+    qed
+  qed
+qed
+
+lemma accept:
+  exists-trace
+  "∃ I #e0. (Acc( I ) @ #e0) ∧ (¬(∃ #n0. RevealSeed( I ) @ #n0))"
+/*
+guarded formula characterizing all satisfying traces:
+"∃ I #e0. (Acc( I ) @ #e0) ∧ ∀ #n0. (RevealSeed( I ) @ #n0) ⇒ ⊥"
+*/
+by sorry
+
+lemma forge:
+  exists-trace
+  "∃ I #e0.
+    ((Acc( I ) @ #e0) ∧ (¬(∃ q #n0. EvA( I, q ) @ #n0))) ∧
+    (¬(∃ #n1. RevealSeed( I ) @ #n1))"
+/*
+guarded formula characterizing all satisfying traces:
+"∃ I #e0.
+  (Acc( I ) @ #e0)
+ ∧
+  (∀ q #n0. (EvA( I, q ) @ #n0) ⇒ ⊥) ∧
+  (∀ #n1. (RevealSeed( I ) @ #n1) ⇒ ⊥)"
+*/
+by sorry
+
+lemma auth_noreveal:
+  all-traces "∀ I #k. (Acc( I ) @ #k) ⇒ (∃ q #c0_0. EvA( I, q ) @ #c0_0)"
+/*
+guarded formula characterizing all counter-examples:
+"∃ I #k. (Acc( I ) @ #k) ∧ ∀ q #c0_0. (EvA( I, q ) @ #c0_0) ⇒ ⊥"
+*/
+by sorry
+
+lemma forge_noreveal:
+  exists-trace
+  "∃ I #e0. (Acc( I ) @ #e0) ∧ (¬(∃ q #n0. EvA( I, q ) @ #n0))"
+/*
+guarded formula characterizing all satisfying traces:
+"∃ I #e0. (Acc( I ) @ #e0) ∧ ∀ q #n0. (EvA( I, q ) @ #n0) ⇒ ⊥"
+*/
+by sorry
+
+/* All wellformedness checks were successful. */
+
+/*
+Generated from:
+Tamarin version 1.12.0
+Maude version 3.5.1
+Git revision: 82780bbaf3328a45f624ddb41e51bf75425f851c (with uncommited changes), branch: master
+Compiled at: 2026-03-07 14:22:39.174278293 UTC
+*/
+
+end
+
+==============================================================================
+summary of summaries:
+
+analyzed: sets/r000_pub/R000_PUB_T_base.spthy
+
+  processing time: 0.14s
+  
+  reachA (exists-trace): analysis incomplete (1 steps)
+  uniqA (all-traces): analysis incomplete (1 steps)
+  auth (all-traces): verified (5 steps)
+  accept (exists-trace): analysis incomplete (1 steps)
+  forge (exists-trace): analysis incomplete (1 steps)
+  auth_noreveal (all-traces): analysis incomplete (1 steps)
+  forge_noreveal (exists-trace): analysis incomplete (1 steps)
+
+==============================================================================

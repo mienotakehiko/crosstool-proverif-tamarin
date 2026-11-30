@@ -1,0 +1,21 @@
+Acceptance event in the random models with a verifier
+models with a verifier: 161
+
+1. Series V2, private derivation function, records of both provers
+   authentication holds on T and no model has an acceptance without a reveal: 51
+   authentication holds on T and a model has an acceptance without a reveal: 19
+   authentication has a trace on T: 91
+
+2. Atomic scheduler, one thread, bounded enumeration
+   private function, no acceptance without or after a reveal: 51
+   public function, an acceptance after a reveal: 161
+   models that the records and the enumeration sort differently: 0
+
+3. This follow-up, public derivation function, records of both provers
+   an acceptance without a step event on all eight models in both tools: 161
+   authentication holds on T in both tools: 70
+   of these, models without an acceptance in V2: 51
+
+4. Reading
+   In 51 of the 70 models whose authentication property holds in series V2, no model reaches an acceptance,
+   so the property holds vacuously there. With the public function, every model with a verifier reaches an acceptance.

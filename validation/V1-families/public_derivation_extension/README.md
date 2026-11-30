@@ -40,7 +40,7 @@ Of the 88 Tamarin results of the properties of V1, 58 keep their number of steps
 
 Together with the first follow-up, 356 records exist for eight members. Of these, 343 carry a verdict, and the 13 others are the answer `cannot be proved` of ProVerif on the linear encoding. The new properties have a trace in all 128 cells, and the properties of V1 keep their outcome in all 215 comparable cells.
 
-With a public derivation function, the unforgeability of these eight signers therefore needs its reveal alternative. LMS(2,2), LMS(3,1), the random models and the hand-written theories have no run with a public derivation function.
+With a public derivation function, the unforgeability of these eight signers therefore needs its reveal alternative. LMS(2,2), LMS(3,1) and the hand-written theories have no run with a public derivation function. The 200 random models have one in the [follow-up of series V2](../../V2-random/public_derivation_followup/README.md) of 30 November 2026.
 
 ## Inputs and predictions
 

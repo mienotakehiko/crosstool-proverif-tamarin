@@ -1,0 +1,483 @@
+Process 0 (that is, the initial process):
+(
+    {1}!
+    {2}new I: bitstring;
+    {3}new sd: bitstring;
+    {4}new st: channel;
+    {5}insert Root(I,hl(I,(ch(I,c_m,ch(I,c_m,ch(I,c_m,prf(sd,n0,c_m)))),ch(I,c_k,ch(I,c_k,ch(I,c_k,prf(sd,n0,c_k))))),(ch(I,c_m,ch(I,c_m,ch(I,c_m,prf(sd,n1,c_m)))),ch(I,c_k,ch(I,c_k,ch(I,c_k,prf(sd,n1,c_k)))))));
+    {6}out(c, (I,hl(I,(ch(I,c_m,ch(I,c_m,ch(I,c_m,prf(sd,n0,c_m)))),ch(I,c_k,ch(I,c_k,ch(I,c_k,prf(sd,n0,c_k))))),(ch(I,c_m,ch(I,c_m,ch(I,c_m,prf(sd,n1,c_m)))),ch(I,c_k,ch(I,c_k,ch(I,c_k,prf(sd,n1,c_k))))))));
+    (
+        {7}new stamp_out: bitstring;
+        {8}out(st, (stamp_out,n0))
+    ) | (
+        {9}!
+        {10}in(st, (stamp_in: bitstring,x: bitstring));
+        {11}new stamp_use: bitstring;
+        {12}event StampUse(stamp_in,stamp_use);
+        {13}in(c, y: bitstring);
+        (
+            {14}let (=c_sign,=n0) = y in
+            {15}if (x = n0) then
+            {16}event Sign(I,n0,n0);
+            {17}out(c, (I,(n0,(n0,(prf(sd,n0,c_m),(ch(I,c_k,ch(I,c_k,ch(I,c_k,prf(sd,n0,c_k)))),(ch(I,c_m,ch(I,c_m,ch(I,c_m,prf(sd,n1,c_m)))),ch(I,c_k,ch(I,c_k,ch(I,c_k,prf(sd,n1,c_k)))))))))));
+            {18}new stamp_out_1: bitstring;
+            {19}out(st, (stamp_out_1,n1))
+        ) | (
+            {20}let (=c_sign,=n1) = y in
+            {21}if (x = n0) then
+            {22}event Sign(I,n0,n1);
+            {23}out(c, (I,(n0,(n1,(ch(I,c_m,prf(sd,n0,c_m)),(ch(I,c_k,ch(I,c_k,prf(sd,n0,c_k))),(ch(I,c_m,ch(I,c_m,ch(I,c_m,prf(sd,n1,c_m)))),ch(I,c_k,ch(I,c_k,ch(I,c_k,prf(sd,n1,c_k)))))))))));
+            {24}new stamp_out_2: bitstring;
+            {25}out(st, (stamp_out_2,n1))
+        ) | (
+            {26}let (=c_sign,=n2) = y in
+            {27}if (x = n0) then
+            {28}event Sign(I,n0,n2);
+            {29}out(c, (I,(n0,(n2,(ch(I,c_m,ch(I,c_m,prf(sd,n0,c_m))),(ch(I,c_k,prf(sd,n0,c_k)),(ch(I,c_m,ch(I,c_m,ch(I,c_m,prf(sd,n1,c_m)))),ch(I,c_k,ch(I,c_k,ch(I,c_k,prf(sd,n1,c_k)))))))))));
+            {30}new stamp_out_3: bitstring;
+            {31}out(st, (stamp_out_3,n1))
+        ) | (
+            {32}let (=c_sign,=n3) = y in
+            {33}if (x = n0) then
+            {34}event Sign(I,n0,n3);
+            {35}out(c, (I,(n0,(n3,(ch(I,c_m,ch(I,c_m,ch(I,c_m,prf(sd,n0,c_m)))),(prf(sd,n0,c_k),(ch(I,c_m,ch(I,c_m,ch(I,c_m,prf(sd,n1,c_m)))),ch(I,c_k,ch(I,c_k,ch(I,c_k,prf(sd,n1,c_k)))))))))));
+            {36}new stamp_out_4: bitstring;
+            {37}out(st, (stamp_out_4,n1))
+        ) | (
+            {38}let (=c_sign,=n0) = y in
+            {39}if (x = n1) then
+            {40}event Sign(I,n1,n0);
+            {41}out(c, (I,(n1,(n0,(prf(sd,n1,c_m),(ch(I,c_k,ch(I,c_k,ch(I,c_k,prf(sd,n1,c_k)))),(ch(I,c_m,ch(I,c_m,ch(I,c_m,prf(sd,n0,c_m)))),ch(I,c_k,ch(I,c_k,ch(I,c_k,prf(sd,n0,c_k)))))))))));
+            {42}new stamp_out_5: bitstring;
+            {43}out(st, (stamp_out_5,n2))
+        ) | (
+            {44}let (=c_sign,=n1) = y in
+            {45}if (x = n1) then
+            {46}event Sign(I,n1,n1);
+            {47}out(c, (I,(n1,(n1,(ch(I,c_m,prf(sd,n1,c_m)),(ch(I,c_k,ch(I,c_k,prf(sd,n1,c_k))),(ch(I,c_m,ch(I,c_m,ch(I,c_m,prf(sd,n0,c_m)))),ch(I,c_k,ch(I,c_k,ch(I,c_k,prf(sd,n0,c_k)))))))))));
+            {48}new stamp_out_6: bitstring;
+            {49}out(st, (stamp_out_6,n2))
+        ) | (
+            {50}let (=c_sign,=n2) = y in
+            {51}if (x = n1) then
+            {52}event Sign(I,n1,n2);
+            {53}out(c, (I,(n1,(n2,(ch(I,c_m,ch(I,c_m,prf(sd,n1,c_m))),(ch(I,c_k,prf(sd,n1,c_k)),(ch(I,c_m,ch(I,c_m,ch(I,c_m,prf(sd,n0,c_m)))),ch(I,c_k,ch(I,c_k,ch(I,c_k,prf(sd,n0,c_k)))))))))));
+            {54}new stamp_out_7: bitstring;
+            {55}out(st, (stamp_out_7,n2))
+        ) | (
+            {56}let (=c_sign,=n3) = y in
+            {57}if (x = n1) then
+            {58}event Sign(I,n1,n3);
+            {59}out(c, (I,(n1,(n3,(ch(I,c_m,ch(I,c_m,ch(I,c_m,prf(sd,n1,c_m)))),(prf(sd,n1,c_k),(ch(I,c_m,ch(I,c_m,ch(I,c_m,prf(sd,n0,c_m)))),ch(I,c_k,ch(I,c_k,ch(I,c_k,prf(sd,n0,c_k)))))))))));
+            {60}new stamp_out_8: bitstring;
+            {61}out(st, (stamp_out_8,n2))
+        )
+    ) | (
+        {62}in(c, =I);
+        {63}event RevealSeed(I);
+        {64}out(c, sd)
+    )
+) | (
+    {65}!
+    {66}in(c, y_1: bitstring);
+    (
+        {67}let (v_I: bitstring,(=n0,(=n0,(v_sm: bitstring,(v_sk: bitstring,v_sibling0: bitstring))))) = y_1 in
+        {69}get Root(=v_I,=hl(v_I,(ch(v_I,c_m,ch(v_I,c_m,ch(v_I,c_m,v_sm))),v_sk),v_sibling0)) in
+        {68}event Accept(v_I,n0,n0)
+    ) | (
+        {70}let (v_I_1: bitstring,(=n0,(=n1,(v_sm_1: bitstring,(v_sk_1: bitstring,v_sibling0_1: bitstring))))) = y_1 in
+        {72}get Root(=v_I_1,=hl(v_I_1,(ch(v_I_1,c_m,ch(v_I_1,c_m,v_sm_1)),ch(v_I_1,c_k,v_sk_1)),v_sibling0_1)) in
+        {71}event Accept(v_I_1,n0,n1)
+    ) | (
+        {73}let (v_I_2: bitstring,(=n0,(=n2,(v_sm_2: bitstring,(v_sk_2: bitstring,v_sibling0_2: bitstring))))) = y_1 in
+        {75}get Root(=v_I_2,=hl(v_I_2,(ch(v_I_2,c_m,v_sm_2),ch(v_I_2,c_k,ch(v_I_2,c_k,v_sk_2))),v_sibling0_2)) in
+        {74}event Accept(v_I_2,n0,n2)
+    ) | (
+        {76}let (v_I_3: bitstring,(=n0,(=n3,(v_sm_3: bitstring,(v_sk_3: bitstring,v_sibling0_3: bitstring))))) = y_1 in
+        {78}get Root(=v_I_3,=hl(v_I_3,(v_sm_3,ch(v_I_3,c_k,ch(v_I_3,c_k,ch(v_I_3,c_k,v_sk_3)))),v_sibling0_3)) in
+        {77}event Accept(v_I_3,n0,n3)
+    ) | (
+        {79}let (v_I_4: bitstring,(=n1,(=n0,(v_sm_4: bitstring,(v_sk_4: bitstring,v_sibling0_4: bitstring))))) = y_1 in
+        {81}get Root(=v_I_4,=hl(v_I_4,v_sibling0_4,(ch(v_I_4,c_m,ch(v_I_4,c_m,ch(v_I_4,c_m,v_sm_4))),v_sk_4))) in
+        {80}event Accept(v_I_4,n1,n0)
+    ) | (
+        {82}let (v_I_5: bitstring,(=n1,(=n1,(v_sm_5: bitstring,(v_sk_5: bitstring,v_sibling0_5: bitstring))))) = y_1 in
+        {84}get Root(=v_I_5,=hl(v_I_5,v_sibling0_5,(ch(v_I_5,c_m,ch(v_I_5,c_m,v_sm_5)),ch(v_I_5,c_k,v_sk_5)))) in
+        {83}event Accept(v_I_5,n1,n1)
+    ) | (
+        {85}let (v_I_6: bitstring,(=n1,(=n2,(v_sm_6: bitstring,(v_sk_6: bitstring,v_sibling0_6: bitstring))))) = y_1 in
+        {87}get Root(=v_I_6,=hl(v_I_6,v_sibling0_6,(ch(v_I_6,c_m,v_sm_6),ch(v_I_6,c_k,ch(v_I_6,c_k,v_sk_6))))) in
+        {86}event Accept(v_I_6,n1,n2)
+    ) | (
+        {88}let (v_I_7: bitstring,(=n1,(=n3,(v_sm_7: bitstring,(v_sk_7: bitstring,v_sibling0_7: bitstring))))) = y_1 in
+        {90}get Root(=v_I_7,=hl(v_I_7,v_sibling0_7,(v_sm_7,ch(v_I_7,c_k,ch(v_I_7,c_k,ch(v_I_7,c_k,v_sk_7)))))) in
+        {89}event Accept(v_I_7,n1,n3)
+    )
+)
+
+-- Query event(StampUse(s,u1)) && event(StampUse(s,u2)) ==> u1 = u2 in process 0.
+Translating the process into Horn clauses...
+Completing...
+200 rules inserted. Base: 176 rules (86 with conclusion selected). Queue: 35 rules.
+Starting query event(StampUse(s,u1)) && event(StampUse(s,u2)) ==> u1 = u2
+goal reachable: b-event(@p_act(@occ10_1,(stamp_out_9,n2))) && b-event(@p_act(@occ13_1,(c_sign,n3))) && b-event(StampUse(stamp_out_10,stamp_use_1)) && b-event(@p_act(@occ13_2,(c_sign,n3))) && b-event(StampUse(stamp_out_11,stamp_use_2)) && b-event(@p_act(@occ10_2,(stamp_out_11,n0))) && b-event(@p_act(@occ10_3,(stamp_out_10,n1))) && b-event(@p_act(@occ10_4,(stamp_out_9,n2))) -> event(StampUse(stamp_out_9,stamp_use_3)) && event(StampUse(stamp_out_9,stamp_use_4))
+The 1st, 2nd, 3rd, 4th, 5th, 6th, 7th hypotheses occur strictly before the 1st conclusion.
+The 2nd, 3rd, 4th, 5th, 6th, 7th, 8th hypotheses occur strictly before the 2nd conclusion.
+Abbreviations:
+stamp_out_11 = stamp_out[!1 = @sid]
+stamp_out_10 = stamp_out_4[y = (c_sign,n3),x = n0,stamp_in = stamp_out_11,!2 = @sid_1,!1 = @sid]
+stamp_out_9 = stamp_out_8[y = (c_sign,n3),x = n1,stamp_in = stamp_out_10,!2 = @sid_2,!1 = @sid]
+stamp_use_3 = stamp_use[x = n2,stamp_in = stamp_out_9,!2 = @sid_3,!1 = @sid]
+stamp_use_4 = stamp_use[x = n2,stamp_in = stamp_out_9,!2 = @sid_4,!1 = @sid]
+@occ10_1 = @occ10[!2 = @sid_3,!1 = @sid]
+@occ13_1 = @occ13[!2 = @sid_2,!1 = @sid]
+stamp_use_1 = stamp_use[x = n1,stamp_in = stamp_out_10,!2 = @sid_2,!1 = @sid]
+@occ13_2 = @occ13[!2 = @sid_1,!1 = @sid]
+stamp_use_2 = stamp_use[x = n0,stamp_in = stamp_out_11,!2 = @sid_1,!1 = @sid]
+@occ10_2 = @occ10[!2 = @sid_1,!1 = @sid]
+@occ10_3 = @occ10[!2 = @sid_2,!1 = @sid]
+@occ10_4 = @occ10[!2 = @sid_4,!1 = @sid]
+
+Derivation:
+Abbreviations:
+stamp_out_9 = stamp_out[!1 = @sid]
+stamp_out_10 = stamp_out_4[y = (c_sign,n3),x = n0,stamp_in = stamp_out_9,!2 = @sid_1,!1 = @sid]
+stamp_out_11 = stamp_out_8[y = (c_sign,n3),x = n1,stamp_in = stamp_out_10,!2 = @sid_2,!1 = @sid]
+stamp_use_1 = stamp_use[x = n2,stamp_in = stamp_out_11,!2 = @sid_3,!1 = @sid]
+stamp_use_2 = stamp_use[x = n2,stamp_in = stamp_out_11,!2 = @sid_4,!1 = @sid]
+st_1 = st[!1 = @sid]
+@occ10_1 = @occ10[!2 = @sid_3,!1 = @sid]
+@occ13_1 = @occ13[!2 = @sid_2,!1 = @sid]
+stamp_use_3 = stamp_use[x = n1,stamp_in = stamp_out_10,!2 = @sid_2,!1 = @sid]
+@occ13_2 = @occ13[!2 = @sid_1,!1 = @sid]
+stamp_use_4 = stamp_use[x = n0,stamp_in = stamp_out_9,!2 = @sid_1,!1 = @sid]
+@occ10_2 = @occ10[!2 = @sid_1,!1 = @sid]
+@occ10_3 = @occ10[!2 = @sid_2,!1 = @sid]
+@occ10_4 = @occ10[!2 = @sid_4,!1 = @sid]
+
+1. The message (stamp_out_9,n0) may be sent on channel st_1 at output {8}.
+mess(st_1,(stamp_out_9,n0)).
+
+2. Using the function n3 the attacker may obtain n3.
+attacker(n3).
+
+3. Using the function c_sign the attacker may obtain c_sign.
+attacker(c_sign).
+
+4. By 3, the attacker may know c_sign.
+By 2, the attacker may know n3.
+Using the function 2-tuple the attacker may obtain (c_sign,n3).
+attacker((c_sign,n3)).
+
+5. The event @p_act(@occ10_2,(stamp_out_9,n0)) records how variables are instantiated at {10}.
+The message (stamp_out_9,n0) that may be sent on channel st_1 by 1 may be received at input {10}.
+The event StampUse(stamp_out_9,stamp_use_4) may be executed at {12}.
+The event @p_act(@occ13_2,(c_sign,n3)) records how variables are instantiated at {13}.
+The message (c_sign,n3) that the attacker may have by 4 may be received at input {13}.
+So the message (stamp_out_10,n1) may be sent on channel st_1 at output {37}.
+mess(st_1,(stamp_out_10,n1)).
+
+6. The event @p_act(@occ10_3,(stamp_out_10,n1)) records how variables are instantiated at {10}.
+The message (stamp_out_10,n1) that may be sent on channel st_1 by 5 may be received at input {10}.
+The event StampUse(stamp_out_10,stamp_use_3) may be executed at {12}.
+The event @p_act(@occ13_1,(c_sign,n3)) records how variables are instantiated at {13}.
+The message (c_sign,n3) that the attacker may have by 4 may be received at input {13}.
+So the message (stamp_out_11,n2) may be sent on channel st_1 at output {61}.
+mess(st_1,(stamp_out_11,n2)).
+
+7. The event @p_act(@occ10_4,(stamp_out_11,n2)) records how variables are instantiated at {10}.
+The message (stamp_out_11,n2) that may be sent on channel st_1 by 6 may be received at input {10}.
+So event StampUse(stamp_out_11,stamp_use_2) may be executed at {12}.
+event(StampUse(stamp_out_11,stamp_use_2)).
+
+8. The event @p_act(@occ10_1,(stamp_out_11,n2)) records how variables are instantiated at {10}.
+The message (stamp_out_11,n2) that may be sent on channel st_1 by 6 may be received at input {10}.
+So event StampUse(stamp_out_11,stamp_use_1) may be executed at {12}.
+event(StampUse(stamp_out_11,stamp_use_1)).
+
+9. By 8, event(StampUse(stamp_out_11,stamp_use_1)).
+By 7, event(StampUse(stamp_out_11,stamp_use_2)).
+The goals are reached, combined in the following fact:
+event(StampUse(stamp_out_11,stamp_use_1)) && event(StampUse(stamp_out_11,stamp_use_2)).
+
+
+Could not find a trace corresponding to this derivation.
+goal reachable: b-event(@p_act(@occ10_1,(stamp_out_9,n2))) && b-event(@p_act(@occ13_1,(c_sign,n3))) && b-event(StampUse(stamp_out_10,stamp_use_1)) && b-event(@p_act(@occ13_2,(c_sign,n2))) && b-event(StampUse(stamp_out_11,stamp_use_2)) && b-event(@p_act(@occ10_2,(stamp_out_11,n0))) && b-event(@p_act(@occ10_3,(stamp_out_10,n1))) && b-event(@p_act(@occ10_4,(stamp_out_9,n2))) -> event(StampUse(stamp_out_9,stamp_use_3)) && event(StampUse(stamp_out_9,stamp_use_4))
+The 1st, 2nd, 3rd, 4th, 5th, 6th, 7th hypotheses occur strictly before the 1st conclusion.
+The 2nd, 3rd, 4th, 5th, 6th, 7th, 8th hypotheses occur strictly before the 2nd conclusion.
+Abbreviations:
+stamp_out_11 = stamp_out[!1 = @sid]
+stamp_out_10 = stamp_out_3[y = (c_sign,n2),x = n0,stamp_in = stamp_out_11,!2 = @sid_1,!1 = @sid]
+stamp_out_9 = stamp_out_8[y = (c_sign,n3),x = n1,stamp_in = stamp_out_10,!2 = @sid_2,!1 = @sid]
+stamp_use_3 = stamp_use[x = n2,stamp_in = stamp_out_9,!2 = @sid_3,!1 = @sid]
+stamp_use_4 = stamp_use[x = n2,stamp_in = stamp_out_9,!2 = @sid_4,!1 = @sid]
+@occ10_1 = @occ10[!2 = @sid_3,!1 = @sid]
+@occ13_1 = @occ13[!2 = @sid_2,!1 = @sid]
+stamp_use_1 = stamp_use[x = n1,stamp_in = stamp_out_10,!2 = @sid_2,!1 = @sid]
+@occ13_2 = @occ13[!2 = @sid_1,!1 = @sid]
+stamp_use_2 = stamp_use[x = n0,stamp_in = stamp_out_11,!2 = @sid_1,!1 = @sid]
+@occ10_2 = @occ10[!2 = @sid_1,!1 = @sid]
+@occ10_3 = @occ10[!2 = @sid_2,!1 = @sid]
+@occ10_4 = @occ10[!2 = @sid_4,!1 = @sid]
+
+Derivation:
+Abbreviations:
+stamp_out_9 = stamp_out[!1 = @sid]
+stamp_out_10 = stamp_out_3[y = (c_sign,n2),x = n0,stamp_in = stamp_out_9,!2 = @sid_1,!1 = @sid]
+stamp_out_11 = stamp_out_8[y = (c_sign,n3),x = n1,stamp_in = stamp_out_10,!2 = @sid_2,!1 = @sid]
+stamp_use_1 = stamp_use[x = n2,stamp_in = stamp_out_11,!2 = @sid_3,!1 = @sid]
+stamp_use_2 = stamp_use[x = n2,stamp_in = stamp_out_11,!2 = @sid_4,!1 = @sid]
+st_1 = st[!1 = @sid]
+@occ10_1 = @occ10[!2 = @sid_3,!1 = @sid]
+@occ13_1 = @occ13[!2 = @sid_2,!1 = @sid]
+stamp_use_3 = stamp_use[x = n1,stamp_in = stamp_out_10,!2 = @sid_2,!1 = @sid]
+@occ13_2 = @occ13[!2 = @sid_1,!1 = @sid]
+stamp_use_4 = stamp_use[x = n0,stamp_in = stamp_out_9,!2 = @sid_1,!1 = @sid]
+@occ10_2 = @occ10[!2 = @sid_1,!1 = @sid]
+@occ10_3 = @occ10[!2 = @sid_2,!1 = @sid]
+@occ10_4 = @occ10[!2 = @sid_4,!1 = @sid]
+
+1. The message (stamp_out_9,n0) may be sent on channel st_1 at output {8}.
+mess(st_1,(stamp_out_9,n0)).
+
+2. Using the function n2 the attacker may obtain n2.
+attacker(n2).
+
+3. Using the function c_sign the attacker may obtain c_sign.
+attacker(c_sign).
+
+4. By 3, the attacker may know c_sign.
+By 2, the attacker may know n2.
+Using the function 2-tuple the attacker may obtain (c_sign,n2).
+attacker((c_sign,n2)).
+
+5. The event @p_act(@occ10_2,(stamp_out_9,n0)) records how variables are instantiated at {10}.
+The message (stamp_out_9,n0) that may be sent on channel st_1 by 1 may be received at input {10}.
+The event StampUse(stamp_out_9,stamp_use_4) may be executed at {12}.
+The event @p_act(@occ13_2,(c_sign,n2)) records how variables are instantiated at {13}.
+The message (c_sign,n2) that the attacker may have by 4 may be received at input {13}.
+So the message (stamp_out_10,n1) may be sent on channel st_1 at output {31}.
+mess(st_1,(stamp_out_10,n1)).
+
+6. Using the function n3 the attacker may obtain n3.
+attacker(n3).
+
+7. By 3, the attacker may know c_sign.
+By 6, the attacker may know n3.
+Using the function 2-tuple the attacker may obtain (c_sign,n3).
+attacker((c_sign,n3)).
+
+8. The event @p_act(@occ10_3,(stamp_out_10,n1)) records how variables are instantiated at {10}.
+The message (stamp_out_10,n1) that may be sent on channel st_1 by 5 may be received at input {10}.
+The event StampUse(stamp_out_10,stamp_use_3) may be executed at {12}.
+The event @p_act(@occ13_1,(c_sign,n3)) records how variables are instantiated at {13}.
+The message (c_sign,n3) that the attacker may have by 7 may be received at input {13}.
+So the message (stamp_out_11,n2) may be sent on channel st_1 at output {61}.
+mess(st_1,(stamp_out_11,n2)).
+
+9. The event @p_act(@occ10_4,(stamp_out_11,n2)) records how variables are instantiated at {10}.
+The message (stamp_out_11,n2) that may be sent on channel st_1 by 8 may be received at input {10}.
+So event StampUse(stamp_out_11,stamp_use_2) may be executed at {12}.
+event(StampUse(stamp_out_11,stamp_use_2)).
+
+10. The event @p_act(@occ10_1,(stamp_out_11,n2)) records how variables are instantiated at {10}.
+The message (stamp_out_11,n2) that may be sent on channel st_1 by 8 may be received at input {10}.
+So event StampUse(stamp_out_11,stamp_use_1) may be executed at {12}.
+event(StampUse(stamp_out_11,stamp_use_1)).
+
+11. By 10, event(StampUse(stamp_out_11,stamp_use_1)).
+By 9, event(StampUse(stamp_out_11,stamp_use_2)).
+The goals are reached, combined in the following fact:
+event(StampUse(stamp_out_11,stamp_use_1)) && event(StampUse(stamp_out_11,stamp_use_2)).
+
+
+Could not find a trace corresponding to this derivation.
+goal reachable: b-event(@p_act(@occ10_1,(stamp_out_9,n2))) && b-event(@p_act(@occ13_1,(c_sign,n3))) && b-event(StampUse(stamp_out_10,stamp_use_1)) && b-event(@p_act(@occ13_2,(c_sign,n1))) && b-event(StampUse(stamp_out_11,stamp_use_2)) && b-event(@p_act(@occ10_2,(stamp_out_11,n0))) && b-event(@p_act(@occ10_3,(stamp_out_10,n1))) && b-event(@p_act(@occ10_4,(stamp_out_9,n2))) -> event(StampUse(stamp_out_9,stamp_use_3)) && event(StampUse(stamp_out_9,stamp_use_4))
+The 1st, 2nd, 3rd, 4th, 5th, 6th, 7th hypotheses occur strictly before the 1st conclusion.
+The 2nd, 3rd, 4th, 5th, 6th, 7th, 8th hypotheses occur strictly before the 2nd conclusion.
+Abbreviations:
+stamp_out_11 = stamp_out[!1 = @sid]
+stamp_out_10 = stamp_out_2[y = (c_sign,n1),x = n0,stamp_in = stamp_out_11,!2 = @sid_1,!1 = @sid]
+stamp_out_9 = stamp_out_8[y = (c_sign,n3),x = n1,stamp_in = stamp_out_10,!2 = @sid_2,!1 = @sid]
+stamp_use_3 = stamp_use[x = n2,stamp_in = stamp_out_9,!2 = @sid_3,!1 = @sid]
+stamp_use_4 = stamp_use[x = n2,stamp_in = stamp_out_9,!2 = @sid_4,!1 = @sid]
+@occ10_1 = @occ10[!2 = @sid_3,!1 = @sid]
+@occ13_1 = @occ13[!2 = @sid_2,!1 = @sid]
+stamp_use_1 = stamp_use[x = n1,stamp_in = stamp_out_10,!2 = @sid_2,!1 = @sid]
+@occ13_2 = @occ13[!2 = @sid_1,!1 = @sid]
+stamp_use_2 = stamp_use[x = n0,stamp_in = stamp_out_11,!2 = @sid_1,!1 = @sid]
+@occ10_2 = @occ10[!2 = @sid_1,!1 = @sid]
+@occ10_3 = @occ10[!2 = @sid_2,!1 = @sid]
+@occ10_4 = @occ10[!2 = @sid_4,!1 = @sid]
+
+Derivation:
+Abbreviations:
+stamp_out_9 = stamp_out[!1 = @sid]
+stamp_out_10 = stamp_out_2[y = (c_sign,n1),x = n0,stamp_in = stamp_out_9,!2 = @sid_1,!1 = @sid]
+stamp_out_11 = stamp_out_8[y = (c_sign,n3),x = n1,stamp_in = stamp_out_10,!2 = @sid_2,!1 = @sid]
+stamp_use_1 = stamp_use[x = n2,stamp_in = stamp_out_11,!2 = @sid_3,!1 = @sid]
+stamp_use_2 = stamp_use[x = n2,stamp_in = stamp_out_11,!2 = @sid_4,!1 = @sid]
+st_1 = st[!1 = @sid]
+@occ10_1 = @occ10[!2 = @sid_3,!1 = @sid]
+@occ13_1 = @occ13[!2 = @sid_2,!1 = @sid]
+stamp_use_3 = stamp_use[x = n1,stamp_in = stamp_out_10,!2 = @sid_2,!1 = @sid]
+@occ13_2 = @occ13[!2 = @sid_1,!1 = @sid]
+stamp_use_4 = stamp_use[x = n0,stamp_in = stamp_out_9,!2 = @sid_1,!1 = @sid]
+@occ10_2 = @occ10[!2 = @sid_1,!1 = @sid]
+@occ10_3 = @occ10[!2 = @sid_2,!1 = @sid]
+@occ10_4 = @occ10[!2 = @sid_4,!1 = @sid]
+
+1. The message (stamp_out_9,n0) may be sent on channel st_1 at output {8}.
+mess(st_1,(stamp_out_9,n0)).
+
+2. Using the function n1 the attacker may obtain n1.
+attacker(n1).
+
+3. Using the function c_sign the attacker may obtain c_sign.
+attacker(c_sign).
+
+4. By 3, the attacker may know c_sign.
+By 2, the attacker may know n1.
+Using the function 2-tuple the attacker may obtain (c_sign,n1).
+attacker((c_sign,n1)).
+
+5. The event @p_act(@occ10_2,(stamp_out_9,n0)) records how variables are instantiated at {10}.
+The message (stamp_out_9,n0) that may be sent on channel st_1 by 1 may be received at input {10}.
+The event StampUse(stamp_out_9,stamp_use_4) may be executed at {12}.
+The event @p_act(@occ13_2,(c_sign,n1)) records how variables are instantiated at {13}.
+The message (c_sign,n1) that the attacker may have by 4 may be received at input {13}.
+So the message (stamp_out_10,n1) may be sent on channel st_1 at output {25}.
+mess(st_1,(stamp_out_10,n1)).
+
+6. Using the function n3 the attacker may obtain n3.
+attacker(n3).
+
+7. By 3, the attacker may know c_sign.
+By 6, the attacker may know n3.
+Using the function 2-tuple the attacker may obtain (c_sign,n3).
+attacker((c_sign,n3)).
+
+8. The event @p_act(@occ10_3,(stamp_out_10,n1)) records how variables are instantiated at {10}.
+The message (stamp_out_10,n1) that may be sent on channel st_1 by 5 may be received at input {10}.
+The event StampUse(stamp_out_10,stamp_use_3) may be executed at {12}.
+The event @p_act(@occ13_1,(c_sign,n3)) records how variables are instantiated at {13}.
+The message (c_sign,n3) that the attacker may have by 7 may be received at input {13}.
+So the message (stamp_out_11,n2) may be sent on channel st_1 at output {61}.
+mess(st_1,(stamp_out_11,n2)).
+
+9. The event @p_act(@occ10_4,(stamp_out_11,n2)) records how variables are instantiated at {10}.
+The message (stamp_out_11,n2) that may be sent on channel st_1 by 8 may be received at input {10}.
+So event StampUse(stamp_out_11,stamp_use_2) may be executed at {12}.
+event(StampUse(stamp_out_11,stamp_use_2)).
+
+10. The event @p_act(@occ10_1,(stamp_out_11,n2)) records how variables are instantiated at {10}.
+The message (stamp_out_11,n2) that may be sent on channel st_1 by 8 may be received at input {10}.
+So event StampUse(stamp_out_11,stamp_use_1) may be executed at {12}.
+event(StampUse(stamp_out_11,stamp_use_1)).
+
+11. By 10, event(StampUse(stamp_out_11,stamp_use_1)).
+By 9, event(StampUse(stamp_out_11,stamp_use_2)).
+The goals are reached, combined in the following fact:
+event(StampUse(stamp_out_11,stamp_use_1)) && event(StampUse(stamp_out_11,stamp_use_2)).
+
+
+Could not find a trace corresponding to this derivation.
+goal reachable: b-event(@p_act(@occ10_1,(stamp_out_9,n2))) && b-event(@p_act(@occ13_1,(c_sign,n3))) && b-event(StampUse(stamp_out_10,stamp_use_1)) && b-event(@p_act(@occ13_2,(c_sign,n0))) && b-event(StampUse(stamp_out_11,stamp_use_2)) && b-event(@p_act(@occ10_2,(stamp_out_11,n0))) && b-event(@p_act(@occ10_3,(stamp_out_10,n1))) && b-event(@p_act(@occ10_4,(stamp_out_9,n2))) -> event(StampUse(stamp_out_9,stamp_use_3)) && event(StampUse(stamp_out_9,stamp_use_4))
+The 1st, 2nd, 3rd, 4th, 5th, 6th, 7th hypotheses occur strictly before the 1st conclusion.
+The 2nd, 3rd, 4th, 5th, 6th, 7th, 8th hypotheses occur strictly before the 2nd conclusion.
+Abbreviations:
+stamp_out_11 = stamp_out[!1 = @sid]
+stamp_out_10 = stamp_out_1[y = (c_sign,n0),x = n0,stamp_in = stamp_out_11,!2 = @sid_1,!1 = @sid]
+stamp_out_9 = stamp_out_8[y = (c_sign,n3),x = n1,stamp_in = stamp_out_10,!2 = @sid_2,!1 = @sid]
+stamp_use_3 = stamp_use[x = n2,stamp_in = stamp_out_9,!2 = @sid_3,!1 = @sid]
+stamp_use_4 = stamp_use[x = n2,stamp_in = stamp_out_9,!2 = @sid_4,!1 = @sid]
+@occ10_1 = @occ10[!2 = @sid_3,!1 = @sid]
+@occ13_1 = @occ13[!2 = @sid_2,!1 = @sid]
+stamp_use_1 = stamp_use[x = n1,stamp_in = stamp_out_10,!2 = @sid_2,!1 = @sid]
+@occ13_2 = @occ13[!2 = @sid_1,!1 = @sid]
+stamp_use_2 = stamp_use[x = n0,stamp_in = stamp_out_11,!2 = @sid_1,!1 = @sid]
+@occ10_2 = @occ10[!2 = @sid_1,!1 = @sid]
+@occ10_3 = @occ10[!2 = @sid_2,!1 = @sid]
+@occ10_4 = @occ10[!2 = @sid_4,!1 = @sid]
+
+Derivation:
+Abbreviations:
+stamp_out_9 = stamp_out[!1 = @sid]
+stamp_out_10 = stamp_out_1[y = (c_sign,n0),x = n0,stamp_in = stamp_out_9,!2 = @sid_1,!1 = @sid]
+stamp_out_11 = stamp_out_8[y = (c_sign,n3),x = n1,stamp_in = stamp_out_10,!2 = @sid_2,!1 = @sid]
+stamp_use_1 = stamp_use[x = n2,stamp_in = stamp_out_11,!2 = @sid_3,!1 = @sid]
+stamp_use_2 = stamp_use[x = n2,stamp_in = stamp_out_11,!2 = @sid_4,!1 = @sid]
+st_1 = st[!1 = @sid]
+@occ10_1 = @occ10[!2 = @sid_3,!1 = @sid]
+@occ13_1 = @occ13[!2 = @sid_2,!1 = @sid]
+stamp_use_3 = stamp_use[x = n1,stamp_in = stamp_out_10,!2 = @sid_2,!1 = @sid]
+@occ13_2 = @occ13[!2 = @sid_1,!1 = @sid]
+stamp_use_4 = stamp_use[x = n0,stamp_in = stamp_out_9,!2 = @sid_1,!1 = @sid]
+@occ10_2 = @occ10[!2 = @sid_1,!1 = @sid]
+@occ10_3 = @occ10[!2 = @sid_2,!1 = @sid]
+@occ10_4 = @occ10[!2 = @sid_4,!1 = @sid]
+
+1. The message (stamp_out_9,n0) may be sent on channel st_1 at output {8}.
+mess(st_1,(stamp_out_9,n0)).
+
+2. Using the function n0 the attacker may obtain n0.
+attacker(n0).
+
+3. Using the function c_sign the attacker may obtain c_sign.
+attacker(c_sign).
+
+4. By 3, the attacker may know c_sign.
+By 2, the attacker may know n0.
+Using the function 2-tuple the attacker may obtain (c_sign,n0).
+attacker((c_sign,n0)).
+
+5. The event @p_act(@occ10_2,(stamp_out_9,n0)) records how variables are instantiated at {10}.
+The message (stamp_out_9,n0) that may be sent on channel st_1 by 1 may be received at input {10}.
+The event StampUse(stamp_out_9,stamp_use_4) may be executed at {12}.
+The event @p_act(@occ13_2,(c_sign,n0)) records how variables are instantiated at {13}.
+The message (c_sign,n0) that the attacker may have by 4 may be received at input {13}.
+So the message (stamp_out_10,n1) may be sent on channel st_1 at output {19}.
+mess(st_1,(stamp_out_10,n1)).
+
+6. Using the function n3 the attacker may obtain n3.
+attacker(n3).
+
+7. By 3, the attacker may know c_sign.
+By 6, the attacker may know n3.
+Using the function 2-tuple the attacker may obtain (c_sign,n3).
+attacker((c_sign,n3)).
+
+8. The event @p_act(@occ10_3,(stamp_out_10,n1)) records how variables are instantiated at {10}.
+The message (stamp_out_10,n1) that may be sent on channel st_1 by 5 may be received at input {10}.
+The event StampUse(stamp_out_10,stamp_use_3) may be executed at {12}.
+The event @p_act(@occ13_1,(c_sign,n3)) records how variables are instantiated at {13}.
+The message (c_sign,n3) that the attacker may have by 7 may be received at input {13}.
+So the message (stamp_out_11,n2) may be sent on channel st_1 at output {61}.
+mess(st_1,(stamp_out_11,n2)).
+
+9. The event @p_act(@occ10_4,(stamp_out_11,n2)) records how variables are instantiated at {10}.
+The message (stamp_out_11,n2) that may be sent on channel st_1 by 8 may be received at input {10}.
+So event StampUse(stamp_out_11,stamp_use_2) may be executed at {12}.
+event(StampUse(stamp_out_11,stamp_use_2)).
+
+10. The event @p_act(@occ10_1,(stamp_out_11,n2)) records how variables are instantiated at {10}.
+The message (stamp_out_11,n2) that may be sent on channel st_1 by 8 may be received at input {10}.
+So event StampUse(stamp_out_11,stamp_use_1) may be executed at {12}.
+event(StampUse(stamp_out_11,stamp_use_1)).
+
+11. By 10, event(StampUse(stamp_out_11,stamp_use_1)).
+By 9, event(StampUse(stamp_out_11,stamp_use_2)).
+The goals are reached, combined in the following fact:
+event(StampUse(stamp_out_11,stamp_use_1)) && event(StampUse(stamp_out_11,stamp_use_2)).
+
+
+Could not find a trace corresponding to this derivation.
+RESULT event(StampUse(s,u1)) && event(StampUse(s,u2)) ==> u1 = u2 cannot be proved.
+
+--------------------------------------------------------------
+Verification summary:
+
+Query event(StampUse(s,u1)) && event(StampUse(s,u2)) ==> u1 = u2 cannot be proved.
+
+--------------------------------------------------------------
+

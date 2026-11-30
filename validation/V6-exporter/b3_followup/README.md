@@ -58,7 +58,9 @@ let rInitSucc =
 
 Neither variable occurs again in the process, so the process of B0 accepts any two messages where the rule requires `myzero` and `S(myzero)`. This is the first defect of the upstream report at an input fact. The probe lists the same five input lines as under B2 and B3, and lines 108, 110 and 173 are equal under the three builds.
 
-The file [`single/b0/console-excerpt.txt`](single/b0/console-excerpt.txt) is an excerpt of the terminal output of this run, which dates from 27 or 28 November 2026. It leaves out the shell prompts and the two lines that name the output directory, and the terminal shows the tab characters of the list of input lines as spaces. The repository holds neither the export nor the other record files of this run.
+The directory [`single/b0/`](single/b0/) holds the record files of this run under the names of the runs of B2 and B3. The export `yubikey_b0.pv` differs from the export of B2 in the two input lines of `InitSucc` and in the line with the build time. ProVerif parses it, ends within the limit and prints one result line, `cannot be proved`, for the query of the lemma. The file `hashes.txt` names the theory, the exporter and the ProVerif binary of the B0 image of the benchmark comparison, and `summarize_b3.py` checks these three hashes and the two input lines.
+
+The run dates from 27 November 2026. Its record files carry modification times from 08:14:47 to 08:16:00 UTC on that day, which the console output does not show. The file `session.log` is the terminal output of the script, with a placeholder in place of the local directory. The file [`single/b0/console-excerpt.txt`](single/b0/console-excerpt.txt) is the excerpt of the terminal output that this directory held before the record files. It leaves out the shell prompts and the two lines that name the output directory, and the terminal shows the tab characters of the list of input lines as spaces.
 
 ## The five pairs of the YubiKey theory under B3
 

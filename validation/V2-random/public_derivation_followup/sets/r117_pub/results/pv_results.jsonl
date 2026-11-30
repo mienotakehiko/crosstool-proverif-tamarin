@@ -1,0 +1,8 @@
+{"model": "R117_PUB_PV_U2", "query": "reachA", "verdict": "false", "rc": 0, "seconds": 0.0, "sha256": "d73800e1559400190468922a6da3d28df7e91b9565e375ab7a3884c741a21a37", "timeout_s": 60}
+{"model": "R117_PUB_PV_U2", "query": "uniqA", "verdict": "true", "rc": 0, "seconds": 0.0, "sha256": "d73800e1559400190468922a6da3d28df7e91b9565e375ab7a3884c741a21a37", "timeout_s": 60}
+{"model": "R117_PUB_PV_Urb2", "query": "reachA", "verdict": "false", "rc": 0, "seconds": 0.0, "sha256": "5b1aaa6da2abbcaa8febbb21e8a9a7423e53da9d8dd7e5de8d59d722d68853e3", "timeout_s": 60}
+{"model": "R117_PUB_PV_Urb2", "query": "uniqA", "verdict": "false", "rc": 0, "seconds": 0.0, "sha256": "5b1aaa6da2abbcaa8febbb21e8a9a7423e53da9d8dd7e5de8d59d722d68853e3", "timeout_s": 60}
+{"model": "R117_PUB_PV_lin", "query": "reachA", "verdict": "false", "rc": 0, "seconds": 0.01, "sha256": "7b9ea98acfcfc5681329d7f831c4c593397283db715d4aea22b95d075f9ceecc", "timeout_s": 60}
+{"model": "R117_PUB_PV_lin", "query": "uniqA", "verdict": "cannot", "rc": 0, "seconds": 0.01, "sha256": "7b9ea98acfcfc5681329d7f831c4c593397283db715d4aea22b95d075f9ceecc", "timeout_s": 60}
+{"model": "R117_PUB_PV_rep", "query": "reachA", "verdict": "false", "rc": 0, "seconds": 0.0, "sha256": "510d12776e8c940fb9f124be3aba927228086201defc7d5a153deba4f1beeb0a", "timeout_s": 60}
+{"model": "R117_PUB_PV_rep", "query": "uniqA", "verdict": "false", "rc": 0, "seconds": 0.0, "sha256": "510d12776e8c940fb9f124be3aba927228086201defc7d5a153deba4f1beeb0a", "timeout_s": 60}

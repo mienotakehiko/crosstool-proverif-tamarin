@@ -1,0 +1,319 @@
+Process 0 (that is, the initial process):
+(
+    {1}!
+    {2}new I: bitstring;
+    {3}new sd: bitstring;
+    {4}insert Pk(I,h(I,prf(sd,c_a)));
+    {5}out(c, (I,h(I,prf(sd,c_a))));
+    {6}in(c, y: bitstring);
+    (
+        {7}let (=c_sa,=n0) = y in
+        {8}event EvA(I,n0);
+        {9}out(c, (I,(n0,prf(sd,c_b))))
+    ) | (
+        {10}in(c, =I);
+        {11}event RevealSeed(I);
+        {12}out(c, sd)
+    )
+) | (
+    {13}!
+    {14}in(c, y_1: bitstring);
+    {15}let (v_I: bitstring,v_recv_value: bitstring) = y_1 in
+    {17}get Pk(=v_I,=h(v_I,v_recv_value)) in
+    {16}event Acc(v_I)
+)
+
+-- Query event(EvA(I_1,q)) ==> event(RevealSeed(I_1)) in process 0.
+Translating the process into Horn clauses...
+Completing...
+Starting query event(EvA(I_1,q)) ==> event(RevealSeed(I_1))
+goal reachable: b-event(@p_act(@occ6_1,(c_sa,n0))) -> event(EvA(I_1,n0))
+Abbreviations:
+I_1 = I[!1 = @sid]
+@occ6_1 = @occ6[!1 = @sid]
+
+Derivation:
+Abbreviations:
+I_1 = I[!1 = @sid]
+@occ6_1 = @occ6[!1 = @sid]
+
+1. Using the function n0 the attacker may obtain n0.
+attacker(n0).
+
+2. Using the function c_sa the attacker may obtain c_sa.
+attacker(c_sa).
+
+3. By 2, the attacker may know c_sa.
+By 1, the attacker may know n0.
+Using the function 2-tuple the attacker may obtain (c_sa,n0).
+attacker((c_sa,n0)).
+
+4. The event @p_act(@occ6_1,(c_sa,n0)) records how variables are instantiated at {6}.
+The message (c_sa,n0) that the attacker may have by 3 may be received at input {6}.
+So event EvA(I_1,n0) may be executed at {8}.
+event(EvA(I_1,n0)).
+
+5. By 4, event(EvA(I_1,n0)).
+The goal is reached, represented in the following fact:
+event(EvA(I_1,n0)).
+
+
+A more detailed output of the traces is available with
+  set traceDisplay = long.
+
+new I: bitstring creating I_2 at {2} in copy a
+
+new sd: bitstring creating sd_1 at {3} in copy a
+
+insert Pk(I_2,h(I_2,prf(sd_1,c_a))) at {4} in copy a
+
+out(c, (~M,~M_1)) with ~M = I_2, ~M_1 = h(I_2,prf(sd_1,c_a)) at {5} in copy a
+
+in(c, (c_sa,n0)) at {6} in copy a
+
+event EvA(I_2,n0) at {8} in copy a (goal)
+
+The event EvA(I_2,n0) is executed at {8} in copy a.
+A trace has been found.
+RESULT event(EvA(I_1,q)) ==> event(RevealSeed(I_1)) is false.
+-- Query event(EvA(I_1,q))@i && event(EvA(I_1,q))@j ==> i = j encoded as event(v,EvA(I_1,q)) && event(v_1,EvA(I_1,q)) ==> v_1 = v in process 0.
+Translating the process into Horn clauses...
+Completing...
+Starting query event(EvA(I_1,q))@i && event(EvA(I_1,q))@j ==> i = j
+goal reachable: b-event(@p_act(@occ6_2,(c_sa,n0))) -> inj-event(EvA(I_1,n0),@occ8_1) && inj-event(EvA(I_1,n0),@occ8_1)
+Abbreviations:
+I_1 = I[!1 = @sid]
+@occ8_1 = @occ8[y = (c_sa,n0),!1 = @sid]
+@occ6_2 = @occ6_1[!1 = @sid]
+RESULT event(EvA(I_1,q))@i && event(EvA(I_1,q))@j ==> i = j is true.
+-- Query event(Acc(I_1)) ==> event(EvA(I_1,q)) || event(RevealSeed(I_1)) in process 0.
+Translating the process into Horn clauses...
+Completing...
+Starting query event(Acc(I_1)) ==> event(EvA(I_1,q)) || event(RevealSeed(I_1))
+goal reachable: b-event(RevealSeed(I_1)) && attacker(y_2) && b-event(@p_act(@occ6_3,y_2)) && b-event(@p_act(@occ14_3,(I_1,prf(sd_1,c_a)))) -> event(Acc(I_1))
+Abbreviations:
+I_1 = I[!1 = @sid]
+@occ6_3 = @occ6_2[!1 = @sid]
+@occ14_3 = @occ14_2[!1 = @sid_1]
+sd_1 = sd[!1 = @sid]
+RESULT event(Acc(I_1)) ==> event(EvA(I_1,q)) || event(RevealSeed(I_1)) is true.
+-- Query event(Acc(I_1)) ==> event(RevealSeed(I_1)) in process 0.
+Translating the process into Horn clauses...
+Completing...
+Starting query event(Acc(I_1)) ==> event(RevealSeed(I_1))
+goal reachable: b-event(RevealSeed(I_1)) && attacker(y_2) && b-event(@p_act(@occ6_4,y_2)) && b-event(@p_act(@occ14_4,(I_1,prf(sd_1,c_a)))) -> event(Acc(I_1))
+Abbreviations:
+I_1 = I[!1 = @sid]
+@occ6_4 = @occ6_3[!1 = @sid]
+@occ14_4 = @occ14_3[!1 = @sid_1]
+sd_1 = sd[!1 = @sid]
+RESULT event(Acc(I_1)) ==> event(RevealSeed(I_1)) is true.
+-- Query event(Acc(I_1)) ==> event(EvA(I_1,q)) || event(RevealSeed(I_1)) in process 0.
+Translating the process into Horn clauses...
+Completing...
+Starting query event(Acc(I_1)) ==> event(EvA(I_1,q)) || event(RevealSeed(I_1))
+goal reachable: b-event(RevealSeed(I_1)) && attacker(y_2) && b-event(@p_act(@occ6_5,y_2)) && b-event(@p_act(@occ14_5,(I_1,prf(sd_1,c_a)))) -> event(Acc(I_1))
+Abbreviations:
+I_1 = I[!1 = @sid]
+@occ6_5 = @occ6_4[!1 = @sid]
+@occ14_5 = @occ14_4[!1 = @sid_1]
+sd_1 = sd[!1 = @sid]
+RESULT event(Acc(I_1)) ==> event(EvA(I_1,q)) || event(RevealSeed(I_1)) is true.
+-- Query event(Acc(I_1)) ==> event(EvA(I_1,q)) in process 0.
+Translating the process into Horn clauses...
+Completing...
+Starting query event(Acc(I_1)) ==> event(EvA(I_1,q))
+goal reachable: attacker(y_2) && b-event(@p_act(@occ6_6,y_2)) && b-event(@p_act(@occ14_6,(I_1,prf(sd_1,c_a)))) -> event(Acc(I_1))
+Abbreviations:
+I_1 = I[!1 = @sid]
+@occ6_6 = @occ6_5[!1 = @sid]
+@occ14_6 = @occ14_5[!1 = @sid_1]
+sd_1 = sd[!1 = @sid]
+
+Derivation:
+Abbreviations:
+I_1 = I[!1 = @sid]
+sd_1 = sd[!1 = @sid]
+@occ6_6 = @occ6_5[!1 = @sid]
+@occ14_6 = @occ14_5[!1 = @sid_1]
+
+1. Using the function c_a the attacker may obtain c_a.
+attacker(c_a).
+
+2. We assume as hypothesis that
+attacker(y_2).
+
+3. The message (I_1,h(I_1,prf(sd_1,c_a))) may be sent to the attacker at output {5}.
+attacker((I_1,h(I_1,prf(sd_1,c_a)))).
+
+4. By 3, the attacker may know (I_1,h(I_1,prf(sd_1,c_a))).
+Using the function 1-proj-2-tuple the attacker may obtain I_1.
+attacker(I_1).
+
+5. The event @p_act(@occ6_6,y_2) records how variables are instantiated at {6}.
+The message y_2 that the attacker may have by 2 may be received at input {6}.
+The message I_1 that the attacker may have by 4 may be received at input {10}.
+So the message sd_1 may be sent to the attacker at output {12}.
+attacker(sd_1).
+
+6. By 5, the attacker may know sd_1.
+By 1, the attacker may know c_a.
+Using the function prf the attacker may obtain prf(sd_1,c_a).
+attacker(prf(sd_1,c_a)).
+
+7. By 4, the attacker may know I_1.
+By 6, the attacker may know prf(sd_1,c_a).
+Using the function 2-tuple the attacker may obtain (I_1,prf(sd_1,c_a)).
+attacker((I_1,prf(sd_1,c_a))).
+
+8. The entry Pk(I_1,h(I_1,prf(sd_1,c_a))) may be inserted in a table at insert {4}.
+table(Pk(I_1,h(I_1,prf(sd_1,c_a)))).
+
+9. The event @p_act(@occ14_6,(I_1,prf(sd_1,c_a))) records how variables are instantiated at {14}.
+The message (I_1,prf(sd_1,c_a)) that the attacker may have by 7 may be received at input {14}.
+The entry Pk(I_1,h(I_1,prf(sd_1,c_a))) that may be in a table by 8 may be read at get {17}.
+So event Acc(I_1) may be executed at {16}.
+event(Acc(I_1)).
+
+10. By 9, event(Acc(I_1)).
+The goal is reached, represented in the following fact:
+event(Acc(I_1)).
+
+
+A more detailed output of the traces is available with
+  set traceDisplay = long.
+
+new I: bitstring creating I_2 at {2} in copy a
+
+new sd: bitstring creating sd_2 at {3} in copy a
+
+insert Pk(I_2,h(I_2,prf(sd_2,c_a))) at {4} in copy a
+
+out(c, (~M,~M_1)) with ~M = I_2, ~M_1 = h(I_2,prf(sd_2,c_a)) at {5} in copy a
+
+in(c, a_1) at {6} in copy a
+
+in(c, ~M) with ~M = I_2 at {10} in copy a
+
+event RevealSeed(I_2) at {11} in copy a
+
+out(c, ~M_2) with ~M_2 = sd_2 at {12} in copy a
+
+in(c, (~M,prf(~M_2,c_a))) with ~M = I_2, prf(~M_2,c_a) = prf(sd_2,c_a) at {14} in copy a_2
+
+get Pk(I_2,h(I_2,prf(sd_2,c_a))) at {17} in copy a_2
+
+event Acc(I_2) at {16} in copy a_2 (goal)
+
+The event Acc(I_2) is executed at {16} in copy a_2.
+A trace has been found.
+RESULT event(Acc(I_1)) ==> event(EvA(I_1,q)) is false.
+-- Query event(Acc(I_1)) ==> event(EvA(I_1,q)) in process 0.
+Translating the process into Horn clauses...
+Completing...
+Starting query event(Acc(I_1)) ==> event(EvA(I_1,q))
+goal reachable: attacker(y_2) && b-event(@p_act(@occ6_7,y_2)) && b-event(@p_act(@occ14_7,(I_1,prf(sd_1,c_a)))) -> event(Acc(I_1))
+Abbreviations:
+I_1 = I[!1 = @sid]
+@occ6_7 = @occ6_6[!1 = @sid]
+@occ14_7 = @occ14_6[!1 = @sid_1]
+sd_1 = sd[!1 = @sid]
+
+Derivation:
+Abbreviations:
+I_1 = I[!1 = @sid]
+sd_1 = sd[!1 = @sid]
+@occ6_7 = @occ6_6[!1 = @sid]
+@occ14_7 = @occ14_6[!1 = @sid_1]
+
+1. Using the function c_a the attacker may obtain c_a.
+attacker(c_a).
+
+2. We assume as hypothesis that
+attacker(y_2).
+
+3. The message (I_1,h(I_1,prf(sd_1,c_a))) may be sent to the attacker at output {5}.
+attacker((I_1,h(I_1,prf(sd_1,c_a)))).
+
+4. By 3, the attacker may know (I_1,h(I_1,prf(sd_1,c_a))).
+Using the function 1-proj-2-tuple the attacker may obtain I_1.
+attacker(I_1).
+
+5. The event @p_act(@occ6_7,y_2) records how variables are instantiated at {6}.
+The message y_2 that the attacker may have by 2 may be received at input {6}.
+The message I_1 that the attacker may have by 4 may be received at input {10}.
+So the message sd_1 may be sent to the attacker at output {12}.
+attacker(sd_1).
+
+6. By 5, the attacker may know sd_1.
+By 1, the attacker may know c_a.
+Using the function prf the attacker may obtain prf(sd_1,c_a).
+attacker(prf(sd_1,c_a)).
+
+7. By 4, the attacker may know I_1.
+By 6, the attacker may know prf(sd_1,c_a).
+Using the function 2-tuple the attacker may obtain (I_1,prf(sd_1,c_a)).
+attacker((I_1,prf(sd_1,c_a))).
+
+8. The entry Pk(I_1,h(I_1,prf(sd_1,c_a))) may be inserted in a table at insert {4}.
+table(Pk(I_1,h(I_1,prf(sd_1,c_a)))).
+
+9. The event @p_act(@occ14_7,(I_1,prf(sd_1,c_a))) records how variables are instantiated at {14}.
+The message (I_1,prf(sd_1,c_a)) that the attacker may have by 7 may be received at input {14}.
+The entry Pk(I_1,h(I_1,prf(sd_1,c_a))) that may be in a table by 8 may be read at get {17}.
+So event Acc(I_1) may be executed at {16}.
+event(Acc(I_1)).
+
+10. By 9, event(Acc(I_1)).
+The goal is reached, represented in the following fact:
+event(Acc(I_1)).
+
+
+A more detailed output of the traces is available with
+  set traceDisplay = long.
+
+new I: bitstring creating I_2 at {2} in copy a
+
+new sd: bitstring creating sd_2 at {3} in copy a
+
+insert Pk(I_2,h(I_2,prf(sd_2,c_a))) at {4} in copy a
+
+out(c, (~M,~M_1)) with ~M = I_2, ~M_1 = h(I_2,prf(sd_2,c_a)) at {5} in copy a
+
+in(c, a_1) at {6} in copy a
+
+in(c, ~M) with ~M = I_2 at {10} in copy a
+
+event RevealSeed(I_2) at {11} in copy a
+
+out(c, ~M_2) with ~M_2 = sd_2 at {12} in copy a
+
+in(c, (~M,prf(~M_2,c_a))) with ~M = I_2, prf(~M_2,c_a) = prf(sd_2,c_a) at {14} in copy a_2
+
+get Pk(I_2,h(I_2,prf(sd_2,c_a))) at {17} in copy a_2
+
+event Acc(I_2) at {16} in copy a_2 (goal)
+
+The event Acc(I_2) is executed at {16} in copy a_2.
+A trace has been found.
+RESULT event(Acc(I_1)) ==> event(EvA(I_1,q)) is false.
+
+--------------------------------------------------------------
+Verification summary:
+
+Query event(EvA(I_1,q)) ==> event(RevealSeed(I_1)) is false.
+
+Query event(EvA(I_1,q))@i && event(EvA(I_1,q))@j ==> i = j is true.
+
+Query event(Acc(I_1)) ==> event(EvA(I_1,q)) || event(RevealSeed(I_1)) is true.
+
+Query event(Acc(I_1)) ==> event(RevealSeed(I_1)) is true.
+
+Query event(Acc(I_1)) ==> event(EvA(I_1,q)) || event(RevealSeed(I_1)) is true.
+
+Query event(Acc(I_1)) ==> event(EvA(I_1,q)) is false.
+
+Query event(Acc(I_1)) ==> event(EvA(I_1,q)) is false.
+
+--------------------------------------------------------------
+

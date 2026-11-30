@@ -1,0 +1,32 @@
+Probe of the linearity statement as a ProVerif query
+model sets: 212 (V1 12, V2 200), files: 636
+
+1. Outcomes per variant
+   variant  series     true    false   cannot  TIMEOUT    ERROR  missing
+   linq     V1            0        0       12        0        0        0
+   linq     V2            0        0      200        0        0        0
+   linq     both          0        0      212        0        0        0
+   linqind  V1            0        0       12        0        0        0
+   linqind  V2            0        0      200        0        0        0
+   linqind  both          0        0      212        0        0        0
+   repq     V1            0       12        0        0        0        0
+   repq     V2            0      200        0        0        0        0
+   repq     both          0      212        0        0        0        0
+
+2. Expectations stated before the runs
+   E1 linq: "cannot be proved" on every file. holds.
+   E2 linqind: "cannot be proved" on every file. holds.
+   E3 repq: "false" on every file. holds.
+   control outputs read: 212, with the line "A trace has been found.": 212
+
+3. Time
+   linq     sum of the file seconds 4.5, slowest file 2.06 s (lms_h3w1)
+   linqind  sum of the file seconds 6.3, slowest file 3.43 s (lms_h3w1)
+   repq     sum of the file seconds 3.9, slowest file 2.02 s (lms_h3w1)
+
+4. Reading
+   ProVerif proves the linearity statement on no linear file.
+
+5. Derivations that ProVerif displays for the linear files
+   linq     outputs 212, derivations 773, with one stamped message that two copies of the state input receive 773, without a reconstructed trace 773, outputs with a trace 0
+   linqind  outputs 212, derivations 773, with one stamped message that two copies of the state input receive 773, without a reconstructed trace 773, outputs with a trace 0

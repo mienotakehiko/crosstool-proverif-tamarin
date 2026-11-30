@@ -1,0 +1,5 @@
+99	helperVar	        in(publicChannel, helperVar0: bitstring);
+100	helperVar	        in(publicChannel, helperVar1: bitstring);
+108	helperVar	        in(publicChannel, helperVar0: bitstring);
+110	equality	        in(publicChannel, =y);
+173	helperVar	        in(publicChannel, helperVar0: bitstring);

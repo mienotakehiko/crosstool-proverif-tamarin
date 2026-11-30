@@ -7,6 +7,11 @@ B3, same lemma: ProVerif parses the export (option -parse-only, exit code 0)
 lines that differ between the two exports apart from the build time: [99, 100]
     in(publicChannel, =myzero());
     in(publicChannel, =S(myzero()));
+exporter of B0: 3a6ca4b3f023d206043119671b47db40e318f71dd5616dd35f0e6c212aa44ad1
+B0, same lemma: the export writes these two inputs with variables that occur nowhere else in the process of the rule
+    in(publicChannel, helperVar0: bitstring);
+    in(publicChannel, helperVar1: bitstring);
+B0: ProVerif parses the export, ends with exit code 0 and prints one result line, which reads cannot be proved
 
 index  lemma                               B0          B2        B3 parse  B3 ordinary run
 433    Login_reachable                     unresolved  pv_error  accepted  unresolved (75.007 s)

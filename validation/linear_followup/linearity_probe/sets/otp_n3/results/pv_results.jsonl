@@ -1,0 +1,3 @@
+{"model": "OTP_N3_PV_linq", "query": "linearity", "verdict": "cannot", "rc": 0, "seconds": 0.11, "sha256": "9b13acb86cb85c6991ee59def353f90999a27fc2784c5d8aaf4fcf5796f01080", "timeout_s": 600}
+{"model": "OTP_N3_PV_linqind", "query": "linearity", "verdict": "cannot", "rc": 0, "seconds": 0.11, "sha256": "0f1500103bae3b8605917616add3a93b19165bad810ebb26eba14b6bbc07b3de", "timeout_s": 600}
+{"model": "OTP_N3_PV_repq", "query": "linearity", "verdict": "false", "rc": 0, "seconds": 0.11, "sha256": "3ab506ff09fbe42784e5f75755ddad661e4915535465fb6e27b9b991dd55ddfb", "timeout_s": 600}

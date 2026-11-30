@@ -1,0 +1,3 @@
+{"model": "R114_PV_linq", "query": "linearity", "verdict": "cannot", "rc": 0, "seconds": 0.01, "sha256": "8f12855057aab6cc7994dd87f28e66b1868c1b103bbe0ba1398566179b74cf7e", "timeout_s": 60}
+{"model": "R114_PV_linqind", "query": "linearity", "verdict": "cannot", "rc": 0, "seconds": 0.01, "sha256": "6d6cc3f212d584b59b773eacf42b0845acca991812b8e5484fda30e8bbebe5ac", "timeout_s": 60}
+{"model": "R114_PV_repq", "query": "linearity", "verdict": "false", "rc": 0, "seconds": 0.01, "sha256": "dc77b00ee4c3bd2cef0fae8db2038a93f40d6ae82cb9c11e9035f45f4acc25d2", "timeout_s": 60}
