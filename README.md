@@ -1,12 +1,12 @@
 # Cross-tool verification of iterative cryptographic protocols
 
-This repository is the reproduction package of the paper *A Cross-Tool Formal Verification Methodology for Cryptographic Protocols with Iterative Behavior Using ProVerif and Tamarin Prover* by Takehiko Mieno. It holds the generator `cimc`, the models, the run scripts and the records of every experimental series of the paper. Seven scripts check these records and recompute each reported count without a prover.
+This repository is the reproduction package of the paper *A Cross-Tool Formal Verification Methodology for Cryptographic Protocols with Iterative Behavior Using ProVerif and Tamarin Prover* by Takehiko Mieno. It holds the generator `cimc`, the models, the run scripts and the records of every experimental series of the paper. Nine scripts check these records and recompute the reported counts without a prover.
 
 ## Contents
 
 | Directory | Content |
 | --- | --- |
-| [`cimc/`](cimc/) | Generator of ProVerif and Tamarin models from a Common Iterative Model (CIM), versions 0.1.0 to 0.1.3 with their tests |
+| [`cimc/`](cimc/) | Generator of ProVerif and Tamarin models from a Common Iterative Model (CIM), versions 0.1.0 to 0.1.4 with their tests |
 | [`cim/`](cim/) | CIM sources of the two signers and the specifications of the twelve KUDOS schedules |
 | [`models/`](models/) | Sixteen generated signer models, the hand-written Tamarin theories and the kit that derives and runs their variants |
 | [`runs/`](runs/) | Records of the series G, P1 to P5, L, M, X0, X1, X2 and K |
@@ -69,6 +69,18 @@ bash scheduler/lemma2/run_checks.sh
 ```
 
 The regeneration reports 216 sets and 1,728 identical model files. The same command with `--cimc cimc/v0.1.4` reports the same numbers, because version 0.1.4 changes the name of the correspondence hypothesis in the reports and no model file. The two scheduler checks report 21 passing tests and four suites without an unexpected result. The README of each directory lists further commands.
+
+## The label "Theorem 1" in archived reports
+
+The side-condition reports and the comments of the generator versions 0.1.0 to 0.1.3 call the cross-tool correspondence "Theorem 1". This label is wrong. The statement is Hypothesis 1 of the paper, and it is unproved. Two lemmas of the paper prove two of its four parts for abstract schedulers, one of them only for one thread without responders, tables and leaks. The adequacy of these schedulers for the semantics of ProVerif and Tamarin and the two other parts have no proof. Read every "Theorem 1" in an archived report, grade table or comment as "Hypothesis 1".
+
+The line of the condition `Bound(e)` cites "Theorem 1(e)", and version 0.1.4 prints "Hypothesis 1(e)" there. Hypothesis 1 of the paper has the four parts (a) to (d) and no part (e). The citation denotes the consequence that the paper states directly after the hypothesis. By part (a) and Proposition 1(ii), the unrolled encoding with bound n has the traces of the standard system T whenever the longest chain of updates has at most n steps.
+
+The archive keeps the label, because the recorded hashes cover the bytes of these files. Version 0.1.4 of the generator prints "Hypothesis 1" and writes the same model files up to the line that names the version, as the regeneration above confirms. The [notes on the generator](cimc/README.md) list the differences between the versions. The following command lists the affected reports.
+
+```bash
+git grep -l "Theorem 1" -- '*_checks.txt'
+```
 
 ## Rerun the provers
 

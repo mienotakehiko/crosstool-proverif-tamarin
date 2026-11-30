@@ -66,6 +66,8 @@ The counts of the validation series follow from [`validation/common/xcheck.py`](
 
 The reveal follow-up, the public-derivation follow-up and its extension hold 64, 92 and 264 records of their own, the linear follow-up holds 3,201, the probe of the linearity statement holds 636, and the public-derivation follow-up of the random models holds 10,768 in each of its two runs. These records enter none of the counts of the validation series.
 
+The paper states two sums over the follow-ups with a public derivation function. The 87 and 256 verdicts of the eight signers and the 10,568 verdicts of the 200 random models give 10,911 verdicts on 208 model sets. The 11, 32 and 1,346 properties on which both tools agree on the standard system give 1,389. The three summary commands of the table above print these terms, and the second run on the random models repeats the 10,568 verdicts and enters no sum.
+
 ## Records that this repository lacks
 
 | Subject | Missing record | Available instead |

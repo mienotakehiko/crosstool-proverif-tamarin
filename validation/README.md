@@ -27,6 +27,8 @@ Series V5 is the bounded enumeration of the schedulers of Lemma 2 in [`scheduler
 
 A model set is one directory with the eight generated models, the side-condition report, the manifest, the input `cim.toml` and the directory `results/`. The file `results/pv_results.jsonl` holds one record per ProVerif query, `results/tam_results.jsonl` holds one record per Tamarin lemma, and `results/environment.json` states the host, the limits, the tool versions and the hash of the runner. If a job has several records, the last one counts.
 
+The side-condition reports of the model sets carry the heading "side conditions of Theorem 1". This label of the generator versions 0.1.0 to 0.1.3 is wrong. It denotes Hypothesis 1 of the paper, which has no proof beyond two lemmas on abstract schedulers ([notice](../README.md#the-label-theorem-1-in-archived-reports)).
+
 The script [`common/xcheck.py`](common/xcheck.py) reads the records of a set. It reports every excluded pair, that is, a property that holds on one model and has a trace on a second model whose traces all belong to the first. It also counts the properties on which both tools agree on the standard system T.
 
 ## Recompute the counts
