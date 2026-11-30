@@ -1,0 +1,31 @@
+Public-derivation follow-up of the random models of series V2
+sets with records: 200 of 200
+
+1. Records and inclusion chain
+   records: 10768, with a verdict: 10568, properties: 1346
+   excluded pairs: 0, outcomes against a prediction: 0, predicted outcomes without a verdict: 0
+
+2. Properties of series V2 (cells of model and property)
+   same outcome as in V2: 7986, different outcome: 0, no outcome in both runs: 200
+   outcome in V2 and none now: 0, none in V2 and an outcome now: 6, cells without a record: 0
+   Tamarin results with the same number of steps: 3326 of 4090
+
+3. New properties auth_noreveal and forge_noreveal (prediction: a trace on every model)
+   ProVerif trace: 1288, no trace: 0, no outcome: 0
+   Tamarin  trace: 1288, no trace: 0, no outcome: 0
+
+4. Reveal alternative on the standard system, sets with a verifier
+   (ProVerif on the unrolled encoding, Tamarin on the base theory, auth and forge with their two new forms)
+   needs the reveal alternative: 70
+   fails already with the alternative: 91
+   tools differ: 0
+   new property without a trace: 0
+   open: 0
+
+5. Agreement and time
+   properties that both tools decide on the standard system: 1346, agreeing: 1346, differing: 0
+   sum of the ProVerif file seconds: 14.8, sum of the Tamarin lemma seconds: 3811.3
+   tool outputs read for raw-verdict-lines.tsv: 10768 verdict lines, 0 of them differ from the records
+   ProVerif: Proverif 2.05 | Tamarin: tamarin-prover 1.12.0, Maude 3.5.1 | limits of the last call: {"pv_timeout_s": 60, "tm_timeout_s": 60, "heap": "8g"}
+
+CONFIRMED for all 200 sets: every property of V2 keeps its outcome where both runs decide it, both new properties have a trace on the standard system in both tools in all 161 sets with a verifier, and authentication needs its reveal alternative in 70 of them.

@@ -39,6 +39,7 @@ python3 -B scripts/check_kudos_models.py
 python3 -B corpus/recompute_morio.py
 python3 -B exporter/index_regression.py
 python3 -B validation/linear_followup/check_instrumentation.py
+python3 -B validation/V2-random/public_derivation_followup/rerun_validation_binary/compare_runs.py --no-write
 ```
 
 | Command | Result on an unchanged copy |
@@ -51,6 +52,7 @@ python3 -B validation/linear_followup/check_instrumentation.py
 | `recompute_morio.py` | The 41 rows of the corpus subset follow from the evaluation data |
 | `index_regression.py` | The index of the 540 exporter stages follows from the stage files |
 | `check_instrumentation.py` | The 212 instrumented files of the linear follow-up satisfy the syntactic premises of the linearity axiom |
+| `compare_runs.py` | The two runs of the public-derivation follow-up of the random models return the same answer in all 10,768 records and the same number of steps in all 5,384 Tamarin results |
 
 ## Regenerate the models
 

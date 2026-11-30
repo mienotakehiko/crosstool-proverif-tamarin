@@ -1,0 +1,9 @@
+{
+  "repository": "0548ff5cedf06f8d525acf0769c13911f338a4e1",
+  "runner_sha256": "abddd91abb1d49f852331a4863b16b3cb2240a2102dc5a94636e2aaa274ab9a1",
+  "kit_sha256": "10c44c099c5372f7746fe5c2709faad4f120e6c8facf73726573c1a9beffd4c9",
+  "tamarin_sha256": "feb4a9edfc53dca19474aea24bc051e0620f60fe27a86f06e8cc99b8b482b419",
+  "maude_sha256": "1362b392b7b9e1671ed81bec7a9dd3ca4361e1d5adaca0c0d40abb8fbe7c33cb",
+  "proverif_sha256": "be6e34d87afd5ccebe40d088feaac65106dc17a684699f110a63fb9bcbd45730",
+  "tamarin_build": "2026-03-08 10:05:47.616272992 UTC"
+}

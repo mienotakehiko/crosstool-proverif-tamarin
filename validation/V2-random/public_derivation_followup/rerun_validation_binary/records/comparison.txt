@@ -1,0 +1,36 @@
+Two runs of the public-derivation follow-up of the random models of series V2
+first run: ../sets, second run: sets
+
+1. Model sets and generated files
+   sets in both runs: 200
+   generated files: 2000, byte-identical in both runs: 2000, equal to ../models.sha256: 2000
+
+2. Records
+   ProVerif records: 5384 and 5384, same answer: 5384
+   Tamarin records: 5384 and 5384, same result: 5384, same quantifier: 5384, same number of steps: 5384, same result line: 5384
+   same model hash: 10768, same time limit: 10768, same exit code: 10768, same heap limit of Tamarin: 5384
+   answers of the second run: true 1033, false 4151, cannot 200, verified 3292, falsified 2092
+
+3. Environment
+   Tamarin of series V2: Git revision: UNKNOWN, branch: UNKNOWN, Compiled at: 2026-03-08 10:05:47.616272992 UTC (200 sets)
+   Tamarin of the first run: Git revision: 82780bbaf3328a45f624ddb41e51bf75425f851c (with uncommited changes), branch: master, Compiled at: 2026-03-07 14:22:39.174278293 UTC (200 sets)
+   Tamarin of the second run: Git revision: UNKNOWN, branch: UNKNOWN, Compiled at: 2026-03-08 10:05:47.616272992 UTC (200 sets)
+   version record of Tamarin equal to series V2: first run 0 of 200, second run 200 of 200
+   version record of ProVerif equal to series V2: first run 200 of 200, second run 200 of 200
+   runner validation/common/run_set_monotonic.py with the recorded hash: first run 200 of 200, second run 200 of 200
+   same limits as the first run: 200 of 200, host placeholder in both runs: 200 of 200
+
+4. Cells of series V2 with a verdict only in the follow-up
+   R045_PUB_T_cl1 uniqA: falsified, 10 steps, 42.41 s in the first run and 41.82 s in the second
+   R079_PUB_T_cl1 uniqA: falsified, 10 steps, 44.39 s in the first run and 40.4 s in the second
+   R099_PUB_T_cl1 uniqA: falsified, 10 steps, 44.35 s in the first run and 39.74 s in the second
+   R106_PUB_T_cl1 uniqA: falsified, 10 steps, 43.09 s in the first run and 44.49 s in the second
+   R165_PUB_T_cl1 uniqA: falsified, 10 steps, 45.34 s in the first run and 40.06 s in the second
+   R186_PUB_T_cl1 uniqA: falsified, 10 steps, 46.24 s in the first run and 41.33 s in the second
+   cells: 6
+
+5. Time
+   sum of the ProVerif file seconds: 15.1 in the first run and 14.8 in the second
+   sum of the Tamarin lemma seconds: 4036.0 in the first run and 3811.3 in the second
+
+AGREEMENT: the two runs return the same answer in all 10768 records, the same number of steps in all 5384 Tamarin results and the same hash for every model file.

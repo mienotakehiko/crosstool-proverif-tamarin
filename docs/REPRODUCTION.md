@@ -93,6 +93,13 @@ The script [`run_public_random.sh`](../validation/V2-random/public_derivation_fo
 bash validation/V2-random/public_derivation_followup/run_public_random.sh "$work/public-random"
 ```
 
+The repository holds two runs of this follow-up, one with each of two builds of Tamarin 1.12.0, and the [notes on the second run](../validation/V2-random/public_derivation_followup/rerun_validation_binary/README.md) compare them. The variable `TAMARIN` selects the binary of a new run, and the file `results/environment.json` of every set records the version output of both provers.
+
+```bash
+TAMARIN=/path/to/tamarin-prover bash validation/V2-random/public_derivation_followup/run_public_random.sh "$work/public-random-2"
+grep -o "Git revision: [^|]*| Compiled at: [^|]*" "$work/public-random-2/sets/r000_pub/results/environment.json"
+```
+
 ## Boundary probes (series V2)
 
 The option `--provers` of [`run_boundary.py`](../validation/V2-boundary/run_boundary.py) runs both tools on every probe whose model files exist. The command for the four pair-shaped probes follows. It takes a few seconds per probe.

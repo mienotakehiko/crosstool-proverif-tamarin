@@ -26,7 +26,7 @@ The 1,346 properties consist of the 1,024 properties of V2 and two new propertie
 
 The 200 records without a verdict are the answer `cannot be proved` of ProVerif for the uniqueness property `uniqA` on the generated linear encoding, one per model. Series V2 shows the same answer in the same 200 cells.
 
-**Properties of V2.** Of the 8,192 cells of model and property, 7,986 carry a verdict in both runs, and the two verdicts are equal in every one of them. The 729 properties that name the reveal event have 5,832 cells, and all of them carry the same verdict in both runs. In 200 cells neither run has a verdict. Six cells have a verdict only in this follow-up. They are the Tamarin lemma `uniqA` on the clone variant `T_cl1` of the models r045, r079, r099, r106, r165 and r186, which reached the limit of 60 s in series V2 and end here with `falsified` after 42 to 47 s. The two runs differ in the declaration of `prf` and in the Tamarin binary, so these six results repeat no job of V2.
+**Properties of V2.** Of the 8,192 cells of model and property, 7,986 carry a verdict in both runs, and the two verdicts are equal in every one of them. The 729 properties that name the reveal event have 5,832 cells, and all of them carry the same verdict in both runs. In 200 cells neither run has a verdict. Six cells have a verdict only in this follow-up. They are the Tamarin lemma `uniqA` on the clone variant `T_cl1` of the models r045, r079, r099, r106, r165 and r186, which reached the limit of 60 s in series V2 and end here with `falsified` after 42 to 47 s in the first run and after 39 to 45 s in the second. Their models differ from those of series V2 in the declaration of `prf`, so these six results repeat no job of V2.
 
 **New properties.** Both new properties have a trace on every model in both tools.
 
@@ -104,14 +104,19 @@ The atomic scheduler gives the second prediction without a prover. The file [`in
 | [`records/acceptance.txt`](records/acceptance.txt), [`records/acceptance.tsv`](records/acceptance.tsv) | Reachability of the acceptance event per model |
 | [`records/run-info.txt`](records/run-info.txt) | Start and end time, the commit of the repository and the hashes of the two hash lists |
 | [`samples/`](samples/) | Five complete tool outputs of the model r000 on the standard system |
+| [`rerun_validation_binary/`](rerun_validation_binary/README.md) | Second run with the Tamarin binary of the validation series, with its records and its comparison with the first run |
 
 The model r000 belongs to the 51 models without an acceptance in series V2. Its sample [`R000_PUB_T_base__auth_noreveal.out`](samples/R000_PUB_T_base__auth_noreveal.out) shows the trace of Tamarin, in which the attacker obtains the seed from the leak rule and applies `prf`. The other raw outputs stay outside the repository. If a job has several records, the last one counts.
 
-## Run of 30 November 2026
+## Runs of 30 November 2026
 
-The recorded run took 62 minutes. Tamarin needed 4,036 s for its 5,384 lemmas and ProVerif 15 s for its 800 files. The run used a clone of this repository at commit `0548ff5`, without a modified tracked file, and the runner `validation/common/run_set_monotonic.py`. The files that the follow-up reads, namely the sets of series V2, generator 0.1.3, the runner and the cross-check, are the same at the later commits.
+The follow-up ran twice on 30 November 2026. The directories `sets/`, `records/` and `samples/` hold the first run, and [`rerun_validation_binary/`](rerun_validation_binary/README.md) holds the second.
 
-The Tamarin binary of this run is another build of release 1.12.0 than the binary of series V2. Its version record names the commit of the release tag and a build tree with uncommitted changes, whereas the records of series V2 name no revision. The [reveal follow-up](../../V1-families/reveal_followup/README.md) and the first public-derivation follow-up of series V1 used the same second binary. The comparison with series V2 therefore crosses two binaries of one release. All 7,986 comparable verdicts are equal, and 3,326 of the 4,090 comparable Tamarin results have the same number of steps.
+The first run took 62 minutes. Tamarin needed 4,036 s for its 5,384 lemmas and ProVerif 15 s for its 800 files. Both runs used a clone of this repository at commit `0548ff5`, without a modified tracked file, and the runner `validation/common/run_set_monotonic.py`. The files that the follow-up reads, namely the sets of series V2, generator 0.1.3, the runner and the cross-check, are the same at the later commits.
+
+The Tamarin binary of the first run is another build of release 1.12.0 than the binary of series V2. Its version record names the commit of the release tag and a build tree with uncommitted changes, whereas the records of series V2 name no revision. The [reveal follow-up](../../V1-families/reveal_followup/README.md) and the first public-derivation follow-up of series V1 used the same second binary.
+
+The second run repeats the follow-up with the binary of series V2. It returns the same answer in all 10,768 records and the same number of steps in all 5,384 Tamarin results, so every number of this document apart from the measured times holds for both runs. The comparison with series V2 therefore does not depend on the binary. All 7,986 comparable verdicts are equal, and 3,326 of the 4,090 comparable Tamarin results have the same number of steps.
 
 ## Recomputation and rerun
 
@@ -122,6 +127,14 @@ python3 -B validation/V2-random/public_derivation_followup/summarize_public_rand
 ```
 
 The output equals `records/summary.txt` apart from the line on the tool outputs, which the script prints only if the raw outputs are present.
+
+The comparison of the two runs recomputes in the same way.
+
+```bash
+python3 -B validation/V2-random/public_derivation_followup/rerun_validation_binary/compare_runs.py --no-write
+```
+
+The output equals `rerun_validation_binary/records/comparison.txt` and ends with `AGREEMENT`.
 
 ```bash
 bash validation/V2-random/public_derivation_followup/run_public_random.sh WORKDIR

@@ -1,0 +1,13 @@
+{
+ "R058_PUB_T_base.spthy": "0dfabfbb1e5aa6e264ca569ff4977169eaeb441c30adf6257128c4043e6b7957",
+ "R058_PUB_T_cl1.spthy": "f8cbe8fbb0d58f960a474c37058d6a56638585f28a42ef7cbdf1f29f91c495cd",
+ "R058_PUB_T_rb1.spthy": "a65e48e4abe4eddc7c3514c693a099debd0fcc7968eca7aa1d9ee8708a90f149",
+ "R058_PUB_T_omega.spthy": "aa8c202edec7f2a403490a4a5b1d84aed4d15e7442d11aa015dbcd0c5eb5b08b",
+ "R058_PUB_PV_U1.pv": "e614ce021cdbe1a494ba7737b121d2149c4c4833114de468b1b61bf4bc664914",
+ "R058_PUB_PV_Urb1.pv": "58212072a847f2ba4771bd7b7a65135482e52773191c993ddf52780f8ef2f6e5",
+ "R058_PUB_PV_lin.pv": "2064e3023140c94ae915a58f92b43b87c3a061dfb63328765252dc34ec9ac97b",
+ "R058_PUB_PV_rep.pv": "5431bae8ccf722958da8b2fbff3dddb46d2893b8683b6d0e70ba94c9148b452a",
+ "R058_PUB_checks.txt": "5254a8ddd7928e85aeaa57eec0173073a547d9c099b104a42611e7501c6f4259",
+ "_cim": "a4b459434525279dd1a78f682cf9fa60bc61b612bf2a0bebf30ef220bc83512c",
+ "_checks_failed": []
+}
