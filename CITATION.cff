@@ -8,6 +8,10 @@ authors:
     given-names: Takehiko
     orcid: "https://orcid.org/0009-0002-1646-2333"
 repository-code: "https://github.com/mienotakehiko/crosstool-proverif-tamarin"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24711387"
+    description: "All releases of this repository in the Zenodo archive. The DOI leads to the latest release, and docs/RELEASES.md names the DOI of each release."
 keywords:
   - formal verification
   - ProVerif

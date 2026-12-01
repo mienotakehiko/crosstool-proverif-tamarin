@@ -113,6 +113,6 @@ The signer models abstract LM-OTS, LMS and HSS of [RFC 8554](https://www.rfc-edi
 
 ## Citation and contact
 
-[`CITATION.cff`](CITATION.cff) identifies the repository. Please cite the paper if these results contribute to other work. The paper cites the repository by its address and names the release `v1.0`. The page [`docs/RELEASES.md`](docs/RELEASES.md) relates the releases of the repository to the versions of the paper.
+[`CITATION.cff`](CITATION.cff) identifies the repository. Please cite the paper if these results contribute to other work. The paper names the release `v1.0`, which Zenodo archives under the DOI [10.5281/zenodo.24711388](https://doi.org/10.5281/zenodo.24711388). The page [`docs/RELEASES.md`](docs/RELEASES.md) relates the releases of the repository to the versions of the paper and to their archives.
 
 Takehiko Mieno, EPSON AVASYS Corporation, Ueda, Nagano, Japan, `mieno.takehiko2@exc.epson.co.jp`
