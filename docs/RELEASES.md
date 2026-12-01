@@ -6,9 +6,9 @@ The paper cites this repository by its address and names the release `v1.0` in i
 
 | Release | Version of the manuscript | Content | Archive |
 | --- | --- | --- | --- |
-| `v1.0` | Manuscript as submitted to *Cryptography* (MDPI) | The series G to K and V1 to V7 of the paper, the three follow-ups of series V1, the follow-up of series V2 on the random models, the follow-up of V1 and V2 on the linear encoding with the probe of its axiom and the probe with GSVerif, the rerun of the wall-clock records of V1, V2 and V4 under the monotonic runner, the benchmark comparison of series V6 with its follow-up on the exporter build B3, the counts of the comparisons that Corollary 1 covers and the check of two premises of Lemma 2 | none yet |
+| `v1.0` | Manuscript as submitted to *Cryptography* (MDPI) | The series G to K and V1 to V7 of the paper, the three follow-ups of series V1, the follow-up of series V2 on the random models, the follow-up of V1 and V2 on the linear encoding with the probe of its axiom and the probe with GSVerif, the rerun of the wall-clock records of V1, V2 and V4 under the monotonic runner, the benchmark comparison of series V6 with its follow-up on the exporter build B3, the counts of the comparisons that Corollary 1 covers and the check of five premises of Lemma 2 | none yet |
 
-Each release is a Git tag, and the release page of the repository states its date. A row of this table exists as soon as the corresponding state is ready, and the tag follows when the manuscript version goes to the journal. The paper names the release `v1.0`, so this tag has to exist before the submission.
+Each release is a Git tag. Its release page in the repository states the date, the full identifier of the commit and the path of the inventory. A row of this table exists as soon as the corresponding state is ready, and the tag follows when the manuscript version goes to the journal. The paper names the release `v1.0`, so this tag has to exist before the submission.
 
 ## Identify a state
 
@@ -18,8 +18,11 @@ The tag determines the commit. The inventory [`registry/repository-files.tsv`](.
 git clone https://github.com/mienotakehiko/crosstool-proverif-tamarin
 cd crosstool-proverif-tamarin
 git checkout v1.0
+git rev-parse HEAD
 bash scripts/check_all.sh
 ```
+
+The command `git rev-parse HEAD` prints the identifier of the commit, which equals the identifier on the release page.
 
 ## Later changes
 

@@ -14,8 +14,12 @@ models with a verifier: 161
 3. This follow-up, public derivation function, records of both provers
    an acceptance without a step event on all eight models in both tools: 161
    authentication holds on T in both tools: 70
-   of these, models without an acceptance in V2: 51
+   of these, models without an acceptance without a reveal in V2: 51
 
 4. Reading
-   In 51 of the 70 models whose authentication property holds in series V2, no model reaches an acceptance,
-   so the property holds vacuously there. With the public function, every model with a verifier reaches an acceptance.
+   In 51 of the 70 models whose authentication property holds in series V2, no record of a prover shows an
+   acceptance without a reveal, and the bounded enumeration with one thread finds no acceptance at all.
+   These proofs are candidates for proofs without content. The enumeration proves no absence of an
+   acceptance in the models of the provers. With the public function, every model with a verifier has an
+   acceptance without a step event. This property does not mention the reveal event, so it shows no
+   acceptance without a reveal.

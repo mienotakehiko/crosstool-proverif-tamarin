@@ -4,10 +4,10 @@
     python3 -B validation/V2-random/public_derivation_followup/acceptance_check.py [--no-write]
 
 The authentication property of a random model states that every acceptance
-follows a step event of the thread or a reveal of the seed. The property holds
-vacuously on a model that reaches no acceptance. This script sorts the 161
-random models with a verifier by this criterion. It starts no prover and
-combines three sources.
+follows a step event of the thread or a reveal of the seed. A model that
+reaches no acceptance satisfies the property without content. This script
+sorts the 161 random models with a verifier by the recorded evidence on this
+point. It starts no prover and combines three sources.
 
   1. The records of series V2, whose models declare the derivation function
      private. The property accept asks for an acceptance without a reveal.
@@ -15,7 +15,12 @@ combines three sources.
      series V2 and for the input of this follow-up. The enumeration is
      bounded and shows whether an acceptance occurs without or after a reveal.
   3. The records of this follow-up, whose models declare the function public.
-     The property forge_noreveal asks for an acceptance without a step event.
+     The property forge_noreveal asks for an acceptance without a step event
+     and does not mention the reveal event.
+
+A model without a recorded acceptance is a candidate for a proof without
+content and no more. The enumeration covers one thread within a bound, so it
+proves no absence of an acceptance in the models of the provers.
 
 The script prints the summary and writes records/acceptance.txt and
 records/acceptance.tsv, which holds one row per model. With --no-write it
@@ -112,9 +117,9 @@ def main():
         base_new = upper + '_PUB_T_base'
         auth_new = (trace('pv', 'phi1', new_pv[(unrolled_new, 'auth')]), trace('tm', 'phi1', new_tm[(base_new, 'auth')]))
         if holds_v2 and not reachable_v2:
-            group = 'holds without an acceptance in V2'
+            group = 'holds, no acceptance without a reveal in V2'
         elif holds_v2:
-            group = 'holds with an acceptance in V2'
+            group = 'holds, an acceptance without a reveal in V2'
         else:
             group = 'has a trace in V2'
         count[group] += 1
@@ -122,8 +127,8 @@ def main():
         count['scheduler, public function: acceptance after a reveal'] += public[1]
         count['follow-up: acceptance on all eight models in both tools'] += len(forge_new) == 8 and all(forge_new)
         count['follow-up: authentication holds on T in both tools'] += auth_new == (False, False)
-        if group == 'holds without an acceptance in V2':
-            count['follow-up: authentication holds on T, of the models without an acceptance in V2'] += auth_new == (False, False)
+        if group == 'holds, no acceptance without a reveal in V2':
+            count['follow-up: authentication holds on T, of the models without such an acceptance in V2'] += auth_new == (False, False)
         if (not reachable_v2) != (private == (False, False)):
             disagree.append(name)
         word = lambda flags: 'none' if flags == (False, False) else ' and '.join(
@@ -136,8 +141,8 @@ def main():
            f'models with a verifier: {total}',
            '',
            '1. Series V2, private derivation function, records of both provers',
-           f'   authentication holds on T and no model has an acceptance without a reveal: {count["holds without an acceptance in V2"]}',
-           f'   authentication holds on T and a model has an acceptance without a reveal: {count["holds with an acceptance in V2"]}',
+           f'   authentication holds on T and no model has an acceptance without a reveal: {count["holds, no acceptance without a reveal in V2"]}',
+           f'   authentication holds on T and a model has an acceptance without a reveal: {count["holds, an acceptance without a reveal in V2"]}',
            f'   authentication has a trace on T: {count["has a trace in V2"]}',
            '',
            '2. Atomic scheduler, one thread, bounded enumeration',
@@ -148,12 +153,17 @@ def main():
            '3. This follow-up, public derivation function, records of both provers',
            f'   an acceptance without a step event on all eight models in both tools: {count["follow-up: acceptance on all eight models in both tools"]}',
            f'   authentication holds on T in both tools: {count["follow-up: authentication holds on T in both tools"]}',
-           f'   of these, models without an acceptance in V2: {count["follow-up: authentication holds on T, of the models without an acceptance in V2"]}',
+           f'   of these, models without an acceptance without a reveal in V2: {count["follow-up: authentication holds on T, of the models without such an acceptance in V2"]}',
            '',
            '4. Reading',
-           f'   In {count["holds without an acceptance in V2"]} of the {count["holds without an acceptance in V2"] + count["holds with an acceptance in V2"]} '
-           'models whose authentication property holds in series V2, no model reaches an acceptance,',
-           '   so the property holds vacuously there. With the public function, every model with a verifier reaches an acceptance.']
+           f'   In {count["holds, no acceptance without a reveal in V2"]} of the '
+           f'{count["holds, no acceptance without a reveal in V2"] + count["holds, an acceptance without a reveal in V2"]} '
+           'models whose authentication property holds in series V2, no record of a prover shows an',
+           '   acceptance without a reveal, and the bounded enumeration with one thread finds no acceptance at all.',
+           '   These proofs are candidates for proofs without content. The enumeration proves no absence of an',
+           '   acceptance in the models of the provers. With the public function, every model with a verifier has an',
+           '   acceptance without a step event. This property does not mention the reveal event, so it shows no',
+           '   acceptance without a reveal.']
     text = '\n'.join(out) + '\n'
     sys.stdout.write(text)
     if write:

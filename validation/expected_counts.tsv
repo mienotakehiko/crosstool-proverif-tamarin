@@ -477,6 +477,9 @@ V4.property.mutants	4
 V4.property.detected	0
 V4.property.no_verdict_changed	4
 V4.control_pairs	0
+V4.encoding.operators	7
+V4.encoding.candidates	28
+V4.encoding.not_applicable	2
 V4.operator.check_shorten	detected 4, silent 0
 V4.operator.domain_drop	detected 0, silent 4
 V4.operator.output_shift	detected 4, silent 0

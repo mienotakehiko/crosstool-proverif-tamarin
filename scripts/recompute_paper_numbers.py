@@ -1,13 +1,16 @@
 #!/usr/bin/env python3
 """Recompute the counts of the series G to K, M and L from the archived records.
 
-    python3 -B scripts/recompute_paper_numbers.py
+    python3 -B scripts/recompute_paper_numbers.py [--facts]
 
 Each output line states one count of the paper, the value that the records
-yield and the value that the paper reports. The script reads local files only
-and starts no prover. It ends with status 1 if a value differs.
+yield and the value that the paper reports. With the option --facts, each
+line holds a name of the form RUNS.count_name, a tab and the value that the
+records yield. The script reads local files only and starts no prover. It
+ends with status 1 if a value differs.
 """
 from collections import Counter, defaultdict
+import csv
 import re
 from statistics import median
 import sys
@@ -84,6 +87,7 @@ def memory_ladder(compare):
             sum(r["verdict"] == "HEAP" and r["rc"] == 251 for r in ladder), 9)
     compare("L 96 GiB HEAP", sum(r["verdict"] == "HEAP" for r in json_lines("runs/L/heap96/records.jsonl")), 7)
     reference = {r["job"]: r for r in json_lines("runs/P2/records.jsonl")}
+    recorded = {}
     curves = (
         ("std", "LMOTS_E1u", "exec_accept", (372.6, 788.3, 1621.2, 3315.4)),
         ("cyc", "LMOTS_E1u", "exec_accept", (174.3, 415.1, 892.3, 2434.2)),
@@ -96,6 +100,13 @@ def memory_ladder(compare):
         observed = tuple(points[cap]["seconds"] for cap in ("8g", "16g", "32g", "56g"))
         heap = all(points[cap]["verdict"] == "HEAP" for cap in points)
         compare(f"L seconds to heap exhaustion {tool} {model} {lemma}", observed if heap else None, expected)
+        for cap in points:
+            recorded[tool, model, lemma, cap] = (points[cap]["seconds"], "P2" if cap == "56g" else "L")
+    with (ROOT / "runs/L/figure/ladder_points.csv").open(encoding="utf-8", newline="") as stream:
+        drawn = {({"standard": "std", "cyclic": "cyc"}[r["build"]], r["theory"], r["lemma"], r["heap_limit_gib"] + "g"):
+                 (float(r["seconds"]), r["series"]) for r in csv.DictReader(stream)}
+    compare("L points of the figure equal to the records", sum(drawn.get(key) == value for key, value in recorded.items()),
+            len(drawn))
 
 
 def generated_and_handwritten(compare):
@@ -103,9 +114,26 @@ def generated_and_handwritten(compare):
     x0 = json_lines("runs/X0/original/triangulation.jsonl")
     compare("X0 pairs of model and lemma", len({(r["model"], r["lemma"]) for r in x0
                                                 if not r["model"].startswith(("A_", "C1_"))}), 40)
+    compare("X0 records of the first run", len(x0), 62)
+    pairs = {(r["model"], r["lemma"]) for r in x0 if not r["model"].startswith(("A_", "C1_"))}
+    first = Counter(r["verdict"] for r in x0 if (r["model"], r["lemma"]) in pairs)
+    for label, target in (("true", 2), ("false", 1), ("cannot be proved", 18), ("TIMEOUT", 4), ("PV_ERROR", 15)):
+        compare(f"X0 first run of the 40 pairs {label}", first[label], target)
     renamed = Counter(r["after"] for r in read_tsv("runs/X0/post-rename.tsv"))
     for label, target in (("true", 9), ("false", 1), ("cannot be proved", 26), ("TIMEOUT", 4)):
         compare(f"X0 after renaming {label}", renamed[label], target)
+    ledger = read_tsv("runs/X0/resource-limited/correspondence_24.tsv")
+    compare("X0 ledger of runs at a resource limit", len(ledger), 24)
+    compare("X0 ledger time limits among the 40 pairs",
+            sum(r["saved_translated_result"] == "TIMEOUT" and (r["model"], r["property"]) in pairs
+                for r in ledger), 4)
+    compare("X0 ledger killed runs outside the 40 pairs",
+            sum(r["saved_translated_result"] == "KILLED" and (r["model"], r["property"]) not in pairs
+                for r in ledger), 20)
+    compare("X0 ledger rows with a stored direct result",
+            sum(r["saved_direct_result"].startswith("RESULT") for r in ledger), 4)
+    compare("X0 ledger rows with a matched direct result",
+            sum(not r["eligibility_verdict"].startswith("WITHHELD") for r in ledger), 0)
     compare("X0 rerun inputs with the recorded hash",
             sum(file_digest(ROOT / "runs/X0/alpha-fix" / f"{r['model']}__{r['lemma']}.pv") == r["patched_sha256"]
                 for r in json_lines("runs/X0/alpha-fix/pvfix_results.jsonl")), 15)
@@ -213,17 +241,23 @@ def scheduler(compare):
 
 def main():
     checks = []
+    facts = "--facts" in sys.argv[1:]
 
     def compare(name, observed, expected):
         equal = observed == expected
         checks.append(equal)
-        print(f"{'ok' if equal else 'DIFFERS'}\t{name}\t{observed}\t{expected}")
+        if facts:
+            print("RUNS." + re.sub(r"[^A-Za-z0-9]+", "_", name).strip("_") + f"\t{observed}")
+        else:
+            print(f"{'ok' if equal else 'DIFFERS'}\t{name}\t{observed}\t{expected}")
 
-    print("status\tcount\trecomputed\tpaper")
+    if not facts:
+        print("status\tcount\trecomputed\tpaper")
     for series in (screening, repetition, memory_ladder, generated_and_handwritten, exporter,
                    kudos_and_corpus, mutation, scheduler):
         series(compare)
-    print(f"{len(checks)} counts recomputed, {checks.count(False)} differing.")
+    if not facts:
+        print(f"{len(checks)} counts recomputed, {checks.count(False)} differing.")
     return 0 if all(checks) else 1
 
 

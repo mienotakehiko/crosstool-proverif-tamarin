@@ -1,5 +1,5 @@
 set	authentication on T in V2	acceptance without a reveal on a model of V2	scheduler, private function	scheduler, public function	acceptance on all models of the follow-up	authentication on T in the follow-up	group
-r000	holds	no	none	after a reveal	yes	holds	holds without an acceptance in V2
+r000	holds	no	none	after a reveal	yes	holds	holds, no acceptance without a reveal in V2
 r001	trace	yes	without a reveal and after a reveal	without a reveal and after a reveal	yes	trace	has a trace in V2
 r002	trace	yes	without a reveal and after a reveal	without a reveal and after a reveal	yes	trace	has a trace in V2
 r003	trace	yes	without a reveal and after a reveal	without a reveal and after a reveal	yes	trace	has a trace in V2
@@ -12,151 +12,151 @@ r010	trace	yes	without a reveal and after a reveal	without a reveal and after a 
 r011	trace	yes	without a reveal and after a reveal	without a reveal and after a reveal	yes	trace	has a trace in V2
 r012	trace	yes	without a reveal and after a reveal	without a reveal and after a reveal	yes	trace	has a trace in V2
 r013	trace	yes	without a reveal and after a reveal	without a reveal and after a reveal	yes	trace	has a trace in V2
-r014	holds	no	none	after a reveal	yes	holds	holds without an acceptance in V2
+r014	holds	no	none	after a reveal	yes	holds	holds, no acceptance without a reveal in V2
 r015	trace	yes	without a reveal and after a reveal	without a reveal and after a reveal	yes	trace	has a trace in V2
-r016	holds	yes	without a reveal and after a reveal	without a reveal and after a reveal	yes	holds	holds with an acceptance in V2
+r016	holds	yes	without a reveal and after a reveal	without a reveal and after a reveal	yes	holds	holds, an acceptance without a reveal in V2
 r017	trace	yes	without a reveal and after a reveal	without a reveal and after a reveal	yes	trace	has a trace in V2
-r018	holds	no	none	after a reveal	yes	holds	holds without an acceptance in V2
-r019	holds	yes	without a reveal and after a reveal	without a reveal and after a reveal	yes	holds	holds with an acceptance in V2
+r018	holds	no	none	after a reveal	yes	holds	holds, no acceptance without a reveal in V2
+r019	holds	yes	without a reveal and after a reveal	without a reveal and after a reveal	yes	holds	holds, an acceptance without a reveal in V2
 r020	trace	yes	without a reveal and after a reveal	without a reveal and after a reveal	yes	trace	has a trace in V2
 r021	trace	yes	without a reveal and after a reveal	without a reveal and after a reveal	yes	trace	has a trace in V2
 r022	trace	yes	without a reveal and after a reveal	without a reveal and after a reveal	yes	trace	has a trace in V2
-r023	holds	no	none	after a reveal	yes	holds	holds without an acceptance in V2
+r023	holds	no	none	after a reveal	yes	holds	holds, no acceptance without a reveal in V2
 r024	trace	yes	without a reveal and after a reveal	without a reveal and after a reveal	yes	trace	has a trace in V2
-r026	holds	no	none	after a reveal	yes	holds	holds without an acceptance in V2
-r027	holds	no	none	after a reveal	yes	holds	holds without an acceptance in V2
+r026	holds	no	none	after a reveal	yes	holds	holds, no acceptance without a reveal in V2
+r027	holds	no	none	after a reveal	yes	holds	holds, no acceptance without a reveal in V2
 r028	trace	yes	without a reveal and after a reveal	without a reveal and after a reveal	yes	trace	has a trace in V2
 r029	trace	yes	without a reveal and after a reveal	without a reveal and after a reveal	yes	trace	has a trace in V2
-r030	holds	no	none	after a reveal	yes	holds	holds without an acceptance in V2
+r030	holds	no	none	after a reveal	yes	holds	holds, no acceptance without a reveal in V2
 r031	trace	yes	without a reveal and after a reveal	without a reveal and after a reveal	yes	trace	has a trace in V2
-r034	holds	no	none	after a reveal	yes	holds	holds without an acceptance in V2
-r035	holds	no	none	after a reveal	yes	holds	holds without an acceptance in V2
+r034	holds	no	none	after a reveal	yes	holds	holds, no acceptance without a reveal in V2
+r035	holds	no	none	after a reveal	yes	holds	holds, no acceptance without a reveal in V2
 r036	trace	yes	without a reveal and after a reveal	without a reveal and after a reveal	yes	trace	has a trace in V2
 r037	trace	yes	without a reveal and after a reveal	without a reveal and after a reveal	yes	trace	has a trace in V2
 r038	trace	yes	without a reveal and after a reveal	without a reveal and after a reveal	yes	trace	has a trace in V2
 r040	trace	yes	without a reveal and after a reveal	without a reveal and after a reveal	yes	trace	has a trace in V2
 r041	trace	yes	without a reveal and after a reveal	without a reveal and after a reveal	yes	trace	has a trace in V2
-r042	holds	no	none	after a reveal	yes	holds	holds without an acceptance in V2
+r042	holds	no	none	after a reveal	yes	holds	holds, no acceptance without a reveal in V2
 r043	trace	yes	without a reveal and after a reveal	without a reveal and after a reveal	yes	trace	has a trace in V2
-r044	holds	no	none	after a reveal	yes	holds	holds without an acceptance in V2
+r044	holds	no	none	after a reveal	yes	holds	holds, no acceptance without a reveal in V2
 r045	trace	yes	without a reveal and after a reveal	without a reveal and after a reveal	yes	trace	has a trace in V2
-r047	holds	yes	without a reveal and after a reveal	without a reveal and after a reveal	yes	holds	holds with an acceptance in V2
-r048	holds	no	none	after a reveal	yes	holds	holds without an acceptance in V2
+r047	holds	yes	without a reveal and after a reveal	without a reveal and after a reveal	yes	holds	holds, an acceptance without a reveal in V2
+r048	holds	no	none	after a reveal	yes	holds	holds, no acceptance without a reveal in V2
 r049	trace	yes	without a reveal and after a reveal	without a reveal and after a reveal	yes	trace	has a trace in V2
-r050	holds	yes	without a reveal and after a reveal	without a reveal and after a reveal	yes	holds	holds with an acceptance in V2
+r050	holds	yes	without a reveal and after a reveal	without a reveal and after a reveal	yes	holds	holds, an acceptance without a reveal in V2
 r051	trace	yes	without a reveal and after a reveal	without a reveal and after a reveal	yes	trace	has a trace in V2
 r052	trace	yes	without a reveal and after a reveal	without a reveal and after a reveal	yes	trace	has a trace in V2
-r053	holds	no	none	after a reveal	yes	holds	holds without an acceptance in V2
-r054	holds	no	none	after a reveal	yes	holds	holds without an acceptance in V2
+r053	holds	no	none	after a reveal	yes	holds	holds, no acceptance without a reveal in V2
+r054	holds	no	none	after a reveal	yes	holds	holds, no acceptance without a reveal in V2
 r055	trace	yes	without a reveal and after a reveal	without a reveal and after a reveal	yes	trace	has a trace in V2
 r056	trace	yes	without a reveal and after a reveal	without a reveal and after a reveal	yes	trace	has a trace in V2
 r057	trace	yes	without a reveal and after a reveal	without a reveal and after a reveal	yes	trace	has a trace in V2
 r059	trace	yes	without a reveal	without a reveal and after a reveal	yes	trace	has a trace in V2
 r060	trace	yes	without a reveal and after a reveal	without a reveal and after a reveal	yes	trace	has a trace in V2
 r061	trace	yes	without a reveal and after a reveal	without a reveal and after a reveal	yes	trace	has a trace in V2
-r062	holds	no	none	after a reveal	yes	holds	holds without an acceptance in V2
-r063	holds	no	none	after a reveal	yes	holds	holds without an acceptance in V2
+r062	holds	no	none	after a reveal	yes	holds	holds, no acceptance without a reveal in V2
+r063	holds	no	none	after a reveal	yes	holds	holds, no acceptance without a reveal in V2
 r064	trace	yes	without a reveal and after a reveal	without a reveal and after a reveal	yes	trace	has a trace in V2
 r066	trace	yes	without a reveal and after a reveal	without a reveal and after a reveal	yes	trace	has a trace in V2
 r068	trace	yes	without a reveal and after a reveal	without a reveal and after a reveal	yes	trace	has a trace in V2
-r070	holds	no	none	after a reveal	yes	holds	holds without an acceptance in V2
-r071	holds	no	none	after a reveal	yes	holds	holds without an acceptance in V2
-r072	holds	yes	without a reveal and after a reveal	without a reveal and after a reveal	yes	holds	holds with an acceptance in V2
-r074	holds	no	none	after a reveal	yes	holds	holds without an acceptance in V2
-r075	holds	no	none	after a reveal	yes	holds	holds without an acceptance in V2
-r077	holds	no	none	after a reveal	yes	holds	holds without an acceptance in V2
+r070	holds	no	none	after a reveal	yes	holds	holds, no acceptance without a reveal in V2
+r071	holds	no	none	after a reveal	yes	holds	holds, no acceptance without a reveal in V2
+r072	holds	yes	without a reveal and after a reveal	without a reveal and after a reveal	yes	holds	holds, an acceptance without a reveal in V2
+r074	holds	no	none	after a reveal	yes	holds	holds, no acceptance without a reveal in V2
+r075	holds	no	none	after a reveal	yes	holds	holds, no acceptance without a reveal in V2
+r077	holds	no	none	after a reveal	yes	holds	holds, no acceptance without a reveal in V2
 r078	trace	yes	without a reveal and after a reveal	without a reveal and after a reveal	yes	trace	has a trace in V2
 r079	trace	yes	without a reveal and after a reveal	without a reveal and after a reveal	yes	trace	has a trace in V2
 r080	trace	yes	without a reveal and after a reveal	without a reveal and after a reveal	yes	trace	has a trace in V2
-r082	holds	no	none	after a reveal	yes	holds	holds without an acceptance in V2
+r082	holds	no	none	after a reveal	yes	holds	holds, no acceptance without a reveal in V2
 r083	trace	yes	without a reveal and after a reveal	without a reveal and after a reveal	yes	trace	has a trace in V2
 r084	trace	yes	without a reveal and after a reveal	without a reveal and after a reveal	yes	trace	has a trace in V2
-r085	holds	no	none	after a reveal	yes	holds	holds without an acceptance in V2
+r085	holds	no	none	after a reveal	yes	holds	holds, no acceptance without a reveal in V2
 r086	trace	yes	without a reveal and after a reveal	without a reveal and after a reveal	yes	trace	has a trace in V2
-r087	holds	yes	without a reveal and after a reveal	without a reveal and after a reveal	yes	holds	holds with an acceptance in V2
+r087	holds	yes	without a reveal and after a reveal	without a reveal and after a reveal	yes	holds	holds, an acceptance without a reveal in V2
 r088	trace	yes	without a reveal and after a reveal	without a reveal and after a reveal	yes	trace	has a trace in V2
 r089	trace	yes	without a reveal and after a reveal	without a reveal and after a reveal	yes	trace	has a trace in V2
 r090	trace	yes	without a reveal and after a reveal	without a reveal and after a reveal	yes	trace	has a trace in V2
-r091	holds	no	none	after a reveal	yes	holds	holds without an acceptance in V2
+r091	holds	no	none	after a reveal	yes	holds	holds, no acceptance without a reveal in V2
 r092	trace	yes	without a reveal and after a reveal	without a reveal and after a reveal	yes	trace	has a trace in V2
 r093	trace	yes	without a reveal and after a reveal	without a reveal and after a reveal	yes	trace	has a trace in V2
 r094	trace	yes	without a reveal and after a reveal	without a reveal and after a reveal	yes	trace	has a trace in V2
 r095	trace	yes	without a reveal and after a reveal	without a reveal and after a reveal	yes	trace	has a trace in V2
-r097	holds	yes	without a reveal and after a reveal	without a reveal and after a reveal	yes	holds	holds with an acceptance in V2
+r097	holds	yes	without a reveal and after a reveal	without a reveal and after a reveal	yes	holds	holds, an acceptance without a reveal in V2
 r098	trace	yes	without a reveal and after a reveal	without a reveal and after a reveal	yes	trace	has a trace in V2
-r099	holds	no	none	after a reveal	yes	holds	holds without an acceptance in V2
-r100	holds	no	none	after a reveal	yes	holds	holds without an acceptance in V2
-r101	holds	yes	without a reveal and after a reveal	without a reveal and after a reveal	yes	holds	holds with an acceptance in V2
+r099	holds	no	none	after a reveal	yes	holds	holds, no acceptance without a reveal in V2
+r100	holds	no	none	after a reveal	yes	holds	holds, no acceptance without a reveal in V2
+r101	holds	yes	without a reveal and after a reveal	without a reveal and after a reveal	yes	holds	holds, an acceptance without a reveal in V2
 r103	trace	yes	without a reveal and after a reveal	without a reveal and after a reveal	yes	trace	has a trace in V2
-r105	holds	yes	without a reveal and after a reveal	without a reveal and after a reveal	yes	holds	holds with an acceptance in V2
+r105	holds	yes	without a reveal and after a reveal	without a reveal and after a reveal	yes	holds	holds, an acceptance without a reveal in V2
 r106	trace	yes	without a reveal and after a reveal	without a reveal and after a reveal	yes	trace	has a trace in V2
-r108	holds	no	none	after a reveal	yes	holds	holds without an acceptance in V2
-r109	holds	no	none	after a reveal	yes	holds	holds without an acceptance in V2
+r108	holds	no	none	after a reveal	yes	holds	holds, no acceptance without a reveal in V2
+r109	holds	no	none	after a reveal	yes	holds	holds, no acceptance without a reveal in V2
 r111	trace	yes	without a reveal and after a reveal	without a reveal and after a reveal	yes	trace	has a trace in V2
-r112	holds	no	none	after a reveal	yes	holds	holds without an acceptance in V2
-r116	holds	no	none	after a reveal	yes	holds	holds without an acceptance in V2
+r112	holds	no	none	after a reveal	yes	holds	holds, no acceptance without a reveal in V2
+r116	holds	no	none	after a reveal	yes	holds	holds, no acceptance without a reveal in V2
 r118	trace	yes	without a reveal and after a reveal	without a reveal and after a reveal	yes	trace	has a trace in V2
-r119	holds	yes	without a reveal and after a reveal	without a reveal and after a reveal	yes	holds	holds with an acceptance in V2
+r119	holds	yes	without a reveal and after a reveal	without a reveal and after a reveal	yes	holds	holds, an acceptance without a reveal in V2
 r120	trace	yes	without a reveal and after a reveal	without a reveal and after a reveal	yes	trace	has a trace in V2
 r121	trace	yes	without a reveal and after a reveal	without a reveal and after a reveal	yes	trace	has a trace in V2
 r122	trace	yes	without a reveal and after a reveal	without a reveal and after a reveal	yes	trace	has a trace in V2
 r123	trace	yes	without a reveal and after a reveal	without a reveal and after a reveal	yes	trace	has a trace in V2
 r124	trace	yes	without a reveal and after a reveal	without a reveal and after a reveal	yes	trace	has a trace in V2
-r126	holds	no	none	after a reveal	yes	holds	holds without an acceptance in V2
+r126	holds	no	none	after a reveal	yes	holds	holds, no acceptance without a reveal in V2
 r128	trace	yes	without a reveal and after a reveal	without a reveal and after a reveal	yes	trace	has a trace in V2
 r129	trace	yes	without a reveal and after a reveal	without a reveal and after a reveal	yes	trace	has a trace in V2
 r130	trace	yes	without a reveal and after a reveal	without a reveal and after a reveal	yes	trace	has a trace in V2
 r131	trace	yes	without a reveal and after a reveal	without a reveal and after a reveal	yes	trace	has a trace in V2
 r132	trace	yes	without a reveal and after a reveal	without a reveal and after a reveal	yes	trace	has a trace in V2
 r133	trace	yes	without a reveal and after a reveal	without a reveal and after a reveal	yes	trace	has a trace in V2
-r134	holds	yes	without a reveal	without a reveal and after a reveal	yes	holds	holds with an acceptance in V2
-r135	holds	yes	without a reveal and after a reveal	without a reveal and after a reveal	yes	holds	holds with an acceptance in V2
-r136	holds	yes	without a reveal and after a reveal	without a reveal and after a reveal	yes	holds	holds with an acceptance in V2
-r137	holds	no	none	after a reveal	yes	holds	holds without an acceptance in V2
+r134	holds	yes	without a reveal	without a reveal and after a reveal	yes	holds	holds, an acceptance without a reveal in V2
+r135	holds	yes	without a reveal and after a reveal	without a reveal and after a reveal	yes	holds	holds, an acceptance without a reveal in V2
+r136	holds	yes	without a reveal and after a reveal	without a reveal and after a reveal	yes	holds	holds, an acceptance without a reveal in V2
+r137	holds	no	none	after a reveal	yes	holds	holds, no acceptance without a reveal in V2
 r139	trace	yes	without a reveal and after a reveal	without a reveal and after a reveal	yes	trace	has a trace in V2
-r140	holds	no	none	after a reveal	yes	holds	holds without an acceptance in V2
-r141	holds	no	none	after a reveal	yes	holds	holds without an acceptance in V2
-r142	holds	no	none	after a reveal	yes	holds	holds without an acceptance in V2
+r140	holds	no	none	after a reveal	yes	holds	holds, no acceptance without a reveal in V2
+r141	holds	no	none	after a reveal	yes	holds	holds, no acceptance without a reveal in V2
+r142	holds	no	none	after a reveal	yes	holds	holds, no acceptance without a reveal in V2
 r143	trace	yes	without a reveal and after a reveal	without a reveal and after a reveal	yes	trace	has a trace in V2
 r144	trace	yes	without a reveal and after a reveal	without a reveal and after a reveal	yes	trace	has a trace in V2
 r145	trace	yes	without a reveal and after a reveal	without a reveal and after a reveal	yes	trace	has a trace in V2
-r147	holds	yes	without a reveal and after a reveal	without a reveal and after a reveal	yes	holds	holds with an acceptance in V2
-r150	holds	yes	without a reveal and after a reveal	without a reveal and after a reveal	yes	holds	holds with an acceptance in V2
-r151	holds	yes	without a reveal and after a reveal	without a reveal and after a reveal	yes	holds	holds with an acceptance in V2
+r147	holds	yes	without a reveal and after a reveal	without a reveal and after a reveal	yes	holds	holds, an acceptance without a reveal in V2
+r150	holds	yes	without a reveal and after a reveal	without a reveal and after a reveal	yes	holds	holds, an acceptance without a reveal in V2
+r151	holds	yes	without a reveal and after a reveal	without a reveal and after a reveal	yes	holds	holds, an acceptance without a reveal in V2
 r152	trace	yes	without a reveal and after a reveal	without a reveal and after a reveal	yes	trace	has a trace in V2
-r153	holds	yes	without a reveal	without a reveal and after a reveal	yes	holds	holds with an acceptance in V2
-r155	holds	no	none	after a reveal	yes	holds	holds without an acceptance in V2
-r156	holds	no	none	after a reveal	yes	holds	holds without an acceptance in V2
+r153	holds	yes	without a reveal	without a reveal and after a reveal	yes	holds	holds, an acceptance without a reveal in V2
+r155	holds	no	none	after a reveal	yes	holds	holds, no acceptance without a reveal in V2
+r156	holds	no	none	after a reveal	yes	holds	holds, no acceptance without a reveal in V2
 r157	trace	yes	without a reveal and after a reveal	without a reveal and after a reveal	yes	trace	has a trace in V2
-r158	holds	no	none	after a reveal	yes	holds	holds without an acceptance in V2
+r158	holds	no	none	after a reveal	yes	holds	holds, no acceptance without a reveal in V2
 r159	trace	yes	without a reveal and after a reveal	without a reveal and after a reveal	yes	trace	has a trace in V2
 r160	trace	yes	without a reveal and after a reveal	without a reveal and after a reveal	yes	trace	has a trace in V2
 r161	trace	yes	without a reveal and after a reveal	without a reveal and after a reveal	yes	trace	has a trace in V2
 r162	trace	yes	without a reveal and after a reveal	without a reveal and after a reveal	yes	trace	has a trace in V2
-r163	holds	yes	without a reveal and after a reveal	without a reveal and after a reveal	yes	holds	holds with an acceptance in V2
+r163	holds	yes	without a reveal and after a reveal	without a reveal and after a reveal	yes	holds	holds, an acceptance without a reveal in V2
 r166	trace	yes	without a reveal and after a reveal	without a reveal and after a reveal	yes	trace	has a trace in V2
-r167	holds	yes	without a reveal and after a reveal	without a reveal and after a reveal	yes	holds	holds with an acceptance in V2
-r169	holds	no	none	after a reveal	yes	holds	holds without an acceptance in V2
+r167	holds	yes	without a reveal and after a reveal	without a reveal and after a reveal	yes	holds	holds, an acceptance without a reveal in V2
+r169	holds	no	none	after a reveal	yes	holds	holds, no acceptance without a reveal in V2
 r171	trace	yes	without a reveal and after a reveal	without a reveal and after a reveal	yes	trace	has a trace in V2
-r174	holds	no	none	after a reveal	yes	holds	holds without an acceptance in V2
+r174	holds	no	none	after a reveal	yes	holds	holds, no acceptance without a reveal in V2
 r175	trace	yes	without a reveal and after a reveal	without a reveal and after a reveal	yes	trace	has a trace in V2
 r176	trace	yes	without a reveal and after a reveal	without a reveal and after a reveal	yes	trace	has a trace in V2
-r177	holds	no	none	after a reveal	yes	holds	holds without an acceptance in V2
-r178	holds	no	none	after a reveal	yes	holds	holds without an acceptance in V2
+r177	holds	no	none	after a reveal	yes	holds	holds, no acceptance without a reveal in V2
+r178	holds	no	none	after a reveal	yes	holds	holds, no acceptance without a reveal in V2
 r179	trace	yes	without a reveal and after a reveal	without a reveal and after a reveal	yes	trace	has a trace in V2
-r180	holds	no	none	after a reveal	yes	holds	holds without an acceptance in V2
+r180	holds	no	none	after a reveal	yes	holds	holds, no acceptance without a reveal in V2
 r181	trace	yes	without a reveal and after a reveal	without a reveal and after a reveal	yes	trace	has a trace in V2
 r182	trace	yes	without a reveal and after a reveal	without a reveal and after a reveal	yes	trace	has a trace in V2
-r183	holds	no	none	after a reveal	yes	holds	holds without an acceptance in V2
-r184	holds	no	none	after a reveal	yes	holds	holds without an acceptance in V2
+r183	holds	no	none	after a reveal	yes	holds	holds, no acceptance without a reveal in V2
+r184	holds	no	none	after a reveal	yes	holds	holds, no acceptance without a reveal in V2
 r185	trace	yes	without a reveal and after a reveal	without a reveal and after a reveal	yes	trace	has a trace in V2
 r187	trace	yes	without a reveal and after a reveal	without a reveal and after a reveal	yes	trace	has a trace in V2
-r188	holds	no	none	after a reveal	yes	holds	holds without an acceptance in V2
+r188	holds	no	none	after a reveal	yes	holds	holds, no acceptance without a reveal in V2
 r190	trace	yes	without a reveal and after a reveal	without a reveal and after a reveal	yes	trace	has a trace in V2
-r191	holds	no	none	after a reveal	yes	holds	holds without an acceptance in V2
+r191	holds	no	none	after a reveal	yes	holds	holds, no acceptance without a reveal in V2
 r193	trace	yes	without a reveal and after a reveal	without a reveal and after a reveal	yes	trace	has a trace in V2
-r194	holds	no	none	after a reveal	yes	holds	holds without an acceptance in V2
-r195	holds	no	none	after a reveal	yes	holds	holds without an acceptance in V2
-r196	holds	no	none	after a reveal	yes	holds	holds without an acceptance in V2
-r197	holds	no	none	after a reveal	yes	holds	holds without an acceptance in V2
+r194	holds	no	none	after a reveal	yes	holds	holds, no acceptance without a reveal in V2
+r195	holds	no	none	after a reveal	yes	holds	holds, no acceptance without a reveal in V2
+r196	holds	no	none	after a reveal	yes	holds	holds, no acceptance without a reveal in V2
+r197	holds	no	none	after a reveal	yes	holds	holds, no acceptance without a reveal in V2
 r199	trace	yes	without a reveal and after a reveal	without a reveal and after a reveal	yes	trace	has a trace in V2

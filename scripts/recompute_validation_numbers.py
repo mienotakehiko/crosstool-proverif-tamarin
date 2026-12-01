@@ -382,6 +382,14 @@ def series_v4(validation):
                 "encoding.no_verdict_changed", "property.mutants", "property.detected",
                 "property.no_verdict_changed", "control_pairs"):
         fact(f"V4.{key}", result[key])
+    # Candidate combinations of the encoding operators, the signers and the back ends. A combination without a
+    # set is an operator that does not apply to the signer.
+    parts = [os.path.basename(path).split("__") for path in dirs if not path.endswith("__control")]
+    operators = {part[1] for part in parts if not part[1].startswith("spec_")}
+    candidates = len(operators) * len({part[0] for part in parts}) * len({part[2] for part in parts})
+    fact("V4.encoding.operators", len(operators))
+    fact("V4.encoding.candidates", candidates)
+    fact("V4.encoding.not_applicable", candidates - result["encoding.mutants"])
     for operator in sorted(per_operator):
         fact(f"V4.operator.{operator}", "detected %d, silent %d" % (per_operator[operator]["detected"],
                                                                      per_operator[operator]["silent"]))

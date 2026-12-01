@@ -1,0 +1,13 @@
+build,theory,lemma,heap_limit_gib,seconds,series
+standard,LMOTS_E1u,exec_accept,8,372.6,L
+standard,LMOTS_E1u,exec_accept,16,788.3,L
+standard,LMOTS_E1u,exec_accept,32,1621.2,L
+standard,LMOTS_E1u,exec_accept,56,3315.4,P2
+cyclic,LMOTS_E1u,exec_accept,8,174.3,L
+cyclic,LMOTS_E1u,exec_accept,16,415.1,L
+cyclic,LMOTS_E1u,exec_accept,32,892.3,L
+cyclic,LMOTS_E1u,exec_accept,56,2434.2,P2
+cyclic,C1_E1g,Auto_AcceptPk,8,275.3,L
+cyclic,C1_E1g,Auto_AcceptPk,16,622.7,L
+cyclic,C1_E1g,Auto_AcceptPk,32,1227.1,L
+cyclic,C1_E1g,Auto_AcceptPk,56,3400.8,P2

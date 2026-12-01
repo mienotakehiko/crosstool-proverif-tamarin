@@ -1,6 +1,6 @@
 # Executable checks of the scheduler lemmas
 
-The paper states two lemmas about the scheduler that links the atomic steps of a Common Iterative Model to the steps of the printed ProVerif process, and Text S2 of its Supplementary Materials proves them. This directory holds one executable check for each lemma and a check of two premises of the second lemma. Both checks enumerate finite systems within stated bounds. They support the lemmas and replace no proof.
+The paper states two lemmas about the scheduler that links the atomic steps of a Common Iterative Model to the steps of the printed ProVerif process, and Text S2 of its Supplementary Materials proves them. This directory holds one executable check for each lemma and a check of five premises of the second lemma. Both checks enumerate finite systems within stated bounds. They support the lemmas and replace no proof.
 
 ## Lemma 1, restricted scheduler
 
@@ -35,13 +35,23 @@ Suite D shows that the conditions of the lemma matter. If two cases of one state
 
 ## Premises of Lemma 2 on responders and leak points
 
-Lemma 2 states two premises that the side-condition report of the generator does not list. Every responder with a table check binds the identity of the checked thread at a pair position of its input, and the leak points of one thread carry pairwise different reveal events. The script [`lemma2/check_premises.py`](lemma2/check_premises.py) checks both premises on the 426 inputs of the model sets of the paper and of its follow-ups on the leak.
+Lemma 2 states five premises that the side-condition report of the generator does not list.
+
+| Premise | Statement |
+| --- | --- |
+| R | Every responder with a table check binds the identity of the checked thread at a pair position of its input |
+| L | The leak points of one thread carry pairwise different reveal events |
+| A | A leak point has no condition, and its output is a fresh name of the thread |
+| I | The reveal event of a leak point carries the identity of the thread |
+| X | No step and no responder emits an event with the symbol of a reveal event |
+
+The script [`lemma2/check_premises.py`](lemma2/check_premises.py) checks the five premises on the 426 inputs of the model sets of the paper and of its follow-ups on the leak.
 
 ```bash
 python3 -B scheduler/lemma2/check_premises.py
 ```
 
-Each input has at most one leak point, and each of the 342 responders checks a table under the identity that its input binds. The script ends with status 1 if an input violates a premise.
+The inputs hold 424 leak points, at most one per input, and 342 responders, and every premise holds on every input. The two control probes of series V2 have no leak point. The check is syntactic. It reads the inputs of the generator and neither an emitted model file nor a prover output, so it supports the application of the lemma to these inputs and proves nothing about the semantics of the provers. The script ends with status 1 if an input violates a premise, and the option `--facts` prints the counts as lines of a name, a tab and a value.
 
 ## Reveal alternative
 
