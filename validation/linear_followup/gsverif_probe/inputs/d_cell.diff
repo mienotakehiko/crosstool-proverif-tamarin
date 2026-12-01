@@ -1,0 +1,11 @@
+--- c_notime
++++ d_cell
+@@ -34,7 +34,7 @@
+   | (let (v_I: bitstring, (=n1, (=n1, (v_sm: bitstring, (v_sk: bitstring, v_sibling0: bitstring))))) = y in (get Root(=v_I, =hl(v_I, v_sibling0, (v_sm, ch(v_I, c_k, v_sk)))) in (event Accept(v_I, n1, n1)))) ).
+ 
+ let Thread() =
+-  new I: bitstring; new sd: bitstring; new st: channel; insert Root(I, hl(I, (ch(I, c_m, prf(sd, n0, c_m)), ch(I, c_k, prf(sd, n0, c_k))), (ch(I, c_m, prf(sd, n1, c_m)), ch(I, c_k, prf(sd, n1, c_k))))); out(c, (I, hl(I, (ch(I, c_m, prf(sd, n0, c_m)), ch(I, c_k, prf(sd, n0, c_k))), (ch(I, c_m, prf(sd, n1, c_m)), ch(I, c_k, prf(sd, n1, c_k))))));
++  new I: bitstring; new sd: bitstring; new st: channel [cell]; insert Root(I, hl(I, (ch(I, c_m, prf(sd, n0, c_m)), ch(I, c_k, prf(sd, n0, c_k))), (ch(I, c_m, prf(sd, n1, c_m)), ch(I, c_k, prf(sd, n1, c_k))))); out(c, (I, hl(I, (ch(I, c_m, prf(sd, n0, c_m)), ch(I, c_k, prf(sd, n0, c_k))), (ch(I, c_m, prf(sd, n1, c_m)), ch(I, c_k, prf(sd, n1, c_k))))));
+   ( out(st, n0)
+   | !(in(st, x: bitstring); in(c, y: bitstring);
+        ( (let (=c_sign, =n0) = y in (if x = n0 then ((event Sign(I, n0, n0); out(c, (I, (n0, (n0, (prf(sd, n0, c_m), (ch(I, c_k, prf(sd, n0, c_k)), (ch(I, c_m, prf(sd, n1, c_m)), ch(I, c_k, prf(sd, n1, c_k))))))))); out(st, n1)))))

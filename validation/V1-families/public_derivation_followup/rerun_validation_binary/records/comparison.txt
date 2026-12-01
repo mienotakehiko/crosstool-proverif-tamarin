@@ -1,0 +1,28 @@
+Two runs of the follow-up validation/V1-families/public_derivation_followup
+first run: sets, second run: rerun_validation_binary/sets
+
+1. Model sets and generated files
+   sets in both runs: 2
+   generated files: 22, byte-identical in both runs: 22, listed in models.sha256 with this hash: 22 of 22 entries
+
+2. Records
+   record lines: 95 and 94, jobs with a later record that replaces an earlier one: 3 and 2
+   ProVerif jobs: 44, same answer: 44
+   Tamarin jobs: 48, same result: 48, same quantifier: 48, same number of steps: 48, same result line: 48
+   same model hash: 92, same time limit: 91, same exit code: 92, same heap limit of Tamarin: 48
+   answers of the second run: cannot 5, false 32, falsified 20, true 7, verified 28
+
+3. Environment
+   Tamarin of the members of series V1: Git revision: UNKNOWN, branch: UNKNOWN, Compiled at: 2026-03-08 10:05:47.616272992 UTC (2 sets)
+   Tamarin of the first run: Git revision: 82780bbaf3328a45f624ddb41e51bf75425f851c (with uncommited changes), branch: master, Compiled at: 2026-03-07 14:22:39.174278293 UTC (2 sets)
+   Tamarin of the second run: Git revision: UNKNOWN, branch: UNKNOWN, Compiled at: 2026-03-08 10:05:47.616272992 UTC (2 sets)
+   version record of Tamarin equal to series V1: first run 0 of 2, second run 2 of 2
+   version record of ProVerif equal to series V1: first run 2 of 2, second run 2 of 2
+   runner validation/common/run_set_monotonic.py with the recorded hash: first run 2 of 2, second run 2 of 2
+   same limits as the first run: 2 of 2, host placeholder in both runs: 2 of 2
+
+4. Time
+   sum of the ProVerif file seconds: 1.9 in the first run and 1.2 in the second
+   sum of the Tamarin lemma seconds: 3182.4 in the first run and 2364.5 in the second
+
+AGREEMENT: the two runs return the same answer in all 92 records, the same number of steps in all 48 Tamarin results and the same hash for every model file.

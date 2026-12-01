@@ -1,0 +1,11 @@
+case	stage	file	exit	RESULT_lines_or_GS_files
+control	PV-direct	input.pv	0	1
+control	GS	out.pv	0	1
+control	PV-after-GS	out.pv	0	1
+a_asis	PV-direct	input.pv	0	4
+a_asis	GS		2	0
+b_noprecise	PV-direct	input.pv	0	4
+b_noprecise	GS		2	0
+c_notime	PV-direct	input.pv	0	4
+c_notime	GS		2	0
+d_cell	GS		2	0

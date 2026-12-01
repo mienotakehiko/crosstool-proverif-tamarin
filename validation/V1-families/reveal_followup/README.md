@@ -74,7 +74,7 @@ All 64 outcomes equal the predictions, the cross-check finds no excluded pair, a
 
 In ProVerif, `Auth` and `Forge` translate to one query text, and so do the two properties without the reveal. The 64 records therefore count verdicts per model and property name.
 
-The two properties of V1 reproduce the outcomes of V1 in all 32 cells. The Tamarin binary of this run is another build of release 1.12.0 than the binary of the validation series. Its version record names the commit of the release tag and a build tree with uncommitted changes, whereas the records of the validation series name no revision. This follow-up has no second run with the binary of the validation series. The [follow-up of series V2](../../V2-random/public_derivation_followup/rerun_validation_binary/README.md) has one, and its two runs agree in every answer. The 16 Tamarin proofs of the two unchanged properties have the same numbers of steps as in V1.
+The two properties of V1 reproduce the outcomes of V1 in all 32 cells. The Tamarin binary of this run is another build of release 1.12.0 than the binary of the validation series. Its version record names the commit of the release tag and a build tree with uncommitted changes, whereas the records of the validation series name no revision. A [second run](rerun_validation_binary/README.md) with the binary of the validation series returns the same answer in all 64 records and the same number of steps in all 32 Tamarin results. The 16 Tamarin proofs of the two unchanged properties have the same numbers of steps as in V1.
 
 The result concerns two finite members of the family. It makes no statement about the LM-OTS and LMS families, in which a revealed seed gives the attacker no key material.
 

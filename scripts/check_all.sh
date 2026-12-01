@@ -16,4 +16,8 @@ python3 -B corpus/recompute_morio.py
 python3 -B exporter/index_regression.py
 python3 -B validation/linear_followup/check_instrumentation.py | tail -1
 python3 -B validation/V2-random/public_derivation_followup/rerun_validation_binary/compare_runs.py --no-write | tail -1
+python3 -B validation/common/compare_runs.py validation/V1-families/reveal_followup --no-write | tail -1
+python3 -B validation/common/compare_runs.py validation/V1-families/public_derivation_followup --no-write | tail -1
+python3 -B validation/monotonic_rerun/compare_rerun.py --no-write | tail -1
+python3 -B validation/linear_followup/gsverif_probe/check_probe.py | tail -1
 echo "All checks of scripts/check_all.sh passed."

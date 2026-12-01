@@ -1,0 +1,15 @@
+case	stage	result
+control	PV-direct	RESULT not attacker(hidden[]) is true.
+control	PV-after-GS/out.pv	RESULT not attacker(hidden[]) is true.
+a_asis	PV-direct	RESULT event(Sign(I_1,q,a)) && event(Accept(I_1,q,a)) ==> event(RevealSeed(I_1)) is false.
+a_asis	PV-direct	RESULT event(Sign(I_1,q,a1))@i && event(Sign(I_1,q,a2))@j ==> i = j cannot be proved.
+a_asis	PV-direct	RESULT event(Accept(I_1,q,a)) ==> event(Sign(I_1,q,a)) || event(RevealSeed(I_1)) is true.
+a_asis	PV-direct	RESULT event(Accept(I_1,q,a)) ==> event(Sign(I_1,q,a)) || event(RevealSeed(I_1)) is true.
+b_noprecise	PV-direct	RESULT event(Sign(I_1,q,a)) && event(Accept(I_1,q,a)) ==> event(RevealSeed(I_1)) is false.
+b_noprecise	PV-direct	RESULT event(Sign(I_1,q,a1))@i && event(Sign(I_1,q,a2))@j ==> i = j cannot be proved.
+b_noprecise	PV-direct	RESULT event(Accept(I_1,q,a)) ==> event(Sign(I_1,q,a)) || event(RevealSeed(I_1)) is true.
+b_noprecise	PV-direct	RESULT event(Accept(I_1,q,a)) ==> event(Sign(I_1,q,a)) || event(RevealSeed(I_1)) is true.
+c_notime	PV-direct	RESULT event(Sign(I_1,q,a)) && event(Accept(I_1,q,a)) ==> event(RevealSeed(I_1)) is false.
+c_notime	PV-direct	RESULT event(Sign(I_1,q,a1)) && event(Sign(I_1,q,a2)) ==> a1 = a2 cannot be proved.
+c_notime	PV-direct	RESULT event(Accept(I_1,q,a)) ==> event(Sign(I_1,q,a)) || event(RevealSeed(I_1)) is true.
+c_notime	PV-direct	RESULT event(Accept(I_1,q,a)) ==> event(Sign(I_1,q,a)) || event(RevealSeed(I_1)) is true.

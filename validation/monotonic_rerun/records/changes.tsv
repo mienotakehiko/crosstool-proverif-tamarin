@@ -1,0 +1,8 @@
+series	set	model	property	quantifier	first_status	rerun_status	rerun_steps	timeout_s	heap	first_seconds	rerun_seconds	first_rss_max_mb	rerun_rss_max_mb	unit
+V2-random	r045	R045_T_cl1	uniqA	all-traces	TIMEOUT	falsified	10	60	8g	57.69	39.61	1328	1868	TM-60-8g
+V2-random	r079	R079_T_cl1	uniqA	all-traces	TIMEOUT	falsified	10	60	8g	55.22	41.27	1320	1812	TM-60-8g
+V2-random	r099	R099_T_cl1	uniqA	all-traces	TIMEOUT	falsified	10	60	8g	55.18	41.37	1403	1749	TM-60-8g
+V2-random	r106	R106_T_cl1	uniqA	all-traces	TIMEOUT	falsified	10	60	8g	55.17	39.87	1399	1973	TM-60-8g
+V2-random	r165	R165_T_cl1	uniqA	all-traces	TIMEOUT	falsified	10	60	8g	57.67	38.82	1684	1757	TM-60-8g
+V2-random	r186	R186_T_cl1	uniqA	all-traces	TIMEOUT	falsified	10	60	8g	55.18	39.47	1793	1945	TM-60-8g
+V4-mutation	LMS_S2__check_shorten__tam	LMS_S2_T_omega	LS3_forge	exists-trace	TIMEOUT	verified	9	3600	56g	3574.49	1412.13	46412	49312	TM-3600-56g-LMS_S2_T_omega-LS3_forge

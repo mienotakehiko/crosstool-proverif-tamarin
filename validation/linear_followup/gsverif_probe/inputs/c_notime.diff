@@ -1,0 +1,13 @@
+--- b_noprecise
++++ c_notime
+@@ -15,8 +15,8 @@
+   event(Sign(I, q, a)) && event(Accept(I, q, a)) ==> event(RevealSeed(I)).
+ 
+ (* LS4_pure *)
+-query I:bitstring, q:bitstring, a1:bitstring, a2:bitstring, i:time, j:time;
+-  event(Sign(I, q, a1))@i && event(Sign(I, q, a2))@j ==> i = j.
++query I:bitstring, q:bitstring, a1:bitstring, a2:bitstring;
++  event(Sign(I, q, a1)) && event(Sign(I, q, a2)) ==> a1 = a2.
+ 
+ (* LS1 *)
+ query I:bitstring, q:bitstring, a:bitstring;

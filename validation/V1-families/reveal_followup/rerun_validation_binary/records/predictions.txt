@@ -1,0 +1,1 @@
+Before measurement: identical final responses for all 156 keys, identical Tamarin proof steps for all 80 lemmas, and the validation V1 build in all four recorded environments.

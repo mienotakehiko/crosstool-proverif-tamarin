@@ -1,0 +1,10 @@
+free c:channel.
+free hidden:bitstring [private].
+free visible:bitstring.
+
+query 
+  attacker(hidden).
+
+process
+  out(c,visible);
+  0

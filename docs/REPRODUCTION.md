@@ -57,12 +57,24 @@ The script [`run_reveal.sh`](../validation/V1-families/reveal_followup/run_revea
 bash validation/V1-families/reveal_followup/run_reveal.sh "$work/reveal"
 ```
 
+The script writes its records into the clone that runs it, so a repetition belongs in a scratch clone. The repository holds a [second run](../validation/V1-families/reveal_followup/rerun_validation_binary/README.md) with the Tamarin binary of the validation series, and the following command compares the two runs.
+
+```bash
+python3 -B validation/common/compare_runs.py validation/V1-families/reveal_followup --no-write
+```
+
 ## Public-derivation follow-up of series V1
 
 The script [`run_public.sh`](../validation/V1-families/public_derivation_followup/run_public.sh) runs both provers on the two model sets of the follow-up, in which LM-OTS(2,1) and LMS(1,2) declare their derivation function public. The [notes](../validation/V1-families/public_derivation_followup/README.md) describe the inputs, the limits and the records. The work directory lies outside the repository.
 
 ```bash
 bash validation/V1-families/public_derivation_followup/run_public.sh "$work/public"
+```
+
+This script writes its records into the clone that runs it as well. The repository holds a [second run](../validation/V1-families/public_derivation_followup/rerun_validation_binary/README.md) with the Tamarin binary of the validation series, and the following command compares the two runs.
+
+```bash
+python3 -B validation/common/compare_runs.py validation/V1-families/public_derivation_followup --no-write
 ```
 
 The script [`run_public_extension.sh`](../validation/V1-families/public_derivation_extension/run_public_extension.sh) repeats the follow-up on six further signers. The [notes](../validation/V1-families/public_derivation_extension/README.md) describe the members, the limits and the records. The two recorded calls took five hours together, most of it for Tamarin on LMS(2,1).
@@ -98,6 +110,32 @@ The repository holds two runs of this follow-up, one with each of two builds of 
 ```bash
 TAMARIN=/path/to/tamarin-prover bash validation/V2-random/public_derivation_followup/run_public_random.sh "$work/public-random-2"
 grep -o "Git revision: [^|]*| Compiled at: [^|]*" "$work/public-random-2/sets/r000_pub/results/environment.json"
+```
+
+## Rerun under the monotonic runner
+
+The directory [`validation/monotonic_rerun/`](../validation/monotonic_rerun/README.md) holds a rerun of the 9,404 records that the wall-clock runner wrote in the series V1, V2 and V4. The following command compares the rerun with the series and starts no prover.
+
+```bash
+python3 -B validation/monotonic_rerun/compare_rerun.py --no-write
+```
+
+A new run of one job uses the runner with the limits of its record. The example repeats the Tamarin jobs of one random model.
+
+```bash
+python3 -B validation/common/run_set_monotonic.py validation/V2-random/sets/r045 --out "$work/r045" \
+  --skip-proverif --tm-timeout 60 --heap 8g
+```
+
+## Probe with GSVerif
+
+The directory [`validation/linear_followup/gsverif_probe/`](../validation/linear_followup/gsverif_probe/README.md) holds the inputs and the logs of a probe with GSVerif on the generated linear file of LMS(1,1). The first command checks the records without a tool. The others need GSVerif and ProVerif. The second and the third repeat the control, and the fourth repeats the second diagnostic and writes no file.
+
+```bash
+python3 -B validation/linear_followup/gsverif_probe/check_probe.py
+gsverif -o "$work/out.pv" validation/linear_followup/gsverif_probe/inputs/control.pv
+proverif "$work/out.pv"
+gsverif -o "$work/c_out.pv" validation/linear_followup/gsverif_probe/inputs/c_notime.pv
 ```
 
 ## Boundary probes (series V2)

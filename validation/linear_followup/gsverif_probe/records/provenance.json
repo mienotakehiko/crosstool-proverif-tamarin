@@ -1,0 +1,7 @@
+{
+  "model_sha256": "db281496a6f36e67331e5342fb4e234da6ea6bcf4cad3638fa3d1d9927d64dc2",
+  "gsverif_sha256": "ea8113ae6e282bf232543a89a6cc9fcda38bbfccd0eceef4a3415500c54413a1",
+  "proverif_sha256": "be6e34d87afd5ccebe40d088feaac65106dc17a684699f110a63fb9bcbd45730",
+  "per_command_limit_s": 600,
+  "prediction": "Acceptance and the transformed query results are open."
+}

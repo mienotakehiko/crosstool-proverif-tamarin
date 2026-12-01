@@ -1,0 +1,133 @@
+Build record /redacted-home/pub-work/rev023-52-53/e52/build-vBLMITuP
+start UTC: 2026-11-30T09:40:19Z
+/redacted-home/.opam/default/bin/ocaml
+The OCaml toplevel, version 4.14.1
+Cloning into '/redacted-home/pub-work/rev023-52-53/builds/gs-4nDjkM6b/src'...
+bb524bccc868bdce4bc9538110041112119795ea
+/usr/bin/ocamldep.opt -modules src/main.ml > src/main.ml.depends
+/usr/bin/ocamldep.opt -modules src/display.mli > src/display.mli.depends
+/usr/bin/ocamldep.opt -modules src/pitptree.mli > src/pitptree.mli.depends
+/usr/bin/ocamldep.opt -modules src/parsing_helper.mli > src/parsing_helper.mli.depends
+/usr/bin/ocamldep.opt -modules src/ptree.mli > src/ptree.mli.depends
+/usr/bin/ocamlc.opt -c -I /usr/lib/ocaml -w +a-44-e -color always -I src -o src/parsing_helper.cmi src/parsing_helper.mli
+/usr/bin/ocamlc.opt -c -I /usr/lib/ocaml -w +a-44-e -color always -I src -o src/ptree.cmi src/ptree.mli
+/usr/bin/ocamlc.opt -c -I /usr/lib/ocaml -w +a-44-e -color always -I src -o src/pitptree.cmi src/pitptree.mli
+/usr/bin/ocamldep.opt -modules src/transform.mli > src/transform.mli.depends
+/usr/bin/ocamlc.opt -c -I /usr/lib/ocaml -w +a-44-e -color always -I src -o src/display.cmi src/display.mli
+/usr/bin/ocamlc.opt -c -I /usr/lib/ocaml -w +a-44-e -color always -I src -o src/transform.cmi src/transform.mli
+/usr/bin/ocamlc.opt -c -I /usr/lib/ocaml -w +a-44-e -color always -I src -o src/main.cmo src/main.ml
++ /usr/bin/ocamlc.opt -c -I /usr/lib/ocaml -w +a-44-e -color always -I src -o src/main.cmo src/main.ml
+[1mFile "src/main.ml", line 1[0m:
+[1;35mWarning[0m 70 [missing-mli]: Cannot find interface file.
+/usr/bin/ocamldep.opt -modules src/display.ml > src/display.ml.depends
+/usr/bin/ocamldep.opt -modules src/parsing_helper.ml > src/parsing_helper.ml.depends
+/usr/bin/ocamldep.opt -modules src/transform.ml > src/transform.ml.depends
+/usr/bin/ocamlopt.opt -c -I /usr/lib/ocaml -w +a-44-e -color always -I src -o src/parsing_helper.cmx src/parsing_helper.ml
+/usr/bin/ocamllex.opt -q src/pitlexer.mll
+/usr/bin/ocamldep.opt -modules src/pitlexer.ml > src/pitlexer.ml.depends
+/usr/bin/ocamlyacc src/pitparser.mly
++ /usr/bin/ocamlyacc src/pitparser.mly
+98 shift/reduce conflicts.
+/usr/bin/ocamldep.opt -modules src/pitparser.mli > src/pitparser.mli.depends
+/usr/bin/ocamlc.opt -c -I /usr/lib/ocaml -w +a-44-e -color always -I src -o src/pitparser.cmi src/pitparser.mli
+/usr/bin/ocamlc.opt -c -I /usr/lib/ocaml -w +a-44-e -color always -I src -o src/pitlexer.cmo src/pitlexer.ml
++ /usr/bin/ocamlc.opt -c -I /usr/lib/ocaml -w +a-44-e -color always -I src -o src/pitlexer.cmo src/pitlexer.ml
+[1mFile "src/pitlexer.ml", line 1[0m:
+[1;35mWarning[0m 70 [missing-mli]: Cannot find interface file.
+/usr/bin/ocamldep.opt -modules src/pitparser.ml > src/pitparser.ml.depends
+/usr/bin/ocamlopt.opt -c -I /usr/lib/ocaml -w +a-44-e -color always -I src -o src/pitparser.cmx src/pitparser.ml
+/usr/bin/ocamlopt.opt -c -I /usr/lib/ocaml -w +a-44-e -color always -I src -o src/pitlexer.cmx src/pitlexer.ml
++ /usr/bin/ocamlopt.opt -c -I /usr/lib/ocaml -w +a-44-e -color always -I src -o src/pitlexer.cmx src/pitlexer.ml
+[1mFile "src/pitlexer.ml", line 1[0m:
+[1;35mWarning[0m 70 [missing-mli]: Cannot find interface file.
+/usr/bin/ocamlopt.opt -c -I /usr/lib/ocaml -w +a-44-e -color always -I src -o src/transform.cmx src/transform.ml
++ /usr/bin/ocamlopt.opt -c -I /usr/lib/ocaml -w +a-44-e -color always -I src -o src/transform.cmx src/transform.ml
+[1mFile "src/transform.ml", line 10, characters 19-37[0m:
+10 |     let compare  = Pervasives.compare
+                        [1;35m^^^^^^^^^^^^^^^^^^[0m
+[1;35mAlert[0m deprecated: module Stdlib.Pervasives
+Use Stdlib instead.
+
+If you need to stay compatible with OCaml < 4.07, you can use the 
+stdlib-shims library: https://github.com/ocaml/stdlib-shims
+[1mFile "src/transform.ml", line 1423, characters 19-37[0m:
+1423 |     let compare  = Pervasives.compare
+                          [1;35m^^^^^^^^^^^^^^^^^^[0m
+[1;35mAlert[0m deprecated: module Stdlib.Pervasives
+Use Stdlib instead.
+
+If you need to stay compatible with OCaml < 4.07, you can use the 
+stdlib-shims library: https://github.com/ocaml/stdlib-shims
+[1mFile "src/transform.ml", line 1431, characters 24-42[0m:
+1431 |     let compare n1 n2 = Pervasives.compare n1.id_n n2.id_n
+                               [1;35m^^^^^^^^^^^^^^^^^^[0m
+[1;35mAlert[0m deprecated: module Stdlib.Pervasives
+Use Stdlib instead.
+
+If you need to stay compatible with OCaml < 4.07, you can use the 
+stdlib-shims library: https://github.com/ocaml/stdlib-shims
+[1mFile "src/transform.ml", line 1441, characters 24-42[0m:
+1441 |     let compare n1 n2 = Pervasives.compare n1.id_v n2.id_v
+                               [1;35m^^^^^^^^^^^^^^^^^^[0m
+[1;35mAlert[0m deprecated: module Stdlib.Pervasives
+Use Stdlib instead.
+
+If you need to stay compatible with OCaml < 4.07, you can use the 
+stdlib-shims library: https://github.com/ocaml/stdlib-shims
+[1mFile "src/transform.ml", line 1451, characters 24-42[0m:
+1451 |     let compare n1 n2 = Pervasives.compare n1.id_t n2.id_t
+                               [1;35m^^^^^^^^^^^^^^^^^^[0m
+[1;35mAlert[0m deprecated: module Stdlib.Pervasives
+Use Stdlib instead.
+
+If you need to stay compatible with OCaml < 4.07, you can use the 
+stdlib-shims library: https://github.com/ocaml/stdlib-shims
+[1mFile "src/transform.ml", line 1459, characters 24-42[0m:
+1459 |     let compare n1 n2 = Pervasives.compare n1 n2
+                               [1;35m^^^^^^^^^^^^^^^^^^[0m
+[1;35mAlert[0m deprecated: module Stdlib.Pervasives
+Use Stdlib instead.
+
+If you need to stay compatible with OCaml < 4.07, you can use the 
+stdlib-shims library: https://github.com/ocaml/stdlib-shims
+[1mFile "src/transform.ml", line 3409, characters 30-48[0m:
+3409 |       | VNVar v1, VNVar v2 -> Pervasives.compare v1.id_v v2.id_v
+                                     [1;35m^^^^^^^^^^^^^^^^^^[0m
+[1;35mAlert[0m deprecated: module Stdlib.Pervasives
+Use Stdlib instead.
+
+If you need to stay compatible with OCaml < 4.07, you can use the 
+stdlib-shims library: https://github.com/ocaml/stdlib-shims
+[1mFile "src/transform.ml", line 3410, characters 32-50[0m:
+3410 |       | VNName n1, VNName n2 -> Pervasives.compare n1.id_n n2.id_n
+                                       [1;35m^^^^^^^^^^^^^^^^^^[0m
+[1;35mAlert[0m deprecated: module Stdlib.Pervasives
+Use Stdlib instead.
+
+If you need to stay compatible with OCaml < 4.07, you can use the 
+stdlib-shims library: https://github.com/ocaml/stdlib-shims
+/usr/bin/ocamlopt.opt -c -I /usr/lib/ocaml -w +a-44-e -color always -I src -o src/display.cmx src/display.ml
++ /usr/bin/ocamlopt.opt -c -I /usr/lib/ocaml -w +a-44-e -color always -I src -o src/display.cmx src/display.ml
+[1mFile "src/display.ml", line 9, characters 19-37[0m:
+9 |     let compare  = Pervasives.compare
+                       [1;35m^^^^^^^^^^^^^^^^^^[0m
+[1;35mAlert[0m deprecated: module Stdlib.Pervasives
+Use Stdlib instead.
+
+If you need to stay compatible with OCaml < 4.07, you can use the 
+stdlib-shims library: https://github.com/ocaml/stdlib-shims
+[1mFile "src/display.ml", line 19, characters 19-37[0m:
+19 |     let compare  = Pervasives.compare
+                        [1;35m^^^^^^^^^^^^^^^^^^[0m
+[1;35mAlert[0m deprecated: module Stdlib.Pervasives
+Use Stdlib instead.
+
+If you need to stay compatible with OCaml < 4.07, you can use the 
+stdlib-shims library: https://github.com/ocaml/stdlib-shims
+/usr/bin/ocamlopt.opt -c -I /usr/lib/ocaml -w +a-44-e -color always -I src -o src/main.cmx src/main.ml
++ /usr/bin/ocamlopt.opt -c -I /usr/lib/ocaml -w +a-44-e -color always -I src -o src/main.cmx src/main.ml
+[1mFile "src/main.ml", line 1[0m:
+[1;35mWarning[0m 70 [missing-mli]: Cannot find interface file.
+/usr/bin/ocamlopt.opt -I /usr/lib/ocaml /usr/lib/ocaml/str.cmxa -I src src/parsing_helper.cmx src/pitparser.cmx src/pitlexer.cmx src/transform.cmx src/display.cmx src/main.cmx -o src/main.native
+ea8113ae6e282bf232543a89a6cc9fcda38bbfccd0eceef4a3415500c54413a1  -
+Build complete /redacted-home/pub-work/rev023-52-53/builds/gs-4nDjkM6b/src/gsverif

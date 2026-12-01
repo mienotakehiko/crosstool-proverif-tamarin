@@ -83,4 +83,4 @@ PROVERIF=/path/to/proverif TAMARIN=/path/to/tamarin-prover \
 
 ## Limits
 
-The agreement covers the 5,384 Tamarin lemmas of these 200 model sets under the limits of series V2. It supports no statement on the two binaries for other inputs. The [reveal follow-up](../../../V1-families/reveal_followup/README.md) and the first [public-derivation follow-up](../../../V1-families/public_derivation_followup/README.md) of series V1 used the binary of the first run and have no second run.
+The agreement covers the 5,384 Tamarin lemmas of these 200 model sets under the limits of series V2. It supports no statement on the two binaries for other inputs. The [reveal follow-up](../../../V1-families/reveal_followup/README.md) and the first [public-derivation follow-up](../../../V1-families/public_derivation_followup/README.md) of series V1 used the binary of the first run as well, and each of them has a second run of its own in its directory `rerun_validation_binary/`.

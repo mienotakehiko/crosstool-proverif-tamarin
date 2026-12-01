@@ -108,7 +108,7 @@ The comparison with V1 counts the cells in which both runs hold an outcome. Proo
 
 ## Provenance
 
-The runs took place on 28 November 2026 under Windows Subsystem for Linux 2 with ProVerif 2.05, Tamarin 1.12.0 and Maude 3.5.1, on commit `69cd2b32f09c53014cd4b4f3d5eac776ceed62f2` of this repository without a modified tracked file. The version record of the Tamarin binary equals the record of the validation series and names no revision, whereas the two earlier follow-ups used another build of release 1.12.0. The first call ran from 03:13 to 04:45 UTC under the first limits and left ten Tamarin lemmas at the limit of 300 s. The second call ran from 11:11 to 14:39 UTC and decided all ten under the limit of 7,200 s. The file `environment.json` of each set states the limits of the last call, and every record states its own limit.
+The runs took place on 28 November 2026 under Windows Subsystem for Linux 2 with ProVerif 2.05, Tamarin 1.12.0 and Maude 3.5.1, on commit `69cd2b32f09c53014cd4b4f3d5eac776ceed62f2` of this repository without a modified tracked file. The version record of the Tamarin binary equals the record of the validation series and names no revision, whereas the first runs of the two earlier follow-ups used another build of release 1.12.0. The first call ran from 03:13 to 04:45 UTC under the first limits and left ten Tamarin lemmas at the limit of 300 s. The second call ran from 11:11 to 14:39 UTC and decided all ten under the limit of 7,200 s. The file `environment.json` of each set states the limits of the last call, and every record states its own limit.
 
 | Member and theory | Lemmas of the second call | Seconds |
 | --- | --- | --- |

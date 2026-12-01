@@ -1,6 +1,6 @@
-# Cross-tool verification of iterative cryptographic protocols
+# Cross-tool verification of cryptographic protocols with bounded iterative behavior
 
-This repository is the reproduction package of the paper *A Cross-Tool Formal Verification Methodology for Cryptographic Protocols with Iterative Behavior Using ProVerif and Tamarin Prover* by Takehiko Mieno. It holds the generator `cimc`, the models, the run scripts and the records of every experimental series of the paper. Nine scripts check these records and recompute the reported counts without a prover.
+This repository is the reproduction package of the paper *A Cross-Tool Formal Verification Methodology for Cryptographic Protocols with Bounded Iterative Behavior Using ProVerif and Tamarin Prover* by Takehiko Mieno. It holds the generator `cimc`, the models, the run scripts and the records of every experimental series of the paper. Thirteen checks verify these records and recompute the reported counts without a prover.
 
 ## Contents
 
@@ -40,6 +40,10 @@ python3 -B corpus/recompute_morio.py
 python3 -B exporter/index_regression.py
 python3 -B validation/linear_followup/check_instrumentation.py
 python3 -B validation/V2-random/public_derivation_followup/rerun_validation_binary/compare_runs.py --no-write
+python3 -B validation/common/compare_runs.py validation/V1-families/reveal_followup --no-write
+python3 -B validation/common/compare_runs.py validation/V1-families/public_derivation_followup --no-write
+python3 -B validation/monotonic_rerun/compare_rerun.py --no-write
+python3 -B validation/linear_followup/gsverif_probe/check_probe.py
 ```
 
 | Command | Result on an unchanged copy |
@@ -53,6 +57,9 @@ python3 -B validation/V2-random/public_derivation_followup/rerun_validation_bina
 | `index_regression.py` | The index of the 540 exporter stages follows from the stage files |
 | `check_instrumentation.py` | The 212 instrumented files of the linear follow-up satisfy the syntactic premises of the linearity axiom |
 | `compare_runs.py` | The two runs of the public-derivation follow-up of the random models return the same answer in all 10,768 records and the same number of steps in all 5,384 Tamarin results |
+| `compare_runs.py` of `validation/common/` | The two runs of the reveal follow-up and of the public-derivation follow-up of series V1 return the same answer in all 64 and in all 92 records and the same number of steps in all 32 and in all 48 Tamarin results |
+| `compare_rerun.py` | The rerun under the monotonic runner returns all 9,119 verdicts and all 4,733 numbers of steps of the first run, and seven time limits of Tamarin end with a verdict |
+| `check_probe.py` | The tables of the probe with GSVerif agree with its logs. GSVerif translates the control and stops on all four inputs of LMS(1,1) |
 
 ## Regenerate the models
 

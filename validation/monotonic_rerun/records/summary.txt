@@ -1,0 +1,54 @@
+Rerun of the records of the wall-clock runner under the monotonic runner
+first run: the series directories, rerun: units/
+
+1. Records
+   series        sets  units  ProVerif  Tamarin  same status      same Tamarin steps time limits with a verdict in the rerun
+   V1-families      7     20        92      100  192 of 192       100 of 100         0
+   V2-random      200    400      4096     4096  8186 of 8192     4090 of 4090       6
+   V2-boundary      6     12        24       24  48 of 48         24 of 24           0
+   V4-mutation     32     76       452      520  971 of 972       519 of 519         1
+   total          245    508      4664     4740  9397 of 9404     4733 of 4733       7
+   same model hash: 9404 of 9404, same time limit: 9404 of 9404, same heap limit of Tamarin: 4740 of 4740
+   answers of the first run: TIMEOUT 7, cannot 278, false 3207, falsified 1681, true 1179, verified 3052
+   answers of the rerun: cannot 278, false 3207, falsified 1687, true 1179, verified 3053
+   verdicts of the first run: 9119, with the same verdict in the rerun: 9119, verdicts of the rerun: 9126
+
+2. Records whose status differs: 7
+   V2-random r045, uniqA on R045_T_cl1 (all-traces): TIMEOUT at 60 s with 8g, then falsified in 10 steps after 39.61 s. Peak of the resident memory: 1328 MiB at the limit, 1868 MiB in the rerun.
+   V2-random r079, uniqA on R079_T_cl1 (all-traces): TIMEOUT at 60 s with 8g, then falsified in 10 steps after 41.27 s. Peak of the resident memory: 1320 MiB at the limit, 1812 MiB in the rerun.
+   V2-random r099, uniqA on R099_T_cl1 (all-traces): TIMEOUT at 60 s with 8g, then falsified in 10 steps after 41.37 s. Peak of the resident memory: 1403 MiB at the limit, 1749 MiB in the rerun.
+   V2-random r106, uniqA on R106_T_cl1 (all-traces): TIMEOUT at 60 s with 8g, then falsified in 10 steps after 39.87 s. Peak of the resident memory: 1399 MiB at the limit, 1973 MiB in the rerun.
+   V2-random r165, uniqA on R165_T_cl1 (all-traces): TIMEOUT at 60 s with 8g, then falsified in 10 steps after 38.82 s. Peak of the resident memory: 1684 MiB at the limit, 1757 MiB in the rerun.
+   V2-random r186, uniqA on R186_T_cl1 (all-traces): TIMEOUT at 60 s with 8g, then falsified in 10 steps after 39.47 s. Peak of the resident memory: 1793 MiB at the limit, 1945 MiB in the rerun.
+   V4-mutation LMS_S2__check_shorten__tam, LS3_forge on LMS_S2_T_omega (exists-trace): TIMEOUT at 3600 s with 56g, then verified in 9 steps after 1412.13 s. Peak of the resident memory: 46412 MiB at the limit, 49312 MiB in the rerun.
+
+3. Durations
+   records of the first run with a negative duration: 105 (V1-families 3, V2-random 92, V2-boundary 1, V4-mutation 9)
+   their durations: -2.17 s to -0.06 s in the first run, 0.16 s to 2.47 s in the rerun
+   records of the rerun with a negative or missing duration: 0
+
+4. Environment of the units
+   runner validation/common/run_set_monotonic.py with the recorded hash: 508 of 508 units
+   host placeholder: 508 of 508 units
+   sets of the series without an environment record: 4
+   version record of ProVerif equal to the series: 241 of 241 ProVerif units of the other sets
+   version record of Tamarin equal to the series: 259 of 259 Tamarin units of the other sets
+   Tamarin of the rerun: Git revision: UNKNOWN, branch: UNKNOWN, Compiled at: 2026-03-08 10:05:47.616272992 UTC (263 units)
+   dates of the environment records: 2026-11-30T09:46:10Z to 2026-11-30T16:24:58Z
+
+5. Inclusion chain and mutation score
+   series       records with a verdict excluded pairs         same pairs
+   V1-families  182 and 182            0 and 0                yes
+   V2-random    7986 and 7992          0 and 0                yes
+   V2-boundary  48 and 48              29 and 29              yes
+   V4-mutation  903 and 904            39 and 39              yes
+   series V4, first run: mutants 26: detected 12, visible but undetected 0, silent 14; excluded pairs in controls 0
+   series V4, rerun: mutants 26: detected 12, visible but undetected 0, silent 14; excluded pairs in controls 0
+   rows of the score table that differ: 1
+      first run: LMS_S2__check_shorten__tam check_shorten tam 2 3 36 detected encoding
+      rerun:     LMS_S2__check_shorten__tam check_shorten tam 2 2 36 detected encoding
+
+6. Raw result lines
+   rows of records/raw-result-lines.tsv: 9404, with the job, the unit and the answer of a unit record: 9404
+
+REPEATED: all 9119 verdicts of the first run and all 278 answers "cannot be proved" return in the rerun, all 4733 numbers of steps are equal, and 7 time limits of Tamarin end with a verdict.

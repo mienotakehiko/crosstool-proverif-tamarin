@@ -1,0 +1,9 @@
+{
+  "expected_binaries": {
+    "TAMARIN": "feb4a9edfc53dca19474aea24bc051e0620f60fe27a86f06e8cc99b8b482b419",
+    "PROVERIF": "be6e34d87afd5ccebe40d088feaac65106dc17a684699f110a63fb9bcbd45730",
+    "MAUDE": "1362b392b7b9e1671ed81bec7a9dd3ca4361e1d5adaca0c0d40abb8fbe7c33cb"
+  },
+  "runner_sha256": "abddd91abb1d49f852331a4863b16b3cb2240a2102dc5a94636e2aaa274ab9a1",
+  "reference_sha256": "c9bb0facc74b4ae45132d915d4f20668521267d3bc6c65629c2f7a5f38a93822"
+}

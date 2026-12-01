@@ -61,7 +61,7 @@ The raw outputs stay in `WORKDIR`. If a job has several records, the last one co
 
 ## Result
 
-The run started on 26 November 2026 at 10:00 UTC on commit `f799ea3` of this repository and used ProVerif 2.05, Tamarin 1.12.0 and Maude 3.5.1. The Tamarin binary is the one of the reveal follow-up, a build of release 1.12.0 whose version record names the commit of the release tag and a build tree with uncommitted changes. This follow-up has no second run with the binary of the validation series. The [follow-up of series V2](../../V2-random/public_derivation_followup/rerun_validation_binary/README.md) has one, and its two runs agree in every answer. Of the 92 jobs, 89 ended under the first limits. Three Tamarin lemmas of LMS(1,2) reached the limit of 300 s, and the second pass decided them in 541.13 s, 555.29 s and 325.55 s.
+The run started on 26 November 2026 at 10:00 UTC on commit `f799ea3` of this repository and used ProVerif 2.05, Tamarin 1.12.0 and Maude 3.5.1. The Tamarin binary is the one of the reveal follow-up, a build of release 1.12.0 whose version record names the commit of the release tag and a build tree with uncommitted changes. A [second run](rerun_validation_binary/README.md) with the binary of the validation series returns the same answer in all 92 records and the same number of steps in all 48 Tamarin results. Of the 92 jobs, 89 ended under the first limits. Three Tamarin lemmas of LMS(1,2) reached the limit of 300 s, and the second pass decided them in 541.13 s, 555.29 s and 325.55 s.
 
 | Property on the standard system | ProVerif on `PV_U` | Tamarin on `T_base` | Outcome |
 | --- | --- | --- | --- |

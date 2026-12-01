@@ -1,0 +1,10 @@
+{
+  "commit": "c33bc4144fadc1d8272c9db8233c74e11c201936",
+  "tree": "d5328df6b25131a0352c80220514e2bc96d3e5fe",
+  "sha256": {
+    "tamarin-prover": "feb4a9edfc53dca19474aea24bc051e0620f60fe27a86f06e8cc99b8b482b419",
+    "proverif": "be6e34d87afd5ccebe40d088feaac65106dc17a684699f110a63fb9bcbd45730",
+    "maude": "1362b392b7b9e1671ed81bec7a9dd3ca4361e1d5adaca0c0d40abb8fbe7c33cb"
+  },
+  "prepared_utc": "2026-11-30T08:07:27Z"
+}

@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: "If you use this repository, please cite it as follows."
 type: software
-title: "Cross-tool verification of iterative cryptographic protocols"
-abstract: "Reproduction package of the paper 'A Cross-Tool Formal Verification Methodology for Cryptographic Protocols with Iterative Behavior Using ProVerif and Tamarin Prover'. It holds the generator cimc, the Common Iterative Models, the generated ProVerif and Tamarin models, the exporter probes and patches, and the records of all experimental series."
+title: "Cross-tool verification of cryptographic protocols with bounded iterative behavior"
+abstract: "Reproduction package of the paper 'A Cross-Tool Formal Verification Methodology for Cryptographic Protocols with Bounded Iterative Behavior Using ProVerif and Tamarin Prover'. It holds the generator cimc, the Common Iterative Models, the generated ProVerif and Tamarin models, the exporter probes and patches, and the records of all experimental series."
 authors:
   - family-names: Mieno
     given-names: Takehiko

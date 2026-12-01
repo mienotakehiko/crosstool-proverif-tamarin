@@ -68,7 +68,7 @@ python3 -B validation/linear_followup/check_instrumentation.py
 
 The last line of the output reads `P1 to P7 hold on all 212 instrumented files.` On eight deliberately broken copies of one file, which leak the channel, forward a stamp, replicate an output, reuse a stamp, add an axiom, add a secrecy assumption, change a guard or add a second event, the script reports the violated premise.
 
-The script checks the shape of the files and proves no semantic statement. The lemma is a hand proof about the published semantics. No proof assistant has checked it, and it does not cover the implementation of ProVerif. ProVerif does not prove the statement of the axiom itself. The [probe](linearity_probe/README.md) of 30 November 2026 poses the statement as the only query of the 212 instrumented files, and ProVerif answers `cannot be proved` on every file, without and with the option `[induction]`. The instrumentation corresponds to the events that GSVerif (Cheval, Cortier and Turuani, CSF 2018) adds for communications on a private channel that the attacker never learns, where one event joins a stamp of the output and a stamp of the input. The follow-up does not run GSVerif.
+The script checks the shape of the files and proves no semantic statement. The lemma is a hand proof about the published semantics. No proof assistant has checked it, and it does not cover the implementation of ProVerif. A [probe with GSVerif](gsverif_probe/README.md), whose own transformation has a published soundness proof, stops at the queries of the generated file of LMS(1,1) and writes no transformed file. ProVerif does not prove the statement of the axiom itself. The [probe](linearity_probe/README.md) of 30 November 2026 poses the statement as the only query of the 212 instrumented files, and ProVerif answers `cannot be proved` on every file, without and with the option `[induction]`. The instrumentation corresponds to the events that GSVerif (Cheval, Cortier and Turuani, CSF 2018) adds for communications on a private channel that the attacker never learns, where one event joins a stamp of the output and a stamp of the input. The follow-up does not run GSVerif.
 
 ## Expectations stated before the runs
 
@@ -97,6 +97,7 @@ The first and the third expectation hold. The second holds for 1,063 properties 
 | [`records/run-info.txt`](records/run-info.txt) | Start and end time, the commit of the repository and the hash of `variants.sha256` |
 | `samples/` | The complete ProVerif outputs of the three files of LMS(1,2) |
 | [`linearity_probe/`](linearity_probe/) | Probe of 30 November 2026, which poses the statement of the axiom as a query ([notes](linearity_probe/README.md)) |
+| [`gsverif_probe/`](gsverif_probe/) | Probe of 30 November 2026 with GSVerif on the generated linear file of LMS(1,1) ([notes](gsverif_probe/README.md)) |
 
 The raw outputs of the other 633 files stay outside the repository. If a file has several records, the last one counts.
 
