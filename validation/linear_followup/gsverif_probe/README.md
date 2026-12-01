@@ -46,7 +46,7 @@ The probe concerns one model set, one version of GSVerif and four inputs. It doe
 | OCaml | The log names the compilers `/usr/bin/ocamlc.opt` and `/usr/bin/ocamlopt.opt` and states no version of them. The file [`records/ocaml-version.txt`](records/ocaml-version.txt) holds the version of the OCaml toplevel on the search path, 4.14.1 |
 | ProVerif | 2.05, with the SHA-256 hash of [`current-proverif.sha256`](../../V6-exporter/proverif-check/current-proverif.sha256) |
 
-The records state the commit of the GSVerif sources and not the address from which the run obtained them. Each command had a limit of 600 s, and every command ended on its own with exit code 0 or 2 ([`records/stages.tsv`](records/stages.tsv)). The record of the run names no expected outcome. Its field `prediction` reads that the acceptance and the results after the transformation are open ([`records/provenance.json`](records/provenance.json)).
+The records state the commit of the GSVerif sources and not the address from which the run obtained them. The author inspected the clone after the run. Its remote `origin` and the entry `clone: from` of its reflog name `https://gitlab.inria.fr/chevalvi/gsverif.git`, the repository that the site of GSVerif names for its code, and its `HEAD` is the recorded commit. This repository holds no record of that inspection. Each command had a limit of 600 s, and every command ended on its own with exit code 0 or 2 ([`records/stages.tsv`](records/stages.tsv)). The record of the run names no expected outcome. Its field `prediction` reads that the acceptance and the results after the transformation are open ([`records/provenance.json`](records/provenance.json)).
 
 ## Files
 
