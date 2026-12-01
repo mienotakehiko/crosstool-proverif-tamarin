@@ -1,14 +1,14 @@
 # Releases and versions of the paper
 
-The paper cites this repository by its address and names no commit. The repository changes whenever a review of the paper asks for a further measurement, and a commit hash in the paper would be out of date after every such change. A release fixes one state of the repository, and this page relates the releases to the versions of the manuscript.
+The paper cites this repository by its address and names the release `v1.0` in its data availability statement. A release fixes one state of the repository, and this page relates the releases to the versions of the manuscript. The paper names no commit hash, because the repository changes whenever a review of the paper asks for a further measurement, and every later state receives a release of its own.
 
 ## Releases
 
 | Release | Version of the manuscript | Content | Archive |
 | --- | --- | --- | --- |
-| `v1.0` | Manuscript as submitted to *Cryptography* (MDPI) | The series G to K and V1 to V7 of the paper, the three follow-ups of series V1, the follow-up of series V2 on the random models, the follow-up of V1 and V2 on the linear encoding with the probe of its axiom and the probe with GSVerif, the rerun of the wall-clock records of V1, V2 and V4 under the monotonic runner, and the benchmark comparison of series V6 with its follow-up on the exporter build B3 | none yet |
+| `v1.0` | Manuscript as submitted to *Cryptography* (MDPI) | The series G to K and V1 to V7 of the paper, the three follow-ups of series V1, the follow-up of series V2 on the random models, the follow-up of V1 and V2 on the linear encoding with the probe of its axiom and the probe with GSVerif, the rerun of the wall-clock records of V1, V2 and V4 under the monotonic runner, the benchmark comparison of series V6 with its follow-up on the exporter build B3, the counts of the comparisons that Corollary 1 covers and the check of two premises of Lemma 2 | none yet |
 
-Each release is a Git tag, and the release page of the repository states its date. A row of this table exists as soon as the corresponding state is ready, and the tag follows when the manuscript version goes to the journal.
+Each release is a Git tag, and the release page of the repository states its date. A row of this table exists as soon as the corresponding state is ready, and the tag follows when the manuscript version goes to the journal. The paper names the release `v1.0`, so this tag has to exist before the submission.
 
 ## Identify a state
 

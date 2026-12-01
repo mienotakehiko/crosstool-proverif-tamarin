@@ -1,6 +1,6 @@
 # Executable checks of the scheduler lemmas
 
-Appendix B of the paper states two lemmas about the scheduler that links the atomic steps of a Common Iterative Model to the steps of the printed ProVerif process. This directory holds one executable check for each lemma. Both checks enumerate finite systems within stated bounds. They support the lemmas and replace no proof.
+The paper states two lemmas about the scheduler that links the atomic steps of a Common Iterative Model to the steps of the printed ProVerif process, and Text S2 of its Supplementary Materials proves them. This directory holds one executable check for each lemma and a check of two premises of the second lemma. Both checks enumerate finite systems within stated bounds. They support the lemmas and replace no proof.
 
 ## Lemma 1, restricted scheduler
 
@@ -16,7 +16,7 @@ The fixture models `overlap`, `unbound_guard`, `undefined_guard`, `scalar_patter
 
 ## Lemma 2, unrolled scheduler
 
-The script [`lemma2/unrolled_check.py`](lemma2/unrolled_check.py) implements the atomic scheduler and the unrolled scheduler as the appendix defines them and compares their sets of observable words for a given model.
+The script [`lemma2/unrolled_check.py`](lemma2/unrolled_check.py) implements the atomic scheduler and the unrolled scheduler as the proof of the lemma defines them and compares their sets of observable words for a given model.
 
 ```bash
 bash scheduler/lemma2/run_checks.sh
@@ -32,6 +32,16 @@ bash scheduler/lemma2/run_checks.sh
 The run takes about five minutes and reports 204, 12, 5 and 4 models without an unexpected result, which gives the 225 enumerations of series V5. The file [`lemma2/reference-run.log`](lemma2/reference-run.log) is the output of the run of 17 November 2026.
 
 Suite D shows that the conditions of the lemma matter. If two cases of one state accept one message, the unrolled system continues both, as the parallel composition of the printed process does, and produces words with two events that the atomic system lacks. If the thread publishes no identity, the leak block of the unrolled system never runs.
+
+## Premises of Lemma 2 on responders and leak points
+
+Lemma 2 states two premises that the side-condition report of the generator does not list. Every responder with a table check binds the identity of the checked thread at a pair position of its input, and the leak points of one thread carry pairwise different reveal events. The script [`lemma2/check_premises.py`](lemma2/check_premises.py) checks both premises on the 426 inputs of the model sets of the paper and of its follow-ups on the leak.
+
+```bash
+python3 -B scheduler/lemma2/check_premises.py
+```
+
+Each input has at most one leak point, and each of the 342 responders checks a table under the identity that its input binds. The script ends with status 1 if an input violates a premise.
 
 ## Reveal alternative
 

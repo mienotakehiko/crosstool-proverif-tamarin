@@ -51,7 +51,7 @@ The axiom states that one stamp reaches at most one execution of the state input
 
 ## Premises of the axiom and their check
 
-The paper states this argument as a lemma and proves it by hand on the operational semantics of ProVerif processes (Section 6.2 and Appendix B). The lemma says that every trace of the instrumented process contains at most one event `StampUse` for each stamp, and that the instrumented process and the generated process have the same traces apart from the events `StampUse`. The proof has four syntactic premises.
+The paper states this argument as a lemma (Lemma 3 in its section on ProVerif) and proves it by hand on the operational semantics of ProVerif processes in Text S2 of its Supplementary Materials. The lemma says that every trace of the instrumented process contains at most one event `StampUse` for each stamp, and that the instrumented process and the generated process have the same traces apart from the events `StampUse`. The proof has four syntactic premises.
 
 | Premise | Statement |
 | --- | --- |

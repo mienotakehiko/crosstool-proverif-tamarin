@@ -67,9 +67,14 @@ def main():
     writer.writerows(rows)
     index = X1 / "jobs.tsv"
     if sys.argv[1:] == ["--write"]:
-        index.write_text(output.getvalue(), newline="")
-    elif index.read_text(newline="") != output.getvalue():
-        sys.exit("The rebuilt index differs from runs/X1/jobs.tsv.")
+        with index.open("w", encoding="utf-8", newline="") as handle:
+            handle.write(output.getvalue())
+    else:
+        # Path.read_text accepts no newline argument before Python 3.13, so the file is opened explicitly.
+        with index.open("r", encoding="utf-8", newline="") as handle:
+            stored = handle.read()
+        if stored != output.getvalue():
+            sys.exit("The rebuilt index differs from runs/X1/jobs.tsv.")
     print(f"Stage index of series X1: {len(rows)} invocations, all with exit status 0")
 
 

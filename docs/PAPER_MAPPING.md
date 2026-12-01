@@ -1,6 +1,6 @@
 # Evidence map
 
-This map relates every experimental series of the paper to its records in this repository and to the command that recomputes its counts. The paper identifies each series by a letter, and this map uses the same letters. Table and figure numbers can change between revisions of the paper, so the map names the subject of each table.
+This map relates every experimental series of the paper to its records in this repository and to the command that recomputes its counts. The paper identifies each series by a letter, and this map uses the same letters. Table and figure numbers can change between revisions of the paper, so the map names the subject of each table. The paper reports every series in detail in Text S3 of its Supplementary Materials and describes this repository in Text S4.
 
 ## Series G to K
 
@@ -39,6 +39,8 @@ This map relates every experimental series of the paper to its records in this r
 | Third counterexample (literal in the shape of a numeral) | [`cimc/v0.1.3/`](../cimc/v0.1.3/), probe `b13_numeral_literal_pair` in [`validation/V2-boundary/`](../validation/V2-boundary/) | `validation/V2-boundary/run_boundary.py` |
 | Lemma 1 (restricted scheduler) | [`scheduler/lemma1/`](../scheduler/lemma1/) with 21 stored passes | `scheduler/lemma1/run_checks.py` |
 | Lemma 2 (unrolled scheduler) | [`scheduler/lemma2/`](../scheduler/lemma2/) | `scheduler/lemma2/run_checks.sh` |
+| Two premises of Lemma 2 on responders and on leak points, checked on the 426 inputs of the model sets and of the follow-ups on the leak | [`scheduler/lemma2/check_premises.py`](../scheduler/lemma2/check_premises.py) | `python3 -B scheduler/lemma2/check_premises.py` |
+| Comparisons that Corollary 1 covers in the planned series and in the follow-ups on the leak, agreement per ProVerif encoding, acceptance without a reveal in the random models and execution witness of the signers with a public derivation function | [`validation/expected_comparisons.tsv`](../validation/expected_comparisons.tsv) | `python3 -B scripts/count_comparisons.py --check validation/expected_comparisons.tsv` |
 | Decision tree 1.1 | [`diagnosis/v1.1/diagnose.py`](../diagnosis/v1.1/diagnose.py), SHA-256 `d45347db969b78a5209adb13dbee3cc00b7d6047ec0c60a14d40be7cfc0de8e6` | `scripts/verify_evidence.py` |
 | Reveal alternative of the signers | [`scheduler/lemma2/predict_reveal.py`](../scheduler/lemma2/predict_reveal.py) | command in [`scheduler/README.md`](../scheduler/README.md) |
 | Reveal alternative in the one-time password family, prover runs | [`validation/V1-families/reveal_followup/`](../validation/V1-families/reveal_followup/) | `python3 -B validation/V1-families/reveal_followup/summarize_reveal.py --no-write` |
@@ -67,6 +69,8 @@ Series X1 compares the same 60 pairs on the three builds B0, B1 and B2. The 540 
 Series K compares 49 lemmas in the original stage and 12 lemmas in a separate diagnostic stage. The 24 model inputs belong to 12 schedules with one ProVerif and one Tamarin input each.
 
 The counts of the validation series follow from [`validation/common/xcheck.py`](../validation/common/xcheck.py), which counts the excluded verdict pairs and the agreement on the standard system. The Achievement Levels come from the program `al_assign` of generator 0.1.2 with decision tree 1.1. The counts of V1 and V2 refer to the renamed inputs that the [validation notes](../validation/README.md) describe.
+
+The paper also counts the comparisons that Corollary 1 covers. For every property of a model set, [`scripts/count_comparisons.py`](../scripts/count_comparisons.py) enumerates the ordered pairs of two different models in which every trace of the second model is a trace of the first, with the placement of `xcheck.py`. The planned series hold 28,816 such pairs, of which 26,912 carry a verdict on both models, and 18,139 and 16,949 of them join a ProVerif model and a Tamarin model. No pair is excluded. The pairs share models and properties, so their number counts no independent trials. The same script counts 1,067 properties that the unrolled encoding alone decides together with Tamarin and 845 that the linear encoding alone decides.
 
 The reveal follow-up, the public-derivation follow-up and its extension hold 64, 92 and 264 records of their own, the linear follow-up holds 3,201, the probe of the linearity statement holds 636, and the public-derivation follow-up of the random models holds 10,768 in each of its two runs. These records enter none of the counts of the validation series.
 

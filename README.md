@@ -1,6 +1,6 @@
 # Cross-tool verification of cryptographic protocols with bounded iterative behavior
 
-This repository is the reproduction package of the paper *A Cross-Tool Formal Verification Methodology for Cryptographic Protocols with Bounded Iterative Behavior Using ProVerif and Tamarin Prover* by Takehiko Mieno. It holds the generator `cimc`, the models, the run scripts and the records of every experimental series of the paper. Thirteen checks verify these records and recompute the reported counts without a prover.
+This repository is the reproduction package of the paper *A Cross-Tool Formal Verification Methodology for Cryptographic Protocols with Bounded Iterative Behavior Using ProVerif and Tamarin Prover* by Takehiko Mieno. It holds the generator `cimc`, the models, the run scripts and the records of every experimental series of the paper. Fifteen checks verify these records and recompute the reported counts without a prover.
 
 ## Contents
 
@@ -28,12 +28,14 @@ The checks need Python 3.11 or later and no further package. Run them from the r
 bash scripts/check_all.sh
 ```
 
-The script runs the following commands in turn and stops at the first failure.
+The variable `PYTHON` selects the interpreter, for example `PYTHON=python3.12 bash scripts/check_all.sh`. The script runs the following commands in turn and stops at the first failure.
 
 ```bash
 python3 -B scripts/verify_evidence.py
 python3 -B scripts/recompute_paper_numbers.py
 python3 -B scripts/recompute_validation_numbers.py --check validation/expected_counts.tsv
+python3 -B scripts/count_comparisons.py --check validation/expected_comparisons.tsv
+python3 -B scheduler/lemma2/check_premises.py
 python3 -B scripts/check_model_hashes.py
 python3 -B scripts/check_kudos_models.py
 python3 -B corpus/recompute_morio.py
@@ -51,6 +53,8 @@ python3 -B validation/linear_followup/gsverif_probe/check_probe.py
 | `verify_evidence.py` | Every file matches the inventory, every internal hash list matches the original hashes, and the records of the series are consistent |
 | `recompute_paper_numbers.py` | 115 counts of the series G to K, M, L and of Lemma 1 equal the values of the paper |
 | `recompute_validation_numbers.py` | 527 counts of the series V1 to V4 and V7 equal the stored table |
+| `count_comparisons.py` | 98 counts equal the stored table. They cover the comparisons of two models that Corollary 1 covers in the planned series and in three follow-ups, the agreement per ProVerif encoding and the acceptance without a reveal in the random models |
+| `check_premises.py` | The 426 inputs of the model sets and of the follow-ups on the leak satisfy two premises of Lemma 2. Each has at most one leak point, and each of the 342 responders checks a table under the identity that its input binds |
 | `check_model_hashes.py` | 19 derived theory variants and 8 corpus theories carry the hashes of the screening records |
 | `check_kudos_models.py` | 24 regenerated KUDOS model inputs are byte-identical to the archived inputs |
 | `recompute_morio.py` | The 41 rows of the corpus subset follow from the evaluation data |
@@ -89,6 +93,10 @@ The archive keeps the label, because the recorded hashes cover the bytes of thes
 git grep -l "Theorem 1" -- '*_checks.txt'
 ```
 
+## Words of the paper and words of the archive
+
+The paper calls the order of the trace sets of the four Tamarin variants the inclusion order, because the variants with one clone and with one rollback are two incomparable branches. The scripts and the archived records say "inclusion chain". The paper calls the twelve family members of V1 and the 200 random models of V2 the planned series, where summaries of the archive say "planned aggregate". The paper counts conclusive records where the archive counts verdicts. The archive keeps its words, because the recorded hashes cover the bytes of the records. The proofs of the paper and its detailed report of every series are in its Supplementary Materials, Text S2 and Text S3.
+
 ## Rerun the provers
 
 The runs of the paper used ProVerif 2.05, Tamarin 1.12.0 and Maude 3.5.1. The [reproduction guide](docs/REPRODUCTION.md) states the tools, the limits and one command per series. The [evidence map](docs/PAPER_MAPPING.md) relates each series, table and claim of the paper to its records and names the records that this repository lacks.
@@ -105,6 +113,6 @@ The signer models abstract LM-OTS, LMS and HSS of [RFC 8554](https://www.rfc-edi
 
 ## Citation and contact
 
-[`CITATION.cff`](CITATION.cff) identifies the repository. Please cite the paper if these results contribute to other work. The paper cites the repository by its address and names no commit. The page [`docs/RELEASES.md`](docs/RELEASES.md) relates the releases of the repository to the versions of the paper.
+[`CITATION.cff`](CITATION.cff) identifies the repository. Please cite the paper if these results contribute to other work. The paper cites the repository by its address and names the release `v1.0`. The page [`docs/RELEASES.md`](docs/RELEASES.md) relates the releases of the repository to the versions of the paper.
 
 Takehiko Mieno, EPSON AVASYS Corporation, Ueda, Nagano, Japan, `mieno.takehiko2@exc.epson.co.jp`

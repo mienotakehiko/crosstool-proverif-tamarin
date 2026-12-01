@@ -45,7 +45,7 @@ python3 -B validation/common/regen_check.py --cimc cimc/v0.1.2 \
 (cd validation/plan && sha256sum -c --quiet inputs.sha256 inputs_renamed.sha256 mutations.sha256 labels.sha256)
 ```
 
-The first command recomputes 527 counts of the series V1 to V4 and V7, including the Achievement Levels, and compares them with [`expected_counts.tsv`](expected_counts.tsv). The second command regenerates the 1,728 model files of the 216 model sets without a failed side condition and compares them with the archived files. Generator 0.1.3 regenerates the same files, because the comparison skips the line that names the version. The third command checks the 449 entries of the four hash lists of the plan.
+The first command recomputes 527 counts of the series V1 to V4 and V7, including the Achievement Levels, and compares them with [`expected_counts.tsv`](expected_counts.tsv). The command `python3 -B scripts/count_comparisons.py --check validation/expected_comparisons.tsv` recounts the comparisons of two models that Corollary 1 of the paper covers, the agreement per ProVerif encoding and the acceptance without a reveal in the random models, and compares these 98 counts with [`expected_comparisons.tsv`](expected_comparisons.tsv). The second command regenerates the 1,728 model files of the 216 model sets without a failed side condition and compares them with the archived files. Generator 0.1.3 regenerates the same files, because the comparison skips the line that names the version. The third command checks the 449 entries of the four hash lists of the plan.
 
 ## Results by series
 
